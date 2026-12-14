@@ -59,11 +59,22 @@ const problems = [
 	{ label: 'Onboarding', q: 'Every new hire takes days to get set up with email, logins and tools.', fix: 'I make onboarding a checklist I run for you, so new people are working on day one.' },
 	{ label: 'Backups and security', q: 'If my laptop died or someone got hacked, I\'m not sure what we\'d lose.', fix: 'I set up backups and lock down your accounts, so one bad day doesn\'t take your business down.' },
 ];
+const guarantee = {
+	review: 'If my plan can\'t find at least 3x what you paid, $4,500 a year in time saved, money saved, or new revenue, the review is free.',
+	projects: 'Before I build anything, we agree on what it should save you. If it doesn\'t save you at least 3x its price in the first year, you don\'t pay for it.',
+	monthly: 'Every month I send a short note showing what I saved you. If it\'s not at least 3x the monthly fee, that month is free. Cancel anytime.',
+	measure: 'Hours saved times what your time costs, plus money saved and new revenue. We agree on the numbers before we start.',
+};
+const guaranteeRows = [
+	{ label: 'Tech Review', text: guarantee.review },
+	{ label: 'Projects', text: guarantee.projects },
+	{ label: 'Monthly plans', text: guarantee.monthly },
+];
 const VISIBLE_PROBLEMS = 6;
 const moreCount = problems.length - VISIBLE_PROBLEMS;
 
 const steps = [
-	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what\'s broken. You and I agree on a goal in hours saved per week.' },
+	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what\'s broken. You and I agree on what it should save you.' },
 	{ title: 'The plan', text: 'You leave with a written plan, in plain words, with what to fix first and what it\'s worth to you.' },
 	{ title: 'Setup', text: 'I do the work over 90 days. I set things up, connect them, and train you and your team. You don\'t need to learn tech.' },
 	{ title: 'Ongoing', text: 'After setup, I keep it running. Something breaks, you call me.' },
@@ -72,7 +83,7 @@ const steps = [
 const faqs = [
 	{ q: 'Who is this for?', a: 'Owners of small businesses such as restaurants, manufacturers, construction companies and real estate teams, who want their tech handled by one person they know.' },
 	{ q: 'Do I need to know anything about tech?', a: 'No. I explain everything in plain words, and you never have to pick a tool on your own.' },
-	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the hours-saved goal that the 90-Day Tech Setup is measured against.' },
+	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the numbers for what it should save you, and the plan is measured against them.' },
 	{ q: 'What if I start after the Review?', a: 'If you hire me within 30 days, the $1,500 is credited toward your first payment.' },
 	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself.' },
 	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what\'s still falling through the cracks.' },
@@ -179,6 +190,26 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				</div>
 				<p class="mt-8 max-w-[560px] text-[14px] min-[1200px]:mx-auto min-[1200px]:max-w-[27rem] leading-relaxed text-ink-muted">Tech guy, helping small businesses solve all their tech problems. Former Apple and PlayStation engineer, based in the Bay Area.</p>
 			</div>
+		</div>
+	</section>
+
+	<!-- Guarantee -->
+	<section id="guarantee" aria-labelledby="guarantee-h" class="mx-auto max-w-page px-5 pb-20 md:px-10 md:pb-24">
+		<div class="rounded-card border border-line bg-surface p-6 shadow-e1 md:p-10">
+			<div class="flex items-center gap-2.5">
+				<svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>
+				<p class={`mb-0 ${eyebrowCobalt}`}>Guarantee</p>
+			</div>
+			<h2 id="guarantee-h" class="mt-4 font-display text-h2">If it doesn't pay you back 3x, you don't pay.</h2>
+			<dl class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+				{guaranteeRows.map((r) => (
+					<div>
+						<dt class="font-mono text-eyebrow uppercase text-ink-muted">{r.label}</dt>
+						<dd class="mt-2.5 text-[15px] leading-snug text-ink-body">{r.text}</dd>
+					</div>
+				))}
+			</dl>
+			<p class="mb-0 mt-8 max-w-3xl border-l-2 border-cobalt pl-5 text-body text-ink-body"><span class="font-medium text-ink">How I measure:</span> {guarantee.measure}</p>
 		</div>
 	</section>
 
@@ -407,7 +438,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h2 id="offers-h" class="mt-4 font-display text-h2">How I can help</h2>
 				<p class="mt-4 text-lead text-ink-body">Not sure where to start? Start with a Tech Review. You'll know exactly what to fix and what it's worth before you spend more.</p>
 			</div>
-			<p class="mb-0 flex items-center gap-2.5 text-small font-medium text-ink lg:col-span-5 lg:justify-end"><svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>If it doesn't work, you don't pay for it.</p>
+			<p class="mb-0 flex items-center gap-2.5 text-small font-medium text-ink lg:col-span-5 lg:justify-end"><svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg><a href="#guarantee" class={`rounded hover:text-cobalt ${ring}`}>If it doesn't pay you back 3x, you don't pay.</a></p>
 		</div>
 
 		<div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -415,7 +446,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h3 class="mb-0 font-display text-h3 text-night-text">Tech Review</h3>
 				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,500</span> <span class="text-small text-night-body">one-time</span></p>
 				<p class="mb-0 mt-5 text-small text-night-body">I look at how your business runs and hand you a plan. If you hire me within 30 days, the $1,500 is credited toward your first payment.</p>
-				<div class="mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If you don't leave with a plan worth more than you paid, I refund it.</p></div>
+				<div class="mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">{guarantee.review}</p></div>
 				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Book a Tech Review</a></div>
 			</article>
 
@@ -423,7 +454,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h3 class="mb-0 font-display text-h3">90-Day Tech Setup</h3>
 				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$6,000</span> <span class="text-small text-ink-muted">/month for 3 months</span></p>
 				<p class="mb-0 mt-5 text-small text-ink-body">I take your tech off your plate and set it up so it saves you time every week. Only 2 new clients a month.</p>
-				<div class="mb-8 mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p></div>
+				<div class="mb-8 mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">{guarantee.monthly}</p></div>
 				<a id="cta-setup" href={mailto('90-Day Tech Setup')} class={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about the 90-Day Setup</a>
 			</article>
 
@@ -432,6 +463,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$10,000</span> <span class="text-small text-ink-muted">/month, 6-month minimum</span></p>
 				<p class="mb-0 mt-5 text-small text-ink-body">I handle everything: custom software and automations, managing your tools and vendors, your website, and being your go-to tech person.</p>
 				<p class="mb-0 mt-5 inline-flex self-start rounded-full bg-sunk px-3 py-1 text-[13px] font-medium text-ink-body">Limited to 1–2 clients.</p>
+				<div class="mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">{guarantee.monthly}</p></div>
 				<div class="mt-auto pt-8"><a id="cta-handled" href={mailto('All Your Tech, Handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about All Your Tech</a></div>
 			</article>
 		</div>
@@ -441,6 +473,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Keep It Running</h3>
 				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">/month, after setup</span></p>
 				<p class="mb-0 mt-3 text-small text-ink-body">Once your setup is done, I keep everything working. You call me when something breaks.</p>
+				<p class="mb-0 mt-3 flex gap-2 text-[13px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><span>{guarantee.monthly}</span></p>
 				<a id="cta-running" href={mailto('Keep It Running')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Ask about Keep It Running</a>
 			</article>
 			<article class="flex flex-col p-7">
