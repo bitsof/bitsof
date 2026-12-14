@@ -38,7 +38,7 @@ const ringSurface = 'focus-visible:outline-none focus-visible:ring-2 focus-visib
 const ringNight = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-periwinkle focus-visible:ring-offset-2 focus-visible:ring-offset-night';
 
 // The highlighter swipe goes on the role words; the headline text itself is unchanged.
-const HERO_MARK = 'fix tech';
+const HERO_MARK = 'IT guy';
 const [heroBefore, heroAfter] = HERO_HEADLINE.split(HERO_MARK);
 
 const problems = [
@@ -102,38 +102,32 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 		<div class="bits-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
 		<div class="relative mx-auto grid max-w-page grid-cols-1 gap-14 px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-24 lg:grid-cols-12 lg:gap-10">
 			<div class="lg:col-span-7">
-				<div class="enter inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-2 pr-3.5 text-[13px] text-ink-body shadow-e1" style="--i:0">
-					<span class="relative flex h-2 w-2" aria-hidden="true"><span class="relative inline-flex h-2 w-2 rounded-full bg-ok"></span></span>
-					Taking 2 new clients a month
+				<div class="enter inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 px-3.5 text-[13px] text-ink-body shadow-e1" style="--i:0">
+					For business owners, not tech people
 				</div>
 				<p class="enter mt-8 font-mono text-eyebrow uppercase leading-[1.5] text-ink-muted" style="--i:1">Tech help for small businesses <span class="text-ink-muted" aria-hidden="true">/</span> Bay Area</p>
-				<h1 class="enter mt-4 font-display text-display text-ink" style="--i:2">{heroBefore}<span class="mark whitespace-nowrap">{HERO_MARK}</span>{heroAfter}</h1>
+				<h1 class="enter mt-4 font-display text-display text-ink" style="--i:2">{heroBefore}<span class="whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
 				<p class="enter mt-7 max-w-[34rem] text-lead text-ink-body" style="--i:3">{HERO_SUBHEAD}</p>
 				<div class="enter mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
 					<a id="cta-hero" href={EMAIL_LINK} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>Book a Tech Review <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
 					<a href="#offers" class={btnSecondary.replace(ringSurface, ring)}>See offers and prices</a>
 				</div>
-				<!-- Proof strip: Apple / PlayStation / 4 apps -->
+				<!-- Proof strip: owner promises -->
 				<dl class="enter mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3" style="--i:5">
 					<div class="bg-surface p-5">
-						<dt class="font-mono text-eyebrow uppercase text-ink-muted">Previously</dt>
-						<dd class="mt-2.5 font-display text-[19px] font-[650] tracking-[-0.03em]">Apple</dd>
-						<dd class="mt-1 text-[14px] leading-snug text-ink-body">Safari automation</dd>
+						<dt class="font-mono text-eyebrow uppercase text-ink-muted">Fixes</dt>
+						<dd class="mt-2.5 font-display text-[19px] font-[650] tracking-[-0.03em]">Same day</dd>
+						<dd class="mt-1 text-[14px] leading-snug text-ink-body">Most website changes</dd>
 					</div>
 					<div class="bg-surface p-5">
-						<dt class="font-mono text-eyebrow uppercase text-ink-muted">Previously</dt>
-						<dd class="mt-2.5 font-display text-[19px] font-[650] tracking-[-0.03em]">PlayStation</dd>
-						<dd class="mt-1 text-[14px] leading-snug text-ink-body">Store systems for millions of players</dd>
+						<dt class="font-mono text-eyebrow uppercase text-ink-muted">One call</dt>
+						<dd class="mt-2.5 font-display text-[19px] font-[650] tracking-[-0.03em]">One person</dd>
+						<dd class="mt-1 text-[14px] leading-snug text-ink-body">For every tech problem</dd>
 					</div>
 					<div class="bg-surface p-5">
-						<dt class="font-mono text-eyebrow uppercase text-ink-muted">Built and run</dt>
-						<dd class="mt-2 flex items-center -space-x-1.5">
-							{['YapSpan', 'YapDo', 'DoMore'].map((n) => (
-								<img src={icon(n)} width="28" height="28" class="h-7 w-7 rounded-lg ring-2 ring-white" alt="" />
-							))}
-							<span class="pl-3 font-display text-[19px] font-[650] tracking-[-0.03em]">4 apps</span>
-						</dd>
-						<dd class="mt-1 text-[14px] leading-snug text-ink-body">YapSpan, YapDo, YapLearn, DoMore</dd>
+						<dt class="font-mono text-eyebrow uppercase text-ink-muted">No jargon</dt>
+						<dd class="mt-2.5 font-display text-[19px] font-[650] tracking-[-0.03em]">Plain English</dd>
+						<dd class="mt-1 text-[14px] leading-snug text-ink-body">No tech homework for you</dd>
 					</div>
 				</dl>
 			</div>
