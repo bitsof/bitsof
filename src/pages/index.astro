@@ -40,6 +40,9 @@ const ringNight = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
 // The highlighter swipe goes on the role words; the headline text itself is unchanged.
 const HERO_MARK = 'I\'ll run the tech';
 const [heroBefore, heroAfter] = HERO_HEADLINE.split(HERO_MARK);
+// Below lg the first sentence breaks before its last word ("You run the / business.").
+const heroWords = heroBefore.trimEnd().split(' ');
+const heroLastWord = heroWords.pop();
 
 const problems = [
 	// The first VISIBLE_PROBLEMS are shown (time and money first). The rest sit behind "See more".
@@ -101,12 +104,12 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 	<section class="relative overflow-hidden">
 		<div class="bits-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
 		<div class="relative mx-auto grid max-w-page grid-cols-1 gap-14 px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-24 lg:grid-cols-12 lg:gap-10">
-			<div class="lg:col-span-7">
+			<div class="lg:col-span-8">
 				<div class="enter inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 px-3.5 text-[13px] text-ink-body shadow-e1" style="--i:0">
 					For business owners, not tech people
 				</div>
 				<p class="enter mt-8 font-mono text-eyebrow uppercase leading-[1.5] text-ink-muted" style="--i:1">Tech help for small businesses <span class="text-ink-muted" aria-hidden="true">/</span> Bay Area</p>
-				<h1 class="enter mt-4 font-display text-display text-ink" style="--i:2">{heroBefore.trimEnd()}<br /><span class="whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
+				<h1 class="hero-h1 enter mt-4 font-display font-bold tracking-[-0.04em] text-ink" style="--i:2"><span class="hero-h1-line">{heroWords.join(' ')} <br class="lg:hidden" />{heroLastWord}</span><br class="hidden lg:block" /><span class="hero-h1-line whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
 				<p class="enter mt-7 max-w-[34rem] text-lead text-ink-body" style="--i:3">{HERO_SUBHEAD}</p>
 				<div class="enter mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
 					<a id="cta-hero" href={EMAIL_LINK} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>Book a Tech Review <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
@@ -133,7 +136,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			</div>
 
 			<!-- Work order -->
-			<div class="relative lg:col-span-5 lg:pt-6">
+			<div class="relative lg:col-span-4 lg:pt-6">
 				<div class="enter-ticket relative mx-auto max-w-[27rem]">
 					<div aria-hidden="true" class="absolute inset-x-6 -bottom-3 top-6 hidden rounded-[22px] border border-line bg-surface/70 shadow-e1 lg:block lg:-rotate-[2.5deg]"></div>
 					<div class="relative rounded-[22px] border border-line bg-surface shadow-e3 lg:rotate-[0.8deg]">
@@ -147,10 +150,10 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						</div>
 						<div class="perf relative h-5" aria-hidden="true"><div class="absolute inset-x-6 top-1/2 border-t border-dashed border-line-strong/50"></div></div>
 						<!-- Row dividers use line-strong (#808A9C), 3.5:1 on the white card -->
-							<ul class="divide-y divide-line-strong px-5 sm:px-6">
+							<ul class="divide-y divide-line-strong px-5 sm:px-6 lg:max-[1199px]:px-5">
 								{workOrder.map((r) => (
 									<li class="flex items-center gap-3 py-4">
-										<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sunk text-cobalt" aria-hidden="true">
+										<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sunk text-cobalt lg:max-[1199px]:hidden" aria-hidden="true">
 											<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={r.icon}></svg>
 										</span>
 										<div class="min-w-0 flex-1">
