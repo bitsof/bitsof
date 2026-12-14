@@ -43,8 +43,8 @@ const faqs = [
 	{ q: 'Who is this for?', a: 'Owners of small businesses such as restaurants, manufacturers, construction companies and real estate teams, who want their tech handled by one person they know.' },
 	{ q: 'Do I need to know anything about tech?', a: 'No. I explain everything in plain words, and you never have to pick a tool on your own.' },
 	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the hours-saved goal that the 90-Day Tech Setup is measured against.' },
-	{ q: 'What if I start the 90-Day Setup after the Review?', a: 'If you start within 30 days, the $1,500 you paid for the Review is credited to the setup.' },
-	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself. I\'d rather do a few businesses well than many badly.' },
+	{ q: 'What if I start after the Review?', a: 'If you hire me within 30 days, the $1,500 is credited toward your first payment.' },
+	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself.' },
 	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what\'s still falling through the cracks.' },
 	{ q: 'What\'s the coaching for?', a: 'If you\'d rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It\'s for owners who want to learn. If you\'d rather I handle it, the 90-Day Setup is for you.' },
 	{ q: 'Can I pay based on results?', a: 'Yes, for the right fit. After the Review, if the results are easy to measure, we can tie my pay to what I deliver.' },
@@ -96,7 +96,7 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 					</div>
 				)}
 				<p class="text-gray-400 text-sm mt-4 text-center md:text-left leading-relaxed">
-					Based in the Bay Area. Former Apple and PlayStation engineer. I'd rather do a few businesses well than many badly.
+					Based in the Bay Area. Former Apple and PlayStation engineer. Current CTO/CEO helping small businesses solve all their tech problems.
 				</p>
 			</div>
 		</section>
@@ -169,7 +169,7 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 				<div class="p-8 rounded-2xl border border-gray-800 flex flex-col">
 					<h3 class="text-xl font-bold text-white mb-1">Tech Review</h3>
 					<p class="text-3xl font-bold text-white mb-1">$1,500 <span class="text-base font-normal text-gray-500">one-time</span></p>
-					<p class="text-gray-400 mb-4 leading-relaxed">I look at how your business runs and hand you a plan. If you start the 90-Day Tech Setup within 30 days, the $1,500 is credited to it.</p>
+					<p class="text-gray-400 mb-4 leading-relaxed">I look at how your business runs and hand you a plan. If you hire me within 30 days, the $1,500 is credited toward your first payment.</p>
 					<p class="text-gray-300 text-sm mb-6">If you don't leave with a plan worth more than you paid, I refund it.</p>
 					<a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class="mt-auto inline-flex justify-center px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg hover:border-white transition-colors">Book a Tech Review</a>
 				</div>
@@ -179,14 +179,14 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 					<h3 class="text-xl font-bold text-white mb-1">90-Day Tech Setup</h3>
 					<p class="text-3xl font-bold text-white mb-1">$6,000 <span class="text-base font-normal text-gray-500">/month for 3 months</span></p>
 					<p class="text-gray-400 mb-4 leading-relaxed">I take your tech off your plate and set it up so it saves you time every week. Only 2 new clients a month.</p>
-					<p class="text-gray-300 text-sm mb-6">If I don't hit the hours-saved goal we agreed in the Review by day 90, I refund the last month. This applies as long as you give me access, reply within a few days, and use what I build.</p>
+					<p class="text-gray-300 text-sm mb-6">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p>
 					<a id="cta-setup" href={mailto('90-Day Tech Setup')} class="mt-auto inline-flex justify-center px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors">Talk to me about the 90-Day Setup</a>
 				</div>
 
 				<div class="p-8 rounded-2xl border border-gray-800 flex flex-col">
 					<h3 class="text-xl font-bold text-white mb-1">All Your Tech, Handled</h3>
 					<p class="text-3xl font-bold text-white mb-1">$10,000 <span class="text-base font-normal text-gray-500">/month, 6-month minimum</span></p>
-					<p class="text-gray-400 mb-4 leading-relaxed">I handle everything: custom software and automations, managing your tools and vendors, your website, and being your go-to tech person. About two days a week.</p>
+					<p class="text-gray-400 mb-4 leading-relaxed">I handle everything: custom software and automations, managing your tools and vendors, your website, and being your go-to tech person.</p>
 					<p class="text-gray-300 text-sm mb-6">Limited to 1–2 clients.</p>
 					<a id="cta-handled" href={mailto('All Your Tech, Handled')} class="mt-auto inline-flex justify-center px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg hover:border-white transition-colors">Talk to me about All Your Tech</a>
 				</div>
@@ -249,7 +249,7 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 				</div>
 				<div class="p-8 rounded-2xl border border-gray-800">
 					<h3 class="text-xl font-bold text-white mb-3">90-Day Tech Setup</h3>
-					<p class="text-gray-300 leading-relaxed">If I don't hit the hours-saved goal we agreed in the Review by day 90, I refund the last month. This applies as long as you give me access, reply within a few days, and use what I build.</p>
+					<p class="text-gray-300 leading-relaxed">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p>
 				</div>
 			</div>
 		</section>
