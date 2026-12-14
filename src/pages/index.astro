@@ -1,240 +1,271 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import HeroAnimation from '../components/HeroAnimation.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, LINKEDIN_URL } from '../consts';
+import {
+	SITE_TITLE,
+	SITE_DESCRIPTION,
+	CONTACT_EMAIL,
+	LINKEDIN_URL,
+	JEFF_PHOTO,
+	STRIPE_LINK_REVIEW,
+	STRIPE_LINK_COACHING,
+} from '../consts';
 
-const services = [
-	{
-		title: 'Agent Pipelines',
-		description: 'AI agent harnesses and automation systems that actually ship. We build the scaffolding, orchestration, and reliability layers so your agents can run in production—not just demos.'
-	},
-	{
-		title: 'Data Pipelines',
-		description: 'Production-grade data engineering at scale. Flink, Spark, Kubernetes—we build the infrastructure that moves and transforms your data reliably, whether you\'re processing gigabytes or petabytes.'
-	},
-	{
-		title: 'Visualization Pipelines',
-		description: 'Dashboards and data visualization that surface what matters. We connect your data infrastructure to clear, actionable interfaces your team will actually use.'
-	},
-	{
-		title: 'Frontend & Websites',
-		description: 'Web experiences that help you gain users, drive sales, and deliver value to your customers. Modern, fast, and built to convert visitors into results.'
-	}
+// Contact/booking: the site's only mechanism is email, so every non-payment button opens a pre-filled email.
+const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+// Use the Stripe Payment Link when it has been set in src/consts.ts, otherwise fall back to email.
+const offerHref = (stripeLink: string, subject: string) => (stripeLink || mailto(subject));
+
+const problems = [
+	'I spend my evenings copying numbers from one app into a spreadsheet.',
+	'Every new tool is another login, another bill, and another thing that does not talk to the rest.',
+	'My website is out of date and I do not know who to call.',
+	'When something breaks, I am the one on the phone with support.',
+	'I pay for software my team barely uses.',
+	'I know there is a better way to run this business, but I do not have time to find it.',
 ];
 
-const portfolio = [
-	{
-		name: 'YapDo',
-		url: 'https://yapdo.xyz',
-		description: 'AI-powered task management with voice capture and intelligent prioritization'
-	},
-	{
-		name: 'YapSpan',
-		url: 'https://yapspan.com',
-		description: 'Health analytics platform with personalized insights from published research'
-	},
-	{
-		name: 'YapLearn',
-		url: 'https://yaplearn.xyz',
-		description: 'AI language learning with personalized lesson plans across 12 languages'
-	}
+const apps = [
+	{ name: 'YapSpan', url: 'https://yapspan.com' },
+	{ name: 'YapLearn', url: 'https://yaplearn.xyz' },
+	{ name: 'YapDo', url: 'https://yapdo.xyz' },
+	{ name: 'DoMore', url: null },
 ];
+
+const steps = [
+	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what is broken. You and I agree on a goal in hours saved per week.' },
+	{ title: 'The plan', text: 'You leave with a written plan, in plain words, with what to fix first and what it is worth to you.' },
+	{ title: 'Setup', text: 'I do the work over 90 days. I set things up, connect them, and train you and your team. You do not need to learn tech.' },
+	{ title: 'Ongoing', text: 'After setup, I keep it running. Something breaks, you call me.' },
+];
+
+const faqs = [
+	{ q: 'Who is this for?', a: 'Owners of small businesses such as restaurants, manufacturers, construction companies and real estate teams, who want their tech handled by one person they know.' },
+	{ q: 'Do I need to know anything about tech?', a: 'No. I explain everything in plain words, and you never have to pick a tool on your own.' },
+	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the hours-saved goal that the 90-Day Tech Setup is measured against.' },
+	{ q: 'What if I start the 90-Day Setup after the Review?', a: 'If you start within 30 days, the $1,500 you paid for the Review is credited to the setup.' },
+	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself. I would rather do a few businesses well than many badly.' },
+	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what is still falling through the cracks.' },
+	{ q: 'What is the coaching for?', a: 'If you would rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It is for people who want to learn, not for people who want me to do it.' },
+];
+
+const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
 ---
 
 <MainLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<div class="max-w-screen-xl mx-auto">
-		<section class="min-h-[70vh] flex flex-col justify-center py-16 md:py-24">
-			<div class="mb-6">
-				<span class="inline-block px-4 py-2 text-sm font-medium text-gray-400 border border-gray-700 rounded-full">
-					BitsOf LLC — Contract Engineering
-				</span>
+		<!-- 1. Hero -->
+		<section class="py-16 md:py-24 grid md:grid-cols-[1fr_320px] gap-12 items-center">
+			<div>
+				<p class="text-lg text-gray-400 mb-4 font-medium">Hi, I'm Jeff Do.</p>
+				<h1 class="text-5xl md:text-7xl font-bold mb-6 leading-[1.1] text-white">
+					Your tech person, without hiring one.
+				</h1>
+				<p class="text-xl md:text-2xl text-gray-400 max-w-3xl mb-8 leading-relaxed">
+					I handle all your tech, so you can run your business.
+				</p>
+				<p class="text-gray-500 mb-10">
+					For small businesses: restaurants, manufacturing, construction, real estate, and more.
+				</p>
+				<div class="flex flex-wrap items-center gap-4">
+					<a
+						href="#offers"
+						class="inline-flex items-center px-8 py-4 bg-white text-black text-lg font-semibold rounded-lg hover:bg-gray-200 transition-colors"
+					>
+						See how I can help
+					</a>
+					<a
+						href={LINKEDIN_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-3 px-6 py-4 border border-gray-700 text-white font-semibold rounded-lg hover:border-white transition-colors"
+					>
+						<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d={linkedinIcon}></path></svg>
+						Jeff on LinkedIn
+					</a>
+				</div>
 			</div>
-			<h1 class="text-5xl md:text-7xl font-bold mb-6 leading-[1.1]">
-				<span class="block text-white">Agent, Data &</span>
-				<span class="block text-white">Visualization Pipelines</span>
-			</h1>
-			<p class="text-xl md:text-2xl text-gray-400 max-w-3xl mb-12 leading-relaxed">
-				We build the production infrastructure behind AI agents, data systems, and dashboards. Engineering expertise from Apple and PlayStation, applied to your hardest pipeline problems.
-			</p>
-			<div class="flex flex-wrap items-center gap-4">
-				<a 
-					href={`mailto:${CONTACT_EMAIL}`}
-					class="inline-flex items-center gap-3 px-8 py-4 bg-white text-black text-lg font-semibold rounded-lg hover:bg-gray-200 transition-colors"
-				>
-					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-					{CONTACT_EMAIL}
-				</a>
-				<a 
-					href={LINKEDIN_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-3 px-6 py-4 border border-gray-700 text-white font-semibold rounded-lg hover:border-white transition-colors"
-				>
-					<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-					LinkedIn
-				</a>
-			</div>
-		</section>
-
-		<section class="pb-20">
-			<HeroAnimation />
-		</section>
-
-		<section id="services" class="py-20 border-t border-gray-800">
-			<div class="mb-16">
-				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">What We Build</h2>
-				<p class="text-lg text-gray-400 max-w-2xl">Four core competencies. One goal: reliable systems that run in production.</p>
-			</div>
-			
-			<div class="grid md:grid-cols-2 gap-6">
-				{services.map((service, index) => (
-					<div class="p-8 rounded-2xl border border-gray-800">
-						<div class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-700 text-white font-semibold mb-6">
-							{index + 1}
-						</div>
-						<h3 class="text-xl font-bold text-white mb-3">{service.title}</h3>
-						<p class="text-gray-400 leading-relaxed">{service.description}</p>
+			<div class="mx-auto w-64 md:w-full">
+				{JEFF_PHOTO ? (
+					<img src={JEFF_PHOTO} alt="Jeff Do" class="w-full aspect-square object-cover rounded-2xl border border-gray-800" />
+				) : (
+					<!-- PLACEHOLDER: no photo of Jeff exists in this repo or in jeffo.io. Set JEFF_PHOTO in src/consts.ts. -->
+					<div data-placeholder="jeff-photo" class="w-full aspect-square rounded-2xl border border-dashed border-gray-600 flex items-center justify-center text-center p-6 text-gray-500 text-sm">
+						PHOTO PLACEHOLDER<br />Jeff's photo goes here
 					</div>
+				)}
+			</div>
+		</section>
+
+		<!-- 2. Problems -->
+		<section id="problems" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Sound familiar?</h2>
+				<p class="text-lg text-gray-400 max-w-2xl">These are the things business owners tell me. I fix them.</p>
+			</div>
+			<ul class="grid md:grid-cols-2 gap-4">
+				{problems.map((p) => (
+					<li class="p-6 rounded-xl border border-gray-800 text-gray-300 leading-relaxed">&ldquo;{p}&rdquo;</li>
+				))}
+			</ul>
+		</section>
+
+		<!-- 3. Proof -->
+		<section id="proof" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why me</h2>
+				<p class="text-lg text-gray-400 max-w-2xl">Where I have worked, and what I have built.</p>
+			</div>
+			<div class="grid md:grid-cols-2 gap-6 mb-12">
+				<div class="p-6 rounded-xl border border-gray-800">
+					<h3 class="font-semibold text-white text-xl mb-2">Apple</h3>
+					<p class="text-gray-400">I worked at Apple.</p>
+				</div>
+				<div class="p-6 rounded-xl border border-gray-800">
+					<h3 class="font-semibold text-white text-xl mb-2">PlayStation</h3>
+					<p class="text-gray-400">At PlayStation I worked in software engineering, data engineering and backend.</p>
+				</div>
+			</div>
+			<h3 class="text-xl font-semibold text-white mb-4">Apps I built and shipped</h3>
+			<div class="flex flex-wrap gap-3 mb-8">
+				{apps.map((app) => app.url ? (
+					<a href={app.url} target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg border border-gray-700 text-white font-medium hover:border-white transition-colors">{app.name} ↗</a>
+				) : (
+					<span class="px-5 py-3 rounded-lg border border-gray-700 text-white font-medium">{app.name}</span>
+				))}
+			</div>
+			<p class="text-gray-400 max-w-3xl">
+				I run my own business with a crew of AI bots that write, post, monitor and test, so I know what it takes to run a business without a big team.
+			</p>
+		</section>
+
+		<!-- 4. Offers -->
+		<section id="offers" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">How I can help</h2>
+				<p class="text-lg text-gray-400 max-w-2xl">Real prices, no surprises. Start with a Review, or go straight to setup.</p>
+			</div>
+
+			<div class="grid lg:grid-cols-3 gap-6 mb-6 items-stretch">
+				<div class="p-8 rounded-2xl border border-gray-800 flex flex-col">
+					<h3 class="text-xl font-bold text-white mb-1">Tech Review</h3>
+					<p class="text-3xl font-bold text-white mb-1">$1,500 <span class="text-base font-normal text-gray-500">one-time</span></p>
+					<p class="text-gray-400 mb-4 leading-relaxed">I look at how your business runs and hand you a plan. If you start the 90-Day Tech Setup within 30 days, the $1,500 is credited to it.</p>
+					<p class="text-gray-300 text-sm mb-6">If you don't leave with a plan worth more than you paid, I refund it.</p>
+					<a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class="mt-auto inline-flex justify-center px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg hover:border-white transition-colors">Book a Tech Review</a>
+				</div>
+
+				<div class="p-8 rounded-2xl border-2 border-white flex flex-col bg-gray-900/40 relative">
+					<span class="absolute -top-3 left-8 px-3 py-1 bg-white text-black text-xs font-bold rounded-full uppercase tracking-wide">Start here</span>
+					<h3 class="text-xl font-bold text-white mb-1">90-Day Tech Setup</h3>
+					<p class="text-3xl font-bold text-white mb-1">$6,000 <span class="text-base font-normal text-gray-500">/month for 3 months</span></p>
+					<p class="text-gray-400 mb-4 leading-relaxed">I take over your tech and set it up so it saves you time every week. Only 2 new clients a month.</p>
+					<p class="text-gray-300 text-sm mb-6">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p>
+					<a id="cta-setup" href={mailto('90-Day Tech Setup')} class="mt-auto inline-flex justify-center px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors">Talk to me about the 90-Day Setup</a>
+				</div>
+
+				<div class="p-8 rounded-2xl border border-gray-800 flex flex-col">
+					<h3 class="text-xl font-bold text-white mb-1">6-Month Partnership</h3>
+					<p class="text-3xl font-bold text-white mb-1">$7,500 <span class="text-base font-normal text-gray-500">/month</span></p>
+					<p class="text-gray-400 mb-6 leading-relaxed">The top option. I work with you for six months, so your tech keeps up as your business grows.</p>
+					<a id="cta-partnership" href={mailto('6-Month Partnership')} class="mt-auto inline-flex justify-center px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg hover:border-white transition-colors">Talk to me about the Partnership</a>
+				</div>
+			</div>
+
+			<div class="grid md:grid-cols-2 gap-6">
+				<div class="p-8 rounded-2xl border border-gray-800 flex flex-col">
+					<h3 class="text-xl font-bold text-white mb-1">Keep It Running</h3>
+					<p class="text-3xl font-bold text-white mb-1">$2,000 <span class="text-base font-normal text-gray-500">/month, after setup</span></p>
+					<p class="text-gray-400 mb-6 leading-relaxed">Once your setup is done, I keep everything working. You call me when something breaks.</p>
+					<a id="cta-running" href={mailto('Keep It Running')} class="mt-auto inline-flex justify-center px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg hover:border-white transition-colors">Ask about Keep It Running</a>
+				</div>
+				<div class="p-8 rounded-2xl border border-gray-800 flex flex-col">
+					<h3 class="text-xl font-bold text-white mb-1">Build it yourself, with me</h3>
+					<p class="text-3xl font-bold text-white mb-1">$1,997 <span class="text-base font-normal text-gray-500">1:1 coaching</span></p>
+					<p class="text-gray-400 mb-6 leading-relaxed">Get your first AI-built app shipped in 4 weeks. I coach you one on one, so you build it and you own it.</p>
+					<a id="cta-coaching" href={offerHref(STRIPE_LINK_COACHING, 'Build-it-yourself coaching')} class="mt-auto inline-flex justify-center px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg hover:border-white transition-colors">Get coaching</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- 5. How it works -->
+		<section id="how" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">How it works</h2>
+				<p class="text-lg text-gray-400 max-w-2xl">Four steps, and you always know where you are.</p>
+			</div>
+			<div class="grid md:grid-cols-2 gap-10">
+				{steps.map((s, i) => (
+					<div>
+						<div class="flex items-center gap-4 mb-3">
+							<span class="flex-shrink-0 w-8 h-8 rounded-full border border-gray-700 text-white flex items-center justify-center font-semibold text-sm">{i + 1}</span>
+							<h3 class="text-xl font-semibold text-white">{s.title}</h3>
+						</div>
+						<p class="text-gray-400 ml-12">{s.text}</p>
+					</div>
+				))}
+			</div>
+			<p class="text-gray-500 mt-12 max-w-3xl">
+				How I do it: I use custom software and AI where they save you time, and I pick the simplest thing that works. You get results, not a lecture on tools.
+			</p>
+		</section>
+
+		<!-- 6. Guarantee -->
+		<section id="guarantee" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">My guarantees</h2>
+				<p class="text-lg text-gray-400 max-w-2xl">I only get paid well if you get something real.</p>
+			</div>
+			<div class="grid md:grid-cols-2 gap-6">
+				<div class="p-8 rounded-2xl border border-gray-800">
+					<h3 class="text-xl font-bold text-white mb-3">Tech Review</h3>
+					<p class="text-gray-300 leading-relaxed">If you don't leave with a plan worth more than you paid, I refund it.</p>
+				</div>
+				<div class="p-8 rounded-2xl border border-gray-800">
+					<h3 class="text-xl font-bold text-white mb-3">90-Day Tech Setup</h3>
+					<p class="text-gray-300 leading-relaxed">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- 7. FAQ -->
+		<section id="faq" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white">Questions I get</h2>
+			</div>
+			<div class="max-w-3xl divide-y divide-gray-800 border-y border-gray-800">
+				{faqs.map((f) => (
+					<details class="group py-5">
+						<summary class="cursor-pointer text-lg font-semibold text-white list-none flex justify-between gap-4">
+							{f.q}<span class="text-gray-500 group-open:rotate-45 transition-transform">+</span>
+						</summary>
+						<p class="text-gray-400 mt-3 leading-relaxed">{f.a}</p>
+					</details>
 				))}
 			</div>
 		</section>
 
-		<section id="approach" class="py-20 border-t border-gray-800">
-			<div class="mb-16">
-				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">How We Work</h2>
-				<p class="text-lg text-gray-400 max-w-2xl">Straightforward engagements. No surprises.</p>
-			</div>
-			
-			<div class="grid md:grid-cols-2 gap-12">
-				<div>
-					<div class="flex items-center gap-4 mb-4">
-						<span class="flex-shrink-0 w-8 h-8 rounded-full border border-gray-700 text-white flex items-center justify-center font-semibold text-sm">1</span>
-						<h3 class="text-xl font-semibold text-white">Scope the Problem</h3>
-					</div>
-					<p class="text-gray-400 ml-12">We start with a conversation about what you're trying to build and where you're stuck. No sales pitch—just figuring out if there's a fit.</p>
-				</div>
-				<div>
-					<div class="flex items-center gap-4 mb-4">
-						<span class="flex-shrink-0 w-8 h-8 rounded-full border border-gray-700 text-white flex items-center justify-center font-semibold text-sm">2</span>
-						<h3 class="text-xl font-semibold text-white">Define the Work</h3>
-					</div>
-					<p class="text-gray-400 ml-12">Clear deliverables, timeline, and pricing before we start. You know exactly what you're getting and when.</p>
-				</div>
-				<div>
-					<div class="flex items-center gap-4 mb-4">
-						<span class="flex-shrink-0 w-8 h-8 rounded-full border border-gray-700 text-white flex items-center justify-center font-semibold text-sm">3</span>
-						<h3 class="text-xl font-semibold text-white">Build & Ship</h3>
-					</div>
-					<p class="text-gray-400 ml-12">We do the work. Regular updates, working code, documentation. No black boxes.</p>
-				</div>
-				<div>
-					<div class="flex items-center gap-4 mb-4">
-						<span class="flex-shrink-0 w-8 h-8 rounded-full border border-gray-700 text-white flex items-center justify-center font-semibold text-sm">4</span>
-						<h3 class="text-xl font-semibold text-white">Hand Off</h3>
-					</div>
-					<p class="text-gray-400 ml-12">Your team owns the result. We transfer knowledge, answer questions, and make sure you can maintain what we built.</p>
-				</div>
-			</div>
-		</section>
-
-		<section id="background" class="py-20 border-t border-gray-800">
-			<div class="mb-16">
-				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Background</h2>
-				<p class="text-lg text-gray-400 max-w-2xl">Engineering experience from companies that don't tolerate downtime.</p>
-			</div>
-
-			<div class="p-6 rounded-xl border border-gray-800 mb-8">
-				<div class="flex items-center justify-between flex-wrap gap-4">
-					<div class="flex items-center gap-4">
-						<div class="w-10 h-10 rounded-lg border border-gray-700 flex items-center justify-center">
-							<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-						</div>
-						<div>
-							<h3 class="font-semibold text-white">Jeff Do</h3>
-							<p class="text-sm text-gray-500">Founder, BitsOf LLC</p>
-						</div>
-					</div>
-					<a 
-						href={LINKEDIN_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="inline-flex items-center gap-2 px-4 py-2 border border-gray-700 text-white text-sm font-medium rounded-lg hover:border-white transition-colors"
-					>
-						<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-						LinkedIn
-					</a>
-				</div>
-			</div>
-			
-			<div class="grid md:grid-cols-2 gap-8 mb-16">
-				<div class="p-6 rounded-xl border border-gray-800">
-					<div class="flex items-center gap-4 mb-4">
-						<div class="w-10 h-10 rounded-lg border border-gray-700 flex items-center justify-center">
-							<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
-						</div>
-						<div>
-							<h3 class="font-semibold text-white">Apple</h3>
-							<p class="text-sm text-gray-500">Data & Infrastructure Engineering</p>
-						</div>
-					</div>
-					<p class="text-gray-400 text-sm">Large-scale data pipelines and infrastructure supporting billions of users.</p>
-				</div>
-				<div class="p-6 rounded-xl border border-gray-800">
-					<div class="flex items-center gap-4 mb-4">
-						<div class="w-10 h-10 rounded-lg border border-gray-700 flex items-center justify-center">
-							<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-						</div>
-						<div>
-							<h3 class="font-semibold text-white">PlayStation</h3>
-							<p class="text-sm text-gray-500">Platform Engineering</p>
-						</div>
-					</div>
-					<p class="text-gray-400 text-sm">Backend systems and data infrastructure for global gaming platform.</p>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="text-xl font-semibold text-white mb-6">Built by Us</h3>
-				<div class="grid md:grid-cols-3 gap-4">
-					{portfolio.map((project) => (
-						<a 
-							href={project.url}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="group p-5 rounded-xl border border-gray-800 hover:border-gray-600 transition-colors"
-						>
-							<div class="flex items-center gap-2 mb-2">
-								<h4 class="font-semibold text-white">{project.name}</h4>
-								<svg class="w-4 h-4 text-gray-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-							</div>
-							<p class="text-sm text-gray-500">{project.description}</p>
-						</a>
-					))}
-				</div>
-			</div>
-		</section>
-
+		<!-- 8. Booking CTA -->
 		<section id="contact" class="py-20 border-t border-gray-800">
 			<div class="max-w-2xl mx-auto text-center">
-				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Let's Talk</h2>
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Let's talk about your business</h2>
 				<p class="text-lg text-gray-400 mb-10">
-					Have a pipeline problem? Tell us what you're working on.
+					Tell me what is taking your time. I will tell you honestly if I can help. I take only 2 new clients a month.
 				</p>
 				<div class="flex flex-wrap justify-center items-center gap-4">
-					<a 
-						href={`mailto:${CONTACT_EMAIL}`}
-						class="inline-flex items-center gap-3 px-8 py-4 bg-white text-black text-lg font-semibold rounded-lg hover:bg-gray-200 transition-colors"
+					<a
+						id="cta-contact"
+						href={mailto('Talking about my business')}
+						class="inline-flex items-center px-8 py-4 bg-white text-black text-lg font-semibold rounded-lg hover:bg-gray-200 transition-colors"
 					>
-						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-						{CONTACT_EMAIL}
+						Email me: {CONTACT_EMAIL}
 					</a>
-					<a 
+					<a
 						href={LINKEDIN_URL}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="inline-flex items-center gap-3 px-6 py-4 border border-gray-700 text-white text-lg font-semibold rounded-lg hover:border-white transition-colors"
 					>
-						<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+						<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d={linkedinIcon}></path></svg>
 						LinkedIn
 					</a>
 				</div>
@@ -244,17 +275,12 @@ const portfolio = [
 		<footer class="py-12 border-t border-gray-800">
 			<div class="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
 				<div class="text-gray-500 text-sm">
-					© {new Date().getFullYear()} BitsOf LLC
+					© {new Date().getFullYear()} Bitsof LLC
 				</div>
 				<div class="flex items-center gap-6">
 					<a href={`mailto:${CONTACT_EMAIL}`} class="text-gray-500 hover:text-white transition-colors text-sm">{CONTACT_EMAIL}</a>
-					<a 
-						href={LINKEDIN_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="text-gray-500 hover:text-white transition-colors"
-					>
-						<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+					<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-white transition-colors" aria-label="LinkedIn">
+						<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d={linkedinIcon}></path></svg>
 					</a>
 					<a href="/terms" class="text-gray-500 hover:text-white transition-colors text-sm">Terms</a>
 					<a href="/privacy" class="text-gray-500 hover:text-white transition-colors text-sm">Privacy</a>
