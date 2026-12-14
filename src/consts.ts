@@ -1,7 +1,7 @@
 // Hero copy (Marketing, final 2026-12-14). Single strings so a follow-up PR can swap them in one place.
-export const HERO_HEADLINE = 'Your fractional CTO, without the full-time hire.';
-export const HERO_SUBHEAD = 'I find where your business is losing time and money, then fix the biggest leaks with AI and simple software, so you spend less and make more.';
-export const SITE_TITLE = `Bitsof | ${HERO_HEADLINE}`;
+export const HERO_HEADLINE = 'You didn\'t start a business to fix tech.';
+export const HERO_SUBHEAD = 'I find where your business is losing time and money, fix the biggest problems with AI and simple software, and keep it all running, so you can get back to your customers.';
+export const SITE_TITLE = 'Bitsof | Tech help for small businesses, so you save time and make more money';
 export const SITE_DESCRIPTION = HERO_SUBHEAD;
 export const SITE_URL = 'https://www.bitsof.work';
 export const CONTACT_EMAIL = 'jeffo@jeffo.io';
@@ -30,11 +30,19 @@ export const BUILT_ITEMS: { name: string; desc: string; url: string | null; logo
 	{ name: 'Cali Rice Valley', desc: 'Makes fresh wide rice noodles for restaurants and retailers.', url: null, logo: null, mono: 'CR' },
 ];
 
-// Results section stats. PROJECTS_SHIPPED counts only real shipped products (the 6 in BUILT_ITEMS), not forks, classwork or empty repos.
+// Results section stats. Every figure is a rounded-down "+" of a real total. Sources (read 2026-12-14):
+// MIA_REVENUE: Shopify Analytics, store 6urz96-rr, total sales $249,170.27, Jan 13 to Dec 14 2026, 840 orders.
+//   (Gross sales $518,877.30 is inflated, not used.) Call it "sales", not cash: some net-terms orders are pending.
+// VIEWS: Post Bridge post analytics, YapSpan + YapLearn posts, all time (only posts published through Post Bridge, from 2026-07-06):
+//   1,221 posts. Instagram 596 posts 444,906 views; TikTok 382 posts 95,229; YouTube 243 posts 63,563. Total 603,698.
+// PROJECTS_ON_GITHUB: every GitHub repo Jeff has touched (owned incl. forks, orgs, collaborator, contributed to), deduped = 92
+//   (see ~/yapdo-verify/bitsof-owner-first/github-repo-sources.tsv). These are repos, not "shipped products".
 // USERS_IMPACTED: PostHog project 464391, all-time unique people (3,794 raw) minus localhost/preview hosts, internal emails,
-// Linux/headless and Bay Area anonymous traffic = 1,909, rounded down to a conservative 1,500. Re-check before raising it.
-// Do NOT add a "people reached by YapSpan" figure until a real source backs it (the design mockup's 40,000+ is unverified).
-export const PROJECTS_SHIPPED = '6+';
+//   Linux/headless and Bay Area anonymous traffic = 1,909, rounded down to a conservative 1,500. Re-check before raising it.
+// Do NOT add a "reach" figure (the old 40,000+ for YapSpan) until a real source backs it.
+export const MIA_REVENUE = '$240K+';
+export const VIEWS = '600K+';
+export const PROJECTS_ON_GITHUB = '90+';
 export const USERS_IMPACTED: string | null = '1,500+';
 
 // Approved copy, not shown on the page in the redesign (the Work header stays one line). Kept on purpose.
