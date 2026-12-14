@@ -11,4 +11,4 @@ export const JEFF_PHOTO: string | null = null;
 // Stripe Payment Links. TODO(Jeff): create these in the Stripe dashboard and paste the URLs here.
 // While empty, the buttons fall back to the contact email (see offerHref in index.astro).
 export const STRIPE_LINK_REVIEW = ''; // Tech Review, $1,500 one-time
-export const STRIPE_LINK_COACHING = ''; // Build-it-yourself coaching, $1,997
+export const STRIPE_LINK_COACHING = ''; // Build-it-yourself coaching, $2,000
