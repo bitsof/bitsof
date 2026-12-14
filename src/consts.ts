@@ -1,12 +1,11 @@
-export const SITE_TITLE = 'Jeff Do: Your tech person, without hiring one';
+export const SITE_TITLE = 'Bitsof | Your tech person, without hiring one';
 export const SITE_DESCRIPTION = 'I handle all your tech, so you can run your business. Jeff Do works with small businesses like restaurants, manufacturers, construction firms and real estate teams.';
 export const SITE_URL = 'https://www.bitsof.work';
 export const CONTACT_EMAIL = 'jeffo@jeffo.io';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/jeffery-do';
 
-// Photo of Jeff. TODO(Jeff): drop a headshot at public/images/jeff.jpg and set this to '/images/jeff.jpg'.
-// While null, the page shows a clearly marked placeholder.
-export const JEFF_PHOTO: string | null = null;
+// Photo of Jeff (his X profile photo, 400x400 is the largest X serves), at public/images/jeff.jpg.
+export const JEFF_PHOTO: string | null = '/images/jeff.jpg';
 
 // Stripe Payment Links. TODO(Jeff): create these in the Stripe dashboard and paste the URLs here.
 // While empty, the buttons fall back to the contact email (see offerHref in index.astro).
