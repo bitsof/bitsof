@@ -9,7 +9,12 @@ import {
 	STRIPE_LINK_REVIEW,
 	STRIPE_LINK_COACHING,
 	TOOLS_LOGOS,
-	TEXT_LINK,
+	EMAIL_LINK,
+	HERO_HEADLINE,
+	HERO_SUBHEAD,
+	PROJECTS_SHIPPED,
+	USERS_IMPACTED,
+	WORK_RESULTS,
 	BUILT_ITEMS,
 	SOCIAL_LINE,
 } from '../consts';
@@ -20,19 +25,21 @@ const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURI
 const offerHref = (stripeLink: string, subject: string) => (stripeLink || mailto(subject));
 
 const problems = [
-	{ q: 'Leads come in while I\'m busy with customers, and by the time I call back, they\'ve gone with someone else.', fix: 'I set up automatic replies and follow-ups, so every new lead gets a quick answer, even after hours.' },
-	{ q: 'I tried AI to save time, but it keeps getting things wrong or breaking, and I spend part of every day fixing it.', fix: 'I set up AI for specific jobs with checks built in, test it, and keep it running, so you\'re not the one babysitting it.' },
-	{ q: 'I don\'t know what\'s really on the shelf until we run out, and counting inventory eats my weekends.', fix: 'I connect your sales and inventory so you can see what\'s running low, with alerts before you run out.' },
-	{ q: 'When something breaks, like the Wi-Fi, the register or a printer, I\'m stuck fixing it with no idea where to start.', fix: 'I\'m the person you call. I fix it or deal with the vendor, and set things up so it happens less.' },
-	{ q: 'I got my sales team a CRM, but half of them don\'t use it, and I can\'t tell who followed up on what.', fix: 'I set up your CRM, phones and lead routing so every lead has an owner and a next step.' },
-	{ q: 'I know I should ask for reviews and post more, but I\'m the whole marketing department.', fix: 'I set up automatic review requests after every job, draft replies for you to approve, and keep your listings current.' },
-	{ q: 'My sales, my books and my schedule are all in different apps, and I\'m the one moving numbers between them.', fix: 'I automate it so you don\'t have to. Everything goes where it needs to, on its own.' },
-	{ q: 'I know there\'s a better way to run this business, but I don\'t have time to find it.', fix: 'I figure out and build exactly what your business needs to run smoother.' },
-		{ q: 'Getting paid is a chore. I\'m chasing invoices and checking who paid by hand.', fix: 'I set up invoicing and reminders that run on their own, so the money comes in without you chasing it.' },
-		{ q: 'Customers can\'t book with me easily, so I lose them to whoever\'s easier.', fix: 'I set up online booking that fits how you work, with reminders, so fewer people no-show.' },
-		{ q: 'Every new hire takes days to get set up with email, logins and tools.', fix: 'I make onboarding a checklist I run for you, so new people are working on day one.' },
-		{ q: 'If my laptop died or someone got hacked, I\'m not sure what we\'d lose.', fix: 'I set up backups and lock down your accounts, so one bad day doesn\'t take your business down.' },
+	// The first VISIBLE_PROBLEMS are shown (time and money first). The rest sit behind "See more".
+	{ label: 'Leads', q: 'Leads come in while I\'m busy with customers, and by the time I call back, they\'ve gone with someone else.', fix: 'I set up automatic replies and follow-ups, so every new lead gets a quick answer, even after hours.' },
+	{ label: 'Getting paid', q: 'Getting paid is a chore. I\'m chasing invoices and checking who paid by hand.', fix: 'I set up invoicing and reminders that run on their own, so the money comes in without you chasing it.' },
+	{ label: 'Inventory', q: 'I don\'t know what\'s really on the shelf until we run out, and counting inventory eats my weekends.', fix: 'I connect your sales and inventory so you can see what\'s running low, with alerts before you run out.' },
+	{ label: 'AI fixes', q: 'I tried AI to save time, but it keeps getting things wrong or breaking, and I spend part of every day fixing it.', fix: 'I set up AI for specific jobs with checks built in, test it, and keep it running, so you\'re not the one babysitting it.' },
+	{ label: 'Booking', q: 'Customers can\'t book with me easily, so I lose them to whoever\'s easier.', fix: 'I set up online booking that fits how you work, with reminders, so fewer people no-show.' },
+	{ label: 'Disconnected apps', q: 'My sales, my books and my schedule are all in different apps, and I\'m the one moving numbers between them.', fix: 'I automate it so you don\'t have to. Everything goes where it needs to, on its own.' },
+	{ label: 'Tech support', q: 'When something breaks, like the Wi-Fi, the register or a printer, I\'m stuck fixing it with no idea where to start.', fix: 'I\'m the person you call. I fix it or deal with the vendor, and set things up so it happens less.' },
+	{ label: 'Sales follow-up', q: 'I got my sales team a CRM, but half of them don\'t use it, and I can\'t tell who followed up on what.', fix: 'I set up your CRM, phones and lead routing so every lead has an owner and a next step.' },
+	{ label: 'Reviews', q: 'I know I should ask for reviews and post more, but I\'m the whole marketing department.', fix: 'I set up automatic review requests after every job, draft replies for you to approve, and keep your listings current.' },
+	{ label: 'A better way', q: 'I know there\'s a better way to run this business, but I don\'t have time to find it.', fix: 'I figure out and build exactly what your business needs to run smoother.' },
+	{ label: 'Onboarding', q: 'Every new hire takes days to get set up with email, logins and tools.', fix: 'I make onboarding a checklist I run for you, so new people are working on day one.' },
+	{ label: 'Backups and security', q: 'If my laptop died or someone got hacked, I\'m not sure what we\'d lose.', fix: 'I set up backups and lock down your accounts, so one bad day doesn\'t take your business down.' },
 ];
+const VISIBLE_PROBLEMS = 6;
 
 const steps = [
 	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what\'s broken. You and I agree on a goal in hours saved per week.' },
@@ -62,10 +69,10 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 			<div>
 				<p class="text-lg text-gray-400 mb-4 font-medium">Hi, I'm Jeff Do.</p>
 				<h1 class="text-5xl md:text-7xl font-bold mb-6 leading-[1.1] text-white">
-					Your tech person, without hiring one.
+					{HERO_HEADLINE}
 				</h1>
 				<p class="text-xl md:text-2xl text-gray-400 max-w-3xl mb-8 leading-relaxed">
-					I handle all your tech, so you can run your business.
+					{HERO_SUBHEAD}
 				</p>
 				<p class="text-gray-500 mb-10">
 					For small businesses: restaurants, manufacturing, construction, real estate, and more.
@@ -103,45 +110,34 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 			</div>
 		</section>
 
-		<!-- 2. Problems -->
-		<section id="problems" class="py-20 border-t border-gray-800">
-			<div class="mb-12">
-				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Sound familiar?</h2>
-				<p class="text-lg text-gray-400 max-w-2xl">These are the things business owners tell me. I fix them.</p>
+		<!-- 1b. Results (leads the page after the hero) -->
+		<section id="results" class="py-16 border-t border-gray-800">
+			<div class="mb-10">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Results</h2>
+				<p class="text-lg text-gray-400 max-w-2xl">Where I've worked, and what I've shipped.</p>
 			</div>
-			<ul class="grid md:grid-cols-2 gap-4">
-				{problems.map((p) => (
-					<li class="p-6 rounded-xl border border-gray-800 leading-relaxed">
-						<p class="text-gray-300 mb-3">&ldquo;{p.q}&rdquo;</p>
-						<p class="text-gray-400"><span class="font-semibold text-white">What I do:</span> {p.fix}</p>
+			<dl class="grid grid-cols-2 gap-6 mb-10 max-w-2xl">
+				<div class="p-6 rounded-xl border border-gray-700 bg-gray-900/40 flex flex-col">
+					<dt class="text-gray-400 text-sm order-2">projects shipped</dt>
+					<dd class="text-4xl md:text-5xl font-bold text-white">{PROJECTS_SHIPPED}</dd>
+				</div>
+				{USERS_IMPACTED && (
+					<div class="p-6 rounded-xl border border-gray-700 bg-gray-900/40 flex flex-col">
+						<dt class="text-gray-400 text-sm order-2">users across my apps and sites</dt>
+						<dd class="text-4xl md:text-5xl font-bold text-white">{USERS_IMPACTED}</dd>
+					</div>
+				)}
+			</dl>
+			<ul class="grid md:grid-cols-3 gap-6 mb-6">
+				{WORK_RESULTS.map((w) => (
+					<li class="p-6 rounded-xl border border-gray-700 bg-gray-900/40 flex flex-col h-full">
+						<h3 class="font-semibold text-white text-xl">{w.name}</h3>
+						<p class="text-gray-500 text-sm mb-3">{w.role}</p>
+						<p class="text-gray-400 leading-relaxed">{w.what}</p>
 					</li>
 				))}
 			</ul>
-			<div id="how-it-works" class="mt-16">
-				<h3 class="text-2xl md:text-3xl font-bold text-white mb-4">How it works with me.</h3>
-				<p class="text-lg text-gray-400 max-w-2xl mb-6 leading-relaxed">Text me the problem. I'll figure out what to do and take care of it, so you can rest easy. Need a change to your website? I'll usually have it done the same day, so you can keep selling.</p>
-				<a href={TEXT_LINK} class="inline-flex items-center px-8 py-4 bg-white text-black text-lg font-semibold rounded-lg hover:bg-gray-200 transition-colors">Text me</a>
-			</div>
-		</section>
-
-		<!-- 3. Proof -->
-		<section id="proof" class="py-20 border-t border-gray-800">
-			<div class="mb-12">
-				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why me</h2>
-				<p class="text-lg text-gray-400 max-w-2xl">Where I've worked, and what I've built.</p>
-			</div>
-			<div class="grid md:grid-cols-2 gap-6 mb-12">
-				<div class="p-6 rounded-xl border border-gray-800">
-					<h3 class="font-semibold text-white text-xl mb-2">Apple</h3>
-					<p class="text-gray-400">At Apple, I built automations for the Safari browser that many of you use every day.</p>
-				</div>
-				<div class="p-6 rounded-xl border border-gray-800">
-					<h3 class="font-semibold text-white text-xl mb-2">PlayStation</h3>
-					<p class="text-gray-400">At PlayStation, I helped power the PlayStation Store. I ran the system that tracks what millions of players own, and built the tools behind store experiments and marketing.</p>
-				</div>
-			</div>
-			<h3 class="text-xl font-semibold text-white mb-4">What I've built</h3>
-			<ul class="grid sm:grid-cols-2 gap-4 mb-8">
+			<ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 				{BUILT_ITEMS.map((item) => {
 					const inner = (
 						<>
@@ -159,14 +155,58 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 					return (
 						<li>
 							{item.url ? (
-								<a href={item.url} target="_blank" rel="noopener" class="flex items-start gap-4 p-4 rounded-xl border border-gray-800 hover:border-gray-500 transition-colors h-full">{inner}</a>
+								<a href={item.url} target="_blank" rel="noopener" class="flex items-start gap-4 p-4 rounded-xl border border-gray-700 bg-gray-900/40 hover:border-gray-500 transition-colors h-full">{inner}</a>
 							) : (
-								<div class="flex items-start gap-4 p-4 rounded-xl border border-gray-800 h-full">{inner}</div>
+								<div class="flex items-start gap-4 p-4 rounded-xl border border-gray-700 bg-gray-900/40 h-full">{inner}</div>
 							)}
 						</li>
 					);
 				})}
 			</ul>
+		</section>
+
+		<!-- 2. Problems -->
+		<section id="problems" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Sound familiar?</h2>
+				<p class="text-lg text-gray-400 max-w-2xl">These are the things business owners tell me. I fix them.</p>
+			</div>
+			<ul class="grid md:grid-cols-2 gap-6 auto-rows-fr">
+				{problems.slice(0, VISIBLE_PROBLEMS).map((p) => (
+					<li class="p-6 rounded-xl border border-gray-700 bg-gray-900/40 leading-relaxed h-full">
+						<p class="font-bold text-white mb-2">{p.label}</p>
+						<p class="text-gray-300 mb-3">&ldquo;{p.q}&rdquo;</p>
+						<p class="text-gray-400"><span class="font-semibold text-white">What I do:</span> {p.fix}</p>
+					</li>
+				))}
+			</ul>
+			<details class="group mt-6">
+				<summary class="cursor-pointer list-none inline-flex items-center px-6 py-3 border border-gray-600 text-white font-semibold rounded-lg hover:border-white transition-colors">
+					<span class="group-open:hidden">See more</span>
+					<span class="hidden group-open:inline">See less</span>
+				</summary>
+				<ul class="grid md:grid-cols-2 gap-6 auto-rows-fr mt-6">
+					{problems.slice(VISIBLE_PROBLEMS).map((p) => (
+						<li class="p-6 rounded-xl border border-gray-700 bg-gray-900/40 leading-relaxed h-full">
+							<p class="font-bold text-white mb-2">{p.label}</p>
+							<p class="text-gray-300 mb-3">&ldquo;{p.q}&rdquo;</p>
+							<p class="text-gray-400"><span class="font-semibold text-white">What I do:</span> {p.fix}</p>
+						</li>
+					))}
+				</ul>
+			</details>
+			<div id="how-it-works" class="mt-16">
+				<h3 class="text-2xl md:text-3xl font-bold text-white mb-4">How it works with me.</h3>
+				<p class="text-lg text-gray-400 max-w-2xl mb-6 leading-relaxed">Email me the problem. I'll figure out what to do and take care of it, so you can rest easy. Need a change to your website? I'll usually have it done the same day, so you can keep selling.</p>
+				<a href={EMAIL_LINK} class="inline-flex items-center px-8 py-4 bg-white text-black text-lg font-semibold rounded-lg hover:bg-gray-200 transition-colors">Email me</a>
+			</div>
+		</section>
+
+		<!-- 3. Proof -->
+		<section id="proof" class="py-20 border-t border-gray-800">
+			<div class="mb-12">
+				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why me</h2>
+			</div>
 			<p class="text-gray-400 max-w-3xl mb-6">{SOCIAL_LINE}</p>
 			<p class="text-gray-400 max-w-3xl">
 				I use AI every day to run my businesses: building apps, managing inventory, growing sales, and keeping the books. Now I set up the same tools for you.

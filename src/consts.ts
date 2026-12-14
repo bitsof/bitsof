@@ -1,9 +1,12 @@
-export const SITE_TITLE = 'Bitsof | Your tech person, without hiring one';
-export const SITE_DESCRIPTION = 'I handle all your tech, so you can run your business. Jeff Do works with small businesses like restaurants, manufacturers, construction firms and real estate teams.';
+// Hero copy (Marketing, final 2026-12-14). Single strings so a follow-up PR can swap them in one place.
+export const HERO_HEADLINE = 'Your fractional CTO, without the full-time hire.';
+export const HERO_SUBHEAD = 'I find where your business is losing time and money, then fix the biggest leaks with AI and simple software, so you spend less and make more.';
+export const SITE_TITLE = `Bitsof | ${HERO_HEADLINE}`;
+export const SITE_DESCRIPTION = HERO_SUBHEAD;
 export const SITE_URL = 'https://www.bitsof.work';
 export const CONTACT_EMAIL = 'jeffo@jeffo.io';
-// "Text me" button target. No phone number yet, so it opens the contact email. Swap for an sms: link later.
-export const TEXT_LINK = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Text me')}`;
+// "Email me" button target. Opens the contact email.
+export const EMAIL_LINK = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Email me')}`;
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/jeffery-do';
 
 // Photo of Jeff (his X profile photo, 400x400 is the largest X serves), at public/images/jeff.jpg.
@@ -24,6 +27,19 @@ export const BUILT_ITEMS: { name: string; desc: string; url: string | null; logo
 	{ name: 'DoMore', desc: 'A screen-time blocker that works like a game. You earn your scrolling minutes by walking.', url: 'https://domore.yapdo.xyz', logo: '/built/domore.png' },
 	{ name: 'Made in America Container', desc: 'A plastic container maker and distributor for food service, retail and industrial customers.', url: 'https://miacontainers.com', logo: '/built/mia.svg', onWhite: true },
 	{ name: 'Cali Rice Valley', desc: 'Makes fresh wide rice noodles for restaurants and retailers.', url: null, logo: null, mono: 'CR' },
+];
+
+// Results section stats. PROJECTS_SHIPPED counts only real shipped products (the 6 in BUILT_ITEMS), not forks, classwork or empty repos.
+// USERS_IMPACTED: PostHog project 464391, all-time unique people (3,794 raw) minus localhost/preview hosts, internal emails,
+// Linux/headless and Bay Area anonymous traffic = 1,909, rounded down to a conservative 1,500. Re-check before raising it.
+export const PROJECTS_SHIPPED = '6+';
+export const USERS_IMPACTED: string | null = '1,500+';
+
+// Results table: where I've worked and what I've shipped. role = short line, what = what it was.
+export const WORK_RESULTS: { name: string; role: string; what: string }[] = [
+	{ name: 'Bitsof', role: 'Now', what: 'Tech guy, helping small businesses solve all their tech problems.' },
+	{ name: 'PlayStation', role: '2022 to 2024, Software Engineer', what: 'Ran the system that tracks what millions of players own on the PlayStation Store, and built the tools behind store experiments and marketing.' },
+	{ name: 'Apple', role: '2021, Software Engineer in Test', what: 'Built automated testing systems for the Safari browser.' },
 ];
 
 export const SOCIAL_LINE = 'I run social media for my own brands on Instagram, TikTok, YouTube and X, so I know what it takes to get seen.';
