@@ -14,6 +14,20 @@ export const JEFF_PHOTO: string | null = '/images/jeff.jpg';
 export const STRIPE_LINK_REVIEW = ''; // Tech Review, $1,500 one-time
 export const STRIPE_LINK_COACHING = ''; // Build-it-yourself coaching, $2,000
 
+// "What I've built" row in Why me. Add an item by appending an entry.
+// logo: file under public/built/ (each site's own favicon/app icon). null = text monogram (see `mono`).
+// url: null = shown without a link. Source list: jeffo.io Projects (+ its pre-2026-12-14 showcase for MIA and Cali Rice Valley).
+export const BUILT_ITEMS: { name: string; desc: string; url: string | null; logo: string | null; mono?: string; onWhite?: boolean }[] = [
+	{ name: 'YapSpan', desc: 'A longevity app. A short quiz estimates how long you\'ll live and shows which habit adds the most years.', url: 'https://yapspan.com', logo: '/built/yapspan.png' },
+	{ name: 'YapLearn', desc: 'An app that helps you learn any language using AI.', url: 'https://yaplearn.xyz', logo: '/built/yaplearn.png' },
+	{ name: 'YapDo', desc: 'An AI voice to-do list. You talk through everything on your plate and it helps you decide what to do next.', url: 'https://yapdo.xyz', logo: '/built/yapdo.png' },
+	{ name: 'DoMore', desc: 'A screen-time blocker that works like a game. You earn your scrolling minutes by walking.', url: 'https://domore.yapdo.xyz', logo: '/built/domore.png' },
+	{ name: 'Made in America Container', desc: 'A plastic container maker and distributor for food service, retail and industrial customers.', url: 'https://miacontainers.com', logo: '/built/mia.svg', onWhite: true },
+	{ name: 'Cali Rice Valley', desc: 'Makes fresh wide rice noodles for restaurants and retailers.', url: null, logo: null, mono: 'CR' },
+];
+
+export const SOCIAL_LINE = 'I run social media for my own brands on Instagram, TikTok, YouTube and X, so I know what it takes to get seen.';
+
 // "Works with the tools you already use" logo row. Add a tool by appending an entry.
 // file: SVG under public/logos/ (Simple Icons, CC0). null = no official/CC0 SVG on file, shown as a text wordmark.
 // Logos are tools I work with; they do not imply partnership or endorsement.

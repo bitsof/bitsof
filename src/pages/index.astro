@@ -10,6 +10,8 @@ import {
 	STRIPE_LINK_COACHING,
 	TOOLS_LOGOS,
 	TEXT_LINK,
+	BUILT_ITEMS,
+	SOCIAL_LINE,
 } from '../consts';
 
 // Contact/booking: the site's only mechanism is email, so every non-payment button opens a pre-filled email.
@@ -30,13 +32,6 @@ const problems = [
 		{ q: 'Customers can\'t book with me easily, so I lose them to whoever\'s easier.', fix: 'I set up online booking that fits how you work, with reminders, so fewer people no-show.' },
 		{ q: 'Every new hire takes days to get set up with email, logins and tools.', fix: 'I make onboarding a checklist I run for you, so new people are working on day one.' },
 		{ q: 'If my laptop died or someone got hacked, I\'m not sure what we\'d lose.', fix: 'I set up backups and lock down your accounts, so one bad day doesn\'t take your business down.' },
-];
-
-const apps = [
-	{ name: 'YapSpan', url: 'https://yapspan.com' },
-	{ name: 'YapLearn', url: 'https://yaplearn.xyz' },
-	{ name: 'YapDo', url: 'https://yapdo.xyz' },
-	{ name: 'DoMore', url: null },
 ];
 
 const steps = [
@@ -145,14 +140,34 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 					<p class="text-gray-400">At PlayStation, I helped power the PlayStation Store. I ran the system that tracks what millions of players own, and built the tools behind store experiments and marketing.</p>
 				</div>
 			</div>
-			<h3 class="text-xl font-semibold text-white mb-4">Apps I built and shipped</h3>
-			<div class="flex flex-wrap gap-3 mb-8">
-				{apps.map((app) => app.url ? (
-					<a href={app.url} target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg border border-gray-700 text-white font-medium hover:border-white transition-colors">{app.name} ↗</a>
-				) : (
-					<span class="px-5 py-3 rounded-lg border border-gray-700 text-white font-medium">{app.name}</span>
-				))}
-			</div>
+			<h3 class="text-xl font-semibold text-white mb-4">What I've built</h3>
+			<ul class="grid sm:grid-cols-2 gap-4 mb-8">
+				{BUILT_ITEMS.map((item) => {
+					const inner = (
+						<>
+							{item.logo ? (
+								<img src={item.logo} alt={`${item.name} logo`} width="48" height="48" loading="lazy" class={`h-12 w-12 shrink-0 rounded-lg object-contain${item.onWhite ? ' bg-white p-1' : ''}`} />
+							) : (
+								<span class="h-12 w-12 shrink-0 rounded-lg bg-gray-800 border border-gray-700 flex items-center justify-center text-white font-bold" aria-hidden="true">{item.mono}</span>
+							)}
+							<span class="min-w-0">
+								<span class="block font-semibold text-white">{item.name}{item.url ? ' ↗' : ''}</span>
+								<span class="block text-sm text-gray-400 leading-snug">{item.desc}</span>
+							</span>
+						</>
+					);
+					return (
+						<li>
+							{item.url ? (
+								<a href={item.url} target="_blank" rel="noopener" class="flex items-start gap-4 p-4 rounded-xl border border-gray-800 hover:border-gray-500 transition-colors h-full">{inner}</a>
+							) : (
+								<div class="flex items-start gap-4 p-4 rounded-xl border border-gray-800 h-full">{inner}</div>
+							)}
+						</li>
+					);
+				})}
+			</ul>
+			<p class="text-gray-400 max-w-3xl mb-6">{SOCIAL_LINE}</p>
 			<p class="text-gray-400 max-w-3xl">
 				I use AI every day to run my businesses: building apps, managing inventory, growing sales, and keeping the books. Now I set up the same tools for you.
 			</p>
