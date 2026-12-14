@@ -38,13 +38,14 @@ const appleLogo = 'M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.
 					{m.id === 1 && (
 						<svg viewBox="0 0 100 60" class="h-full w-full">
 							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
-							<text x="15" y="14" font-size="4" fill="#9ca3af">Test Page</text>
+							<rect x="15" y="10.8" width="24" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.35"></rect>
 							<rect x="15" y="22" width="30" height="12" rx="2" class="btn1"></rect>
-							<text x="30" y="30" font-size="4" fill="white" text-anchor="middle">Submit</text>
+							<rect x="24" y="27.2" width="12" height="2.6" rx="1.3" fill="#fff" fill-opacity="0.4"></rect>
 							<rect x="55" y="22" width="30" height="12" rx="2" fill="#374151" stroke="#4b5563" stroke-width="0.5"></rect>
-							<text x="70" y="30" font-size="4" fill="#d1d5db" text-anchor="middle">Cancel</text>
+							<rect x="64" y="27.2" width="12" height="2.6" rx="1.3" fill="#fff" fill-opacity="0.3"></rect>
 							<rect x="15" y="40" width="70" height="6" rx="1" fill="#111827" stroke="#374151" stroke-width="0.3"></rect>
-							<text x="18" y="44.5" font-size="3" fill="#4ade80">✓ Click detected</text>
+							<circle cx="19.5" cy="43" r="1.4" fill="#4ade80"></circle>
+							<rect x="23" y="42" width="22" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							<g class="cursor1">
 								<circle cx="0" cy="0" r="3" fill="#3b82f6" opacity="0.3" class="ripple1"></circle>
 								<path d={cursor} fill="white" stroke="#000" stroke-width="0.3"></path>
@@ -54,7 +55,7 @@ const appleLogo = 'M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.
 					{m.id === 2 && (
 						<svg viewBox="0 0 100 60" class="h-full w-full">
 							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
-							<text x="15" y="14" font-size="4" fill="#9ca3af">Responsive Test</text>
+							<rect x="15" y="10.8" width="32" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.35"></rect>
 							<g transform="translate(20, 20)">
 								<rect class="resizeWindow" rx="2" fill="#1f2937" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2,1"></rect>
 								<g class="reflowContent">
@@ -63,25 +64,28 @@ const appleLogo = 'M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.
 									<rect x="3" y="12" width="18" height="2" fill="#4b5563" rx="0.5"></rect>
 								</g>
 							</g>
-							<text x="15" y="55" font-size="3" fill="#f59e0b">↔ 320px → 1024px</text>
-							<text x="60" y="55" font-size="3" fill="#4ade80">✓ Reflowed</text>
+							<circle cx="16.5" cy="54" r="1.4" fill="#f59e0b"></circle>
+							<rect x="20" y="53" width="26" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
+							<circle cx="61.5" cy="54" r="1.4" fill="#4ade80"></circle>
+							<rect x="65" y="53" width="16" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 						</svg>
 					)}
 					{m.id === 3 && (
 						<svg viewBox="0 0 100 60" class="h-full w-full">
 							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
-							<text x="15" y="14" font-size="4" fill="#9ca3af">Modal Test</text>
+							<rect x="15" y="10.8" width="26" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.35"></rect>
 							<rect x="15" y="22" width="25" height="8" rx="1" fill="#7c3aed"></rect>
-							<text x="27.5" y="27.5" font-size="3" fill="white" text-anchor="middle">Open</text>
+							<rect x="22" y="25" width="11" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.4"></rect>
 							<rect x="10" y="18" width="80" height="38" fill="#000" class="backdrop"></rect>
 							<g class="modal">
 								<rect x="-20" y="-15" width="40" height="30" rx="2" fill="#1f2937" stroke="#374151"></rect>
 								<rect x="-20" y="-15" width="40" height="6" rx="2" fill="#374151"></rect>
-								<text x="0" y="-10.5" font-size="3" fill="#d1d5db" text-anchor="middle">Dialog</text>
+								<rect x="-16" y="-13.2" width="14" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.4"></rect>
 								<circle cx="17" cy="-12" r="2" fill="#ef4444"></circle>
-								<text x="0" y="2" font-size="3" fill="#9ca3af" text-anchor="middle">Modal content</text>
+								<rect x="-15" y="-3" width="30" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.3"></rect>
+								<rect x="-15" y="1.5" width="20" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.25"></rect>
 								<rect x="-10" y="8" width="20" height="5" rx="1" fill="#2563eb"></rect>
-								<text x="0" y="12" font-size="2.5" fill="white" text-anchor="middle">Confirm</text>
+								<rect x="-5" y="9.4" width="10" height="2.2" rx="1.1" fill="#fff" fill-opacity="0.4"></rect>
 							</g>
 							<g class="cursorModal"><path d={cursor} fill="white" stroke="#000" stroke-width="0.3"></path></g>
 						</svg>
@@ -89,55 +93,58 @@ const appleLogo = 'M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.
 					{m.id === 4 && (
 						<svg viewBox="0 0 100 60" class="h-full w-full">
 							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
-							<text x="15" y="14" font-size="4" fill="#9ca3af">Edge Detection</text>
+							<rect x="15" y="10.8" width="30" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.35"></rect>
 							<rect x="15" y="20" width="60" height="25" rx="1" fill="#111827" class="overflowBorder" stroke-width="1" stroke-dasharray="3,2"></rect>
-							<text x="17" y="26" font-size="3" fill="#9ca3af">viewport</text>
+							<rect x="18" y="23.8" width="14" height="2" rx="1.0" fill="#fff" fill-opacity="0.25"></rect>
 							<g class="slideElement">
 								<rect x="20" y="28" width="45" height="12" rx="1" fill="#3b82f6" opacity="0.8"></rect>
-								<text x="42.5" y="36" font-size="4" fill="white" text-anchor="middle">Element</text>
+								<rect x="27" y="32.6" width="31" height="2.8" rx="1.4" fill="#fff" fill-opacity="0.4"></rect>
 							</g>
 							<g class="warning">
-								<text x="78" y="35" font-size="6" fill="#ef4444">⚠</text>
-								<text x="20" y="52" font-size="3" fill="#ef4444">Overflow detected!</text>
+								<circle cx="80" cy="33" r="2.4" fill="#ef4444"></circle>
+								<circle cx="21.5" cy="51" r="1.4" fill="#ef4444"></circle>
+								<rect x="25" y="50" width="24" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							</g>
-							<text x="55" y="52" font-size="3" fill="#4ade80">✓ Clipping check</text>
+							<circle cx="56.5" cy="51" r="1.4" fill="#4ade80"></circle>
+							<rect x="60" y="50" width="20" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 						</svg>
 					)}
 					{m.id === 5 && (
 						<svg viewBox="0 0 100 60" class="h-full w-full">
 							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
-							<text x="15" y="14" font-size="4" fill="#9ca3af">Performance</text>
-							<text x="12" y="24" font-size="3" fill="#9ca3af">DOM:</text>
+							<rect x="15" y="10.8" width="28" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.35"></rect>
+							<rect x="12" y="21.2" width="10" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							<rect x="28" y="20" width="0" height="4" fill="#22c55e" class="wf1"></rect>
-							<text x="55" y="24" font-size="3" fill="#22c55e" class="numTick">124ms</text>
-							<text x="12" y="31" font-size="3" fill="#9ca3af">CSS:</text>
+							<circle cx="58" cy="22" r="1.4" fill="#22c55e" class="numTick"></circle>
+							<rect x="12" y="28.2" width="8" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							<rect x="28" y="27" width="0" height="4" fill="#3b82f6" class="wf2"></rect>
-							<text x="65" y="31" font-size="3" fill="#3b82f6" class="numTick">187ms</text>
-							<text x="12" y="38" font-size="3" fill="#9ca3af">JS:</text>
+							<circle cx="68" cy="29" r="1.4" fill="#22c55e" class="numTick"></circle>
+							<rect x="12" y="35.2" width="6" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							<rect x="28" y="34" width="0" height="4" fill="#f59e0b" class="wf3"></rect>
-							<text x="50" y="38" font-size="3" fill="#f59e0b" class="numTick">98ms</text>
-							<text x="12" y="45" font-size="3" fill="#9ca3af">Paint:</text>
+							<circle cx="53" cy="36" r="1.4" fill="#22c55e" class="numTick"></circle>
+							<rect x="12" y="42.2" width="11" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							<rect x="28" y="41" width="0" height="4" fill="#8b5cf6" class="wf4"></rect>
-							<text x="70" y="45" font-size="3" fill="#a78bfa" class="numTick">215ms</text>
+							<circle cx="73" cy="43" r="1.4" fill="#f59e0b" class="numTick"></circle>
 							<rect x="12" y="50" width="76" height="1" fill="#374151"></rect>
 							<rect x="12" y="50" height="1" fill="#4ade80" class="timerBar"></rect>
-							<text x="12" y="57" font-size="3" fill="#4ade80">Total: 624ms ✓</text>
+							<circle cx="13.5" cy="56" r="1.4" fill="#4ade80"></circle>
+							<rect x="17" y="55" width="26" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 						</svg>
 					)}
 					{m.id === 6 && (
 						<svg viewBox="0 0 100 60" class="h-full w-full">
 							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
-							<text x="15" y="14" font-size="4" fill="#9ca3af">Form Input</text>
-							<text x="12" y="26" font-size="3" fill="#9ca3af">Email:</text>
+							<rect x="15" y="10.8" width="22" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.35"></rect>
+							<rect x="12" y="24" width="10" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							<rect x="28" y="21" width="60" height="8" rx="1" fill="#111827" stroke="#374151" stroke-width="0.5"></rect>
 							<clipPath id="ats-text-clip"><rect x="30" y="23" class="typingText" height="4"></rect></clipPath>
-							<text x="30" y="27" font-size="3" fill="#e5e7eb" clip-path="url(#ats-text-clip)">test@example.com</text>
+							<rect x="30" y="24.2" width="40" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.4" clip-path="url(#ats-text-clip)"></rect>
 							<rect x="30" y="23" width="1" height="4" fill="#3b82f6" class="textCursor" style="transform: translateX(40px)"></rect>
-							<text x="12" y="40" font-size="3" fill="#9ca3af">Pass:</text>
+							<rect x="12" y="38" width="8" height="2" rx="1.0" fill="#fff" fill-opacity="0.3"></rect>
 							<rect x="28" y="35" width="60" height="8" rx="1" fill="#111827" stroke="#374151" stroke-width="0.5"></rect>
-							<text x="30" y="41" font-size="3" fill="#9ca3af">••••••••</text>
+							<rect x="30" y="38" width="22" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.25"></rect>
 							<rect x="28" y="48" width="30" height="7" rx="1" fill="#22c55e"></rect>
-							<text x="43" y="53" font-size="3" fill="#052e16" text-anchor="middle">Submit</text>
+							<rect x="36" y="50.4" width="14" height="2.4" rx="1.2" fill="#fff" fill-opacity="0.4"></rect>
 							<g class="inputCursor"><path d={cursor} fill="white" stroke="#000" stroke-width="0.3"></path></g>
 						</svg>
 					)}
