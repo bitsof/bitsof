@@ -1,6 +1,6 @@
 // Hero copy (Marketing, final 2026-12-14). Single strings so a follow-up PR can swap them in one place.
-export const HERO_HEADLINE = 'You didn\'t start a business to fix tech.';
-export const HERO_SUBHEAD = 'I find where your business is losing time and money, fix the biggest problems with AI and simple software, and keep it all running, so you can get back to your customers.';
+export const HERO_HEADLINE = 'Stop being your own IT guy.';
+export const HERO_SUBHEAD = 'You run the business. I\'ll handle the website, leads, ads and AI, start to finish.';
 export const SITE_TITLE = 'Bitsof | Tech help for small businesses, so you save time and make more money';
 export const SITE_DESCRIPTION = HERO_SUBHEAD;
 export const SITE_URL = 'https://www.bitsof.work';
