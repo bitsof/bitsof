@@ -14,7 +14,9 @@ import {
 	EMAIL_LINK,
 	HERO_HEADLINE,
 	HERO_SUBHEAD,
-	PROJECTS_SHIPPED,
+	MIA_REVENUE,
+		VIEWS,
+		PROJECTS_ON_GITHUB,
 	USERS_IMPACTED,
 	BUILT_ITEMS,
 } from '../consts';
@@ -22,6 +24,7 @@ import shotYapspan from '../assets/work/shot-yapspan-d.jpg';
 import shotYapdo from '../assets/work/shot-yapdo-m.jpg';
 import shotYaplearn from '../assets/work/shot-yaplearn-d.jpg';
 import shotDomore from '../assets/work/shot-domore-d.jpg';
+import shotMia from '../assets/work/shot-mia-d.jpg';
 
 // Contact/booking: the site's only mechanism is email, so every non-payment button opens a pre-filled email.
 const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
@@ -34,7 +37,7 @@ const ringSurface = 'focus-visible:outline-none focus-visible:ring-2 focus-visib
 const ringNight = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-periwinkle focus-visible:ring-offset-2 focus-visible:ring-offset-night';
 
 // The highlighter swipe goes on the role words; the headline text itself is unchanged.
-const HERO_MARK = 'fractional CTO';
+const HERO_MARK = 'fix tech';
 const [heroBefore, heroAfter] = HERO_HEADLINE.split(HERO_MARK);
 
 const problems = [
@@ -100,11 +103,11 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 					<span class="relative flex h-2 w-2" aria-hidden="true"><span class="relative inline-flex h-2 w-2 rounded-full bg-ok"></span></span>
 					Taking 2 new clients a month
 				</div>
-				<p class="enter mt-8 font-mono text-eyebrow uppercase text-ink-muted" style="--i:1">Fractional CTO <span class="text-ink-muted" aria-hidden="true">/</span> Bay Area</p>
-				<h1 class="enter mt-4 font-display text-display text-ink" style="--i:2">{heroBefore}<span class="mark [box-decoration-break:clone]">{HERO_MARK}</span>{heroAfter.split('full-time')[0]}<span class="whitespace-nowrap">full-time</span>{heroAfter.split('full-time')[1]}</h1>
+				<p class="enter mt-8 font-mono text-eyebrow uppercase leading-[1.5] text-ink-muted" style="--i:1">Tech help for small businesses <span class="text-ink-muted" aria-hidden="true">/</span> Bay Area</p>
+				<h1 class="enter mt-4 font-display text-display text-ink" style="--i:2">{heroBefore}<span class="mark whitespace-nowrap">{HERO_MARK}</span>{heroAfter}</h1>
 				<p class="enter mt-7 max-w-[34rem] text-lead text-ink-body" style="--i:3">{HERO_SUBHEAD}</p>
 				<div class="enter mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
-					<a id="cta-hero" href={EMAIL_LINK} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>Email me <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
+					<a id="cta-hero" href={EMAIL_LINK} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>Book a Tech Review <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
 					<a href="#offers" class={btnSecondary.replace(ringSurface, ring)}>See offers and prices</a>
 				</div>
 				<!-- Proof strip: Apple / PlayStation / 4 apps -->
@@ -166,7 +169,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						</div>
 					</div>
 				</div>
-				<p class="mx-auto mt-8 max-w-[27rem] text-[14px] leading-relaxed text-ink-muted">Based in the Bay Area. Former Apple and PlayStation engineer. Tech guy, helping small businesses solve all their tech problems.</p>
+				<p class="mx-auto mt-8 max-w-[27rem] text-[14px] leading-relaxed text-ink-muted">Tech guy, helping small businesses solve all their tech problems. Former Apple and PlayStation engineer, based in the Bay Area.</p>
 			</div>
 		</div>
 	</section>
@@ -177,24 +180,29 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			<div class="mx-auto grid max-w-page grid-cols-1 gap-12 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-12">
 				<div class="lg:col-span-4">
 					<p class="font-mono text-eyebrow uppercase text-periwinkle">Results</p>
-					<h2 id="results-h" class="mt-4 font-display text-h2">Shipped, not just planned.</h2>
-					<p class="mt-5 text-body text-night-body">I build and run real products every day. The same habits go into your business.</p>
+					<h2 id="results-h" class="mt-4 font-display text-h2">Why owners trust me with their tech</h2>
+					<p class="mt-5 text-body text-night-body">I build and run real software every day, for my own apps and for businesses like yours. You get someone who's done it, not someone learning on your dime.</p>
 				</div>
+				<!-- Owner-facing proof first (MIA sales), then the credibility band. -->
 				<dl class="grid grid-cols-2 gap-px self-end overflow-hidden rounded-card bg-night-line sm:grid-cols-3 lg:col-span-8">
+					<div class="col-span-2 flex flex-col bg-night p-5 sm:col-span-3 sm:p-6 md:p-8">
+						<dt class="order-2 mt-4 max-w-md text-small text-night-body">in sales at Made in America Container in 2026, a family business I run the tech for</dt>
+						<dd class={`order-1 ${statNum}`}>{MIA_REVENUE}</dd>
+					</div>
 					<div class="flex flex-col bg-night p-5 sm:p-6 md:p-8">
-						<dt class="order-2 mt-4 text-small text-night-body">projects shipped</dt>
-						<dd class={`order-1 ${statNum}`}>{PROJECTS_SHIPPED}</dd>
+						<dt class="order-2 mt-4 text-small text-night-body">views on my apps' social posts</dt>
+						<dd class={`order-1 ${statNum}`}>{VIEWS}</dd>
+					</div>
+					<div class="flex flex-col bg-night p-5 sm:p-6 md:p-8">
+						<dt class="order-2 mt-4 text-small text-night-body">projects on GitHub</dt>
+						<dd class={`order-1 ${statNum}`}>{PROJECTS_ON_GITHUB}</dd>
 					</div>
 					{USERS_IMPACTED && (
-						<div class="flex flex-col bg-night p-5 sm:p-6 md:p-8">
+						<div class="col-span-2 flex flex-col bg-night p-5 sm:col-span-1 sm:p-6 md:p-8">
 							<dt class="order-2 mt-4 text-small text-night-body">users across my apps and sites</dt>
 							<dd class={`order-1 ${statNum}`}>{USERS_IMPACTED}</dd>
 						</div>
 					)}
-					<div class="col-span-2 flex flex-col bg-night p-5 sm:col-span-1 sm:p-6 md:p-8">
-						<dt class="order-2 mt-4 text-small text-night-body">new clients a month, because I do the work myself</dt>
-						<dd class={`order-1 ${statNum}`}>2</dd>
-					</div>
 				</dl>
 			</div>
 		</div>
@@ -205,7 +213,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 		<div class="max-w-prose">
 			<p class={eyebrowCobalt}>What I fix</p>
 			<h2 id="problems-h" class="mt-4 font-display text-h2">Sound familiar?</h2>
-			<p class="mt-4 text-lead text-ink-body">These are the things business owners tell me. I fix them.</p>
+			<p class="mt-4 text-lead text-ink-body">If you've said any of these, you're losing hours every week. I fix them.</p>
 		</div>
 		<div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 			{problems.slice(0, VISIBLE_PROBLEMS).map((p) => (
@@ -242,12 +250,37 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
 				<div class="lg:col-span-6">
 					<p class={eyebrowCobalt}>Work</p>
-					<h2 id="proof-h" class="mt-4 font-display text-h2">Where I've worked, and what I've built.</h2>
+					<h2 id="proof-h" class="mt-4 font-display text-h2">Where my experience comes from</h2>
 				</div>
-				<p class="self-end text-lead text-ink-body lg:col-span-5 lg:col-start-8">I use AI every day to run my businesses: building apps, managing inventory, growing sales, and keeping the books. Now I set up the same tools for you.</p>
+				<p class="self-end text-lead text-ink-body lg:col-span-5 lg:col-start-8">I use the same tools to run my own businesses every day: apps, inventory, sales and books. Now I set them up for yours.</p>
 			</div>
 
-			<div class="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12">
+			<!-- Businesses I run tech for (first) -->
+			<p class="mb-0 mt-14 font-mono text-eyebrow uppercase text-ink-muted">Businesses I run tech for</p>
+			<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+				<!-- Made in America Container -->
+				<a href={BUILT_ITEMS[4].url ?? undefined} target="_blank" rel="noopener" class={`group overflow-hidden rounded-card border border-line bg-paper motion-safe:transition hover:shadow-e2 lg:col-span-7 ${ringSurface}`}>
+					<div class="p-7 md:p-8">
+						<div class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-line bg-white"><img src={icon('Made in America Container')} width="28" height="28" class="h-7 w-7 object-contain" alt="" /></span><h3 class="mb-0 font-display text-h3">Made in America Container</h3><span class="ml-auto hidden font-mono text-[12px] text-ink-muted motion-safe:transition group-hover:text-cobalt sm:inline">miacontainers.com &nearr;</span></div>
+						<p class="mt-4 max-w-md text-body text-ink-body">{BUILT_ITEMS[4].desc}</p>
+					</div>
+					<div class="px-7 md:px-8">
+						<div class="overflow-hidden rounded-t-xl border border-b-0 border-line bg-surface shadow-e2">
+							<div class="flex items-center gap-1.5 border-b border-line px-3 py-2.5" aria-hidden="true"><span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span></div>
+							<Picture src={shotMia} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[600, 900, 1200]} sizes="(min-width: 1024px) 640px, 90vw" alt="Made in America Container online store homepage" loading="lazy" decoding="async" class="aspect-[16/8.2] w-full object-cover object-top motion-safe:transition motion-safe:duration-500 group-hover:scale-[1.015]" />
+						</div>
+					</div>
+				</a>
+				<!-- Cali Rice Valley -->
+				<div class="flex flex-col rounded-card border border-line bg-paper p-7 md:p-8 lg:col-span-5 lg:self-start">
+					<div class="flex items-center gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-ink font-mono text-[12px] font-medium text-white" aria-hidden="true">{BUILT_ITEMS[5].mono}</span><h3 class="mb-0 font-display text-h3">{BUILT_ITEMS[5].name}</h3></div>
+					<p class="mt-4 text-body text-ink-body">{BUILT_ITEMS[5].desc}</p>
+				</div>
+			</div>
+
+			<!-- Apps -->
+			<p class="mb-0 mt-14 font-mono text-eyebrow uppercase text-ink-muted">Apps I built and run</p>
+			<div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
 				<!-- YapSpan -->
 				<a href="https://yapspan.com" target="_blank" rel="noopener" class={`group overflow-hidden rounded-card border border-line bg-paper motion-safe:transition hover:shadow-e2 lg:col-span-7 ${ringSurface}`}>
 					<div class="p-7 md:p-8">
@@ -299,30 +332,35 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 
 			<Testimonials />
 
-			<!-- Apple, PlayStation, businesses (live approved strings) -->
-			<div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-				<div class="rounded-card border border-line p-7">
+			<!-- Apple and PlayStation: wording and animation match jeffo.io (jeffery-do/jeffio-io-simple, pre-#30 showcase fbae916) -->
+			<p class="mb-0 mt-14 font-mono text-eyebrow uppercase text-ink-muted">Where I worked before</p>
+			<div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+				<div class="flex flex-col rounded-card border border-line p-7 md:p-8">
 					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">Apple</p>
-					<p class="mb-0 mt-4 text-body text-ink">At Apple, I built automations for the Safari browser that many of you use every day.</p>
-				</div>
-				<div class="rounded-card border border-line p-7">
-					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">PlayStation</p>
-					<p class="mb-0 mt-4 text-body text-ink">At PlayStation, I helped power the PlayStation Store. I ran the system that tracks what millions of players own, and built the tools behind store experiments and marketing.</p>
-				</div>
-				<div class="rounded-card border border-line p-7">
-					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">Businesses I run tech for</p>
-					<ul class="mt-4 space-y-4">
-						{BUILT_ITEMS.slice(4).map((b) => (
-							<li>
-								{b.url ? (
-									<a href={b.url} target="_blank" rel="noopener" class={`rounded font-medium text-ink hover:text-cobalt ${ringSurface}`}>{b.name} &nearr;</a>
-								) : (
-									<p class="mb-0 font-medium text-ink">{b.name}</p>
-								)}
-								<p class="mb-0 text-small text-ink-body">{b.desc}</p>
-							</li>
-						))}
+					<h3 class="mb-0 mt-4 font-display text-h3">Software Engineer in Test (Intern)</h3>
+					<p class="mb-0 mt-3 text-body text-ink-body">Built systems to automate testing for the Safari browser. Improved automated testing, analyzed flakiness, and tested essential edge cases.</p>
+					<ul class="mb-0 mt-5 list-disc space-y-1.5 pl-5 text-small text-ink-body marker:text-ink-muted">
+						<li>Automated testing systems for Safari browser</li>
+						<li>Automation infrastructure and frameworks</li>
+						<li>Analyzed test flakiness patterns</li>
+						<li>Improved test coverage and reliability</li>
 					</ul>
+				</div>
+				<!-- PlayStation: the animation is dark-only artwork, so the card is a night panel to match it -->
+				<div class="flex flex-col overflow-hidden rounded-card bg-night text-night-text">
+					<div class="p-7 pb-6 md:p-8 md:pb-6">
+						<p class="mb-0 font-mono text-eyebrow uppercase text-night-muted">PlayStation <span aria-hidden="true">/</span> 2022 - 2024</p>
+						<h3 class="mb-0 mt-4 font-display text-h3 text-night-text">Software Engineer</h3>
+						<p class="mb-0 mt-3 text-body text-night-body">Segmentation engine for marketing on Databricks, sales data pipelines, dev productivity, backend.</p>
+					</div>
+					<div class="mt-auto px-7 pb-7 md:px-8 md:pb-8">
+						<div class="relative aspect-video overflow-hidden rounded-xl border border-night-line bg-night-raised">
+							<video id="ps-video" class="absolute inset-0 h-full w-full object-cover" muted loop playsinline preload="metadata" poster="/built/playstation-poster.jpg" aria-label="Animation: a Sales Rep builds a rule, it segments all PlayStation users, matching user IDs are output and targeted with ads, and revenue lift rises 10%.">
+								<source src="/built/playstation-segmentation.webm" type="video/webm" />
+								<source src="/built/playstation-segmentation.mp4" type="video/mp4" />
+							</video>
+						</div>
+					</div>
 				</div>
 			</div>
 
@@ -340,27 +378,26 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			<div class="lg:col-span-7">
 				<p class={eyebrowCobalt}>Offers</p>
 				<h2 id="offers-h" class="mt-4 font-display text-h2">How I can help</h2>
-				<p class="mt-4 text-lead text-ink-body">Real prices, no surprises. Start with a Review, or go straight to setup.</p>
+				<p class="mt-4 text-lead text-ink-body">Not sure where to start? Start with a Tech Review. You'll know exactly what to fix and what it's worth before you spend more.</p>
 			</div>
 			<p class="mb-0 flex items-center gap-2.5 text-small font-medium text-ink lg:col-span-5 lg:justify-end"><svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>If it doesn't work, you don't pay for it.</p>
 		</div>
 
 		<div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
-			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
-				<h3 class="mb-0 font-display text-h3">Tech Review</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-semibold leading-none tracking-[-0.035em] tabular-nums">$1,500</span> <span class="text-small text-ink-muted">one-time</span></p>
-				<p class="mb-0 mt-5 text-small text-ink-body">I look at how your business runs and hand you a plan. If you hire me within 30 days, the $1,500 is credited toward your first payment.</p>
-				<div class="mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If you don't leave with a plan worth more than you paid, I refund it.</p></div>
-				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Book a Tech Review</a></div>
+			<article class="relative flex flex-col rounded-card bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
+				<h3 class="mb-0 font-display text-h3 text-night-text">Tech Review</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-semibold leading-none tracking-[-0.035em] tabular-nums">$1,500</span> <span class="text-small text-night-body">one-time</span></p>
+				<p class="mb-0 mt-5 text-small text-night-body">I look at how your business runs and hand you a plan. If you hire me within 30 days, the $1,500 is credited toward your first payment.</p>
+				<div class="mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If you don't leave with a plan worth more than you paid, I refund it.</p></div>
+				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Book a Tech Review</a></div>
 			</article>
 
-			<article class="relative flex flex-col rounded-card bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
-				<span class="absolute right-6 top-6 rounded-full bg-periwinkle px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-night">Most popular</span>
-				<h3 class="mb-0 font-display text-h3 text-night-text">90-Day Tech Setup</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-semibold leading-none tracking-[-0.035em] tabular-nums">$6,000</span> <span class="text-small text-night-body">/month for 3 months</span></p>
-				<p class="mb-0 mt-5 text-small text-night-body">I take your tech off your plate and set it up so it saves you time every week. Only 2 new clients a month.</p>
-				<div class="mb-8 mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p></div>
-				<a id="cta-setup" href={mailto('90-Day Tech Setup')} class={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-4 text-center text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Talk to me about the 90-Day Setup</a>
+			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
+				<h3 class="mb-0 font-display text-h3">90-Day Tech Setup</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-semibold leading-none tracking-[-0.035em] tabular-nums">$6,000</span> <span class="text-small text-ink-muted">/month for 3 months</span></p>
+				<p class="mb-0 mt-5 text-small text-ink-body">I take your tech off your plate and set it up so it saves you time every week. Only 2 new clients a month.</p>
+				<div class="mb-8 mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p></div>
+				<a id="cta-setup" href={mailto('90-Day Tech Setup')} class={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about the 90-Day Setup</a>
 			</article>
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
@@ -444,10 +481,10 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			<div class="cta-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
 			<div class="relative mx-auto max-w-2xl">
 				{JEFF_PHOTO && <img src={JEFF_PHOTO} alt="Jeff Do" width="64" height="64" loading="lazy" class="mx-auto h-16 w-16 rounded-full object-cover ring-4 ring-night-raised" />}
-				<h2 id="contact-h" class="mt-7 font-display text-h1 text-night-text">Let's talk about your business</h2>
-				<p class="mx-auto mt-5 max-w-xl text-lead text-night-body">Tell me what's taking your time. I'll tell you honestly if I can help. I take only 2 new clients a month.</p>
+				<h2 id="contact-h" class="mt-7 font-display text-h1 text-night-text">Tell me what's eating your week</h2>
+				<p class="mx-auto mt-5 max-w-xl text-lead text-night-body">Book a Tech Review and I'll show you where your time and money are going, and what to fix first. If I can't help, I'll tell you. I take only 2 new clients a month.</p>
 				<div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-					<a id="cta-contact" href={mailto('Talking about my business')} class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-medium text-night shadow-e3 hover:bg-periwinkle active:translate-y-px motion-safe:transition sm:w-auto ${ringNight}`}>Email me: {CONTACT_EMAIL}</a>
+					<a id="cta-contact" href={mailto('Talking about my business')} class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-medium text-night shadow-e3 hover:bg-periwinkle active:translate-y-px motion-safe:transition sm:w-auto ${ringNight}`}>Book a Tech Review</a>
 					<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-night-lineStrong px-7 text-[16px] font-medium text-night-text hover:border-night-text active:bg-night-raised motion-safe:transition sm:w-auto ${ringNight}`}>
 						<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={linkedinIcon}></path></svg>
 						LinkedIn
@@ -476,6 +513,15 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 </MainLayout>
 
 <script>
+	// PlayStation animation: starts only when the visitor has not asked for reduced motion (the poster shows otherwise).
+	const ps = document.getElementById('ps-video') as HTMLVideoElement | null;
+	if (ps) {
+		const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const sync = () => { if (rm.matches) ps.pause(); else ps.play().catch(() => {}); };
+		sync();
+		rm.addEventListener('change', sync);
+	}
+
 	const btn = document.getElementById('see-more');
 	const more = document.getElementById('more-problems');
 	const label = document.getElementById('see-more-label');
