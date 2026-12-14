@@ -9,6 +9,7 @@ import {
 	STRIPE_LINK_REVIEW,
 	STRIPE_LINK_COACHING,
 	TOOLS_LOGOS,
+	TEXT_LINK,
 } from '../consts';
 
 // Contact/booking: the site's only mechanism is email, so every non-payment button opens a pre-filled email.
@@ -17,12 +18,14 @@ const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURI
 const offerHref = (stripeLink: string, subject: string) => (stripeLink || mailto(subject));
 
 const problems = [
-	'I spend my evenings copying numbers from one app into a spreadsheet.',
-	'Every new tool is another login, another bill, and another thing that doesn\'t talk to the rest.',
-	'My website is out of date and I don\'t know who to call.',
-	'When something breaks, I\'m the one on the phone with support.',
-	'I pay for software my team barely uses.',
-	'I know there\'s a better way to run this business, but I don\'t have time to find it.',
+	{ q: 'Leads come in while I\'m busy with customers, and by the time I call back, they\'ve gone with someone else.', fix: 'I set up automatic replies and follow-ups, so every new lead gets a quick answer, even after hours.' },
+	{ q: 'I tried AI to save time, but it keeps getting things wrong or breaking, and I spend part of every day fixing it.', fix: 'I set up AI for specific jobs with checks built in, test it, and keep it running, so you\'re not the one babysitting it.' },
+	{ q: 'I don\'t know what\'s really on the shelf until we run out, and counting inventory eats my weekends.', fix: 'I connect your sales and inventory so you can see what\'s running low, with alerts before you run out.' },
+	{ q: 'When something breaks, like the Wi-Fi, the register or a printer, I\'m stuck fixing it with no idea where to start.', fix: 'I\'m the person you call. I fix it or deal with the vendor, and set things up so it happens less.' },
+	{ q: 'I got my sales team a CRM, but half of them don\'t use it, and I can\'t tell who followed up on what.', fix: 'I set up your CRM, phones and lead routing so every lead has an owner and a next step.' },
+	{ q: 'I know I should ask for reviews and post more, but I\'m the whole marketing department.', fix: 'I set up automatic review requests after every job, draft replies for you to approve, and keep your listings current.' },
+	{ q: 'My sales, my books and my schedule are all in different apps, and I\'m the one moving numbers between them.', fix: 'I automate it so you don\'t have to. Everything goes where it needs to, on its own.' },
+	{ q: 'I know there\'s a better way to run this business, but I don\'t have time to find it.', fix: 'I figure out and build exactly what your business needs to run smoother.' },
 ];
 
 const apps = [
@@ -109,9 +112,17 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 			</div>
 			<ul class="grid md:grid-cols-2 gap-4">
 				{problems.map((p) => (
-					<li class="p-6 rounded-xl border border-gray-800 text-gray-300 leading-relaxed">&ldquo;{p}&rdquo;</li>
+					<li class="p-6 rounded-xl border border-gray-800 leading-relaxed">
+						<p class="text-gray-300 mb-3">&ldquo;{p.q}&rdquo;</p>
+						<p class="text-gray-400"><span class="font-semibold text-white">What I do:</span> {p.fix}</p>
+					</li>
 				))}
 			</ul>
+			<div id="how-it-works" class="mt-16">
+				<h3 class="text-2xl md:text-3xl font-bold text-white mb-4">How it works with me.</h3>
+				<p class="text-lg text-gray-400 max-w-2xl mb-6 leading-relaxed">Text me the problem. I'll figure out what to do and take care of it, so you can rest easy. Need a change to your website? I'll usually have it done the same day, so you can keep selling.</p>
+				<a href={TEXT_LINK} class="inline-flex items-center px-8 py-4 bg-white text-black text-lg font-semibold rounded-lg hover:bg-gray-200 transition-colors">Text me</a>
+			</div>
 		</section>
 
 		<!-- 3. Proof -->

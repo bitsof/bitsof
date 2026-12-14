@@ -2,6 +2,8 @@ export const SITE_TITLE = 'Bitsof | Your tech person, without hiring one';
 export const SITE_DESCRIPTION = 'I handle all your tech, so you can run your business. Jeff Do works with small businesses like restaurants, manufacturers, construction firms and real estate teams.';
 export const SITE_URL = 'https://www.bitsof.work';
 export const CONTACT_EMAIL = 'jeffo@jeffo.io';
+// "Text me" button target. No phone number yet, so it opens the contact email. Swap for an sms: link later.
+export const TEXT_LINK = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Text me')}`;
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/jeffery-do';
 
 // Photo of Jeff (his X profile photo, 400x400 is the largest X serves), at public/images/jeff.jpg.
