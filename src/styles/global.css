@@ -68,16 +68,18 @@ body.site {
 	margin: 0 -.04em;
 }
 
-/* Hero H1 only. Below lg: 44-48px, each sentence its own balanced block (no orphan word).
-   lg and up: two lines, one per sentence, joined by the <br> in the markup. */
+/* Hero H1 only. Below sm: 44-48px, each sentence its own balanced block (no orphan word).
+   sm and up: two lines, one per sentence, joined by the <br> in the markup. */
 .hero-h1 {
 	font-size: clamp(2.75rem, 2.4rem + 1.6vw, 3rem);
 	line-height: 1.04;
 }
 .hero-h1-line { display: block; text-wrap: balance; }
+@media (min-width: 640px) {
+	.hero-h1-line { display: inline; }
+}
 @media (min-width: 1024px) {
 	.hero-h1 { font-size: 4rem; }
-	.hero-h1-line { display: inline; }
 }
 @media (min-width: 1200px) {
 	.hero-h1 { font-size: 4.5rem; }

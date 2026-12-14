@@ -103,13 +103,13 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 	<!-- 2. Hero -->
 	<section class="relative overflow-hidden">
 		<div class="bits-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
-		<div class="relative mx-auto grid max-w-page grid-cols-1 gap-14 px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-24 lg:grid-cols-12 lg:gap-10">
-			<div class="lg:col-span-8">
+		<div class="relative mx-auto grid max-w-page grid-cols-1 gap-0 px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-24 min-[1200px]:grid-cols-12 min-[1200px]:gap-10">
+			<div class="min-[1200px]:col-span-8">
 				<div class="enter inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 px-3.5 text-[13px] text-ink-body shadow-e1" style="--i:0">
 					For business owners, not tech people
 				</div>
 				<p class="enter mt-8 font-mono text-eyebrow uppercase leading-[1.5] text-ink-muted" style="--i:1">Tech help for small businesses <span class="text-ink-muted" aria-hidden="true">/</span> Bay Area</p>
-				<h1 class="hero-h1 enter mt-4 font-display font-bold tracking-[-0.04em] text-ink" style="--i:2"><span class="hero-h1-line">{heroWords.join(' ')} <br class="lg:hidden" />{heroLastWord}</span><br class="hidden lg:block" /><span class="hero-h1-line whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
+				<h1 class="hero-h1 enter mt-4 font-display font-bold tracking-[-0.04em] text-ink" style="--i:2"><span class="hero-h1-line">{heroWords.join(' ')} <br class="sm:hidden" />{heroLastWord}</span><br class="hidden sm:block" /><span class="hero-h1-line whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
 				<p class="enter mt-7 max-w-[34rem] text-lead text-ink-body" style="--i:3">{HERO_SUBHEAD}</p>
 				<div class="enter mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
 					<a id="cta-hero" href={EMAIL_LINK} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>Book a Tech Review <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
@@ -136,10 +136,10 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			</div>
 
 			<!-- Work order -->
-			<div class="relative lg:col-span-4 lg:pt-6">
-				<div class="enter-ticket relative mx-auto max-w-[27rem]">
-					<div aria-hidden="true" class="absolute inset-x-6 -bottom-3 top-6 hidden rounded-[22px] border border-line bg-surface/70 shadow-e1 lg:block lg:-rotate-[2.5deg]"></div>
-					<div class="relative rounded-[22px] border border-line bg-surface shadow-e3 lg:rotate-[0.8deg]">
+			<div class="relative mt-12 min-[1200px]:col-span-4 min-[1200px]:mt-0 min-[1200px]:pt-6">
+				<div class="enter-ticket relative max-w-[560px] min-[1200px]:mx-auto min-[1200px]:max-w-[27rem]">
+					<div aria-hidden="true" class="absolute inset-x-6 -bottom-3 top-6 hidden rounded-[22px] border border-line bg-surface/70 shadow-e1 min-[1200px]:block min-[1200px]:-rotate-[2.5deg]"></div>
+					<div class="relative rounded-[22px] border border-line bg-surface shadow-e3 min-[1200px]:rotate-[0.8deg]">
 						<div class="flex items-center justify-between px-6 pb-4 pt-5">
 							<div>
 								<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">Work order</p>
@@ -150,10 +150,10 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						</div>
 						<div class="perf relative h-5" aria-hidden="true"><div class="absolute inset-x-6 top-1/2 border-t border-dashed border-line-strong/50"></div></div>
 						<!-- Row dividers use line-strong (#808A9C), 3.5:1 on the white card -->
-							<ul class="divide-y divide-line-strong px-5 sm:px-6 lg:max-[1199px]:px-5">
+							<ul class="divide-y divide-line-strong px-4 sm:px-6">
 								{workOrder.map((r) => (
-									<li class="flex items-center gap-3 py-4">
-										<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sunk text-cobalt lg:max-[1199px]:hidden" aria-hidden="true">
+									<li class="flex items-center gap-2.5 py-4 sm:gap-3">
+										<span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg sm:h-8 sm:w-8 bg-sunk text-cobalt" aria-hidden="true">
 											<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={r.icon}></svg>
 										</span>
 										<div class="min-w-0 flex-1">
@@ -161,9 +161,9 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 											<p class="mb-0 mt-0.5 text-[13px] leading-snug text-ink-muted">{r.sub}</p>
 										</div>
 										{r.live ? (
-											<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-green-50 px-2.5 py-1 font-mono text-[11px] font-medium text-green-700"><span class="h-1.5 w-1.5 rounded-full bg-green-600" aria-hidden="true"></span>Live</span>
+											<span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-green-50 px-2 py-1 sm:gap-1.5 sm:px-2.5 font-mono text-[11px] font-medium text-green-700"><span class="hidden h-1.5 w-1.5 rounded-full bg-green-600 sm:block" aria-hidden="true"></span>Live</span>
 										) : (
-											<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-50 px-2.5 py-1 font-mono text-[11px] font-medium text-accent-700"><span class="h-1.5 w-1.5 rounded-full bg-cobalt motion-safe:animate-pulse" aria-hidden="true"></span>Setting up</span>
+											<span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-accent-50 px-2 py-1 sm:gap-1.5 sm:px-2.5 font-mono text-[11px] font-medium text-accent-700"><span class="hidden h-1.5 w-1.5 rounded-full bg-cobalt motion-safe:animate-pulse sm:block" aria-hidden="true"></span>Setting up</span>
 										)}
 									</li>
 								))}
@@ -177,7 +177,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						</div>
 					</div>
 				</div>
-				<p class="mx-auto mt-8 max-w-[27rem] text-[14px] leading-relaxed text-ink-muted">Tech guy, helping small businesses solve all their tech problems. Former Apple and PlayStation engineer, based in the Bay Area.</p>
+				<p class="mt-8 max-w-[560px] text-[14px] min-[1200px]:mx-auto min-[1200px]:max-w-[27rem] leading-relaxed text-ink-muted">Tech guy, helping small businesses solve all their tech problems. Former Apple and PlayStation engineer, based in the Bay Area.</p>
 			</div>
 		</div>
 	</section>
