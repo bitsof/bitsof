@@ -17,11 +17,11 @@ const offerHref = (stripeLink: string, subject: string) => (stripeLink || mailto
 
 const problems = [
 	'I spend my evenings copying numbers from one app into a spreadsheet.',
-	'Every new tool is another login, another bill, and another thing that does not talk to the rest.',
-	'My website is out of date and I do not know who to call.',
-	'When something breaks, I am the one on the phone with support.',
+	'Every new tool is another login, another bill, and another thing that doesn\'t talk to the rest.',
+	'My website is out of date and I don\'t know who to call.',
+	'When something breaks, I\'m the one on the phone with support.',
 	'I pay for software my team barely uses.',
-	'I know there is a better way to run this business, but I do not have time to find it.',
+	'I know there\'s a better way to run this business, but I don\'t have time to find it.',
 ];
 
 const apps = [
@@ -32,9 +32,9 @@ const apps = [
 ];
 
 const steps = [
-	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what is broken. You and I agree on a goal in hours saved per week.' },
-	{ title: 'The plan', text: 'You leave with a written plan, in plain words, with what to fix first and what it is worth to you.' },
-	{ title: 'Setup', text: 'I do the work over 90 days. I set things up, connect them, and train you and your team. You do not need to learn tech.' },
+	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what\'s broken. You and I agree on a goal in hours saved per week.' },
+	{ title: 'The plan', text: 'You leave with a written plan, in plain words, with what to fix first and what it\'s worth to you.' },
+	{ title: 'Setup', text: 'I do the work over 90 days. I set things up, connect them, and train you and your team. You don\'t need to learn tech.' },
 	{ title: 'Ongoing', text: 'After setup, I keep it running. Something breaks, you call me.' },
 ];
 
@@ -43,9 +43,9 @@ const faqs = [
 	{ q: 'Do I need to know anything about tech?', a: 'No. I explain everything in plain words, and you never have to pick a tool on your own.' },
 	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the hours-saved goal that the 90-Day Tech Setup is measured against.' },
 	{ q: 'What if I start the 90-Day Setup after the Review?', a: 'If you start within 30 days, the $1,500 you paid for the Review is credited to the setup.' },
-	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself. I would rather do a few businesses well than many badly.' },
-	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what is still falling through the cracks.' },
-	{ q: 'What is the coaching for?', a: 'If you would rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It is for people who want to learn, not for people who want me to do it.' },
+	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself. I\'d rather do a few businesses well than many badly.' },
+	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what\'s still falling through the cracks.' },
+	{ q: 'What\'s the coaching for?', a: 'If you\'d rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It\'s for owners who want to learn. If you\'d rather I handle it, the 90-Day Setup is for you.' },
 ];
 
 const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
@@ -93,6 +93,9 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 						PHOTO PLACEHOLDER<br />Jeff's photo goes here
 					</div>
 				)}
+				<p class="text-gray-400 text-sm mt-4 text-center md:text-left leading-relaxed">
+					Based in the Bay Area. Former Apple and PlayStation engineer. I'd rather do a few businesses well than many badly.
+				</p>
 			</div>
 		</section>
 
@@ -113,16 +116,16 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 		<section id="proof" class="py-20 border-t border-gray-800">
 			<div class="mb-12">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Why me</h2>
-				<p class="text-lg text-gray-400 max-w-2xl">Where I have worked, and what I have built.</p>
+				<p class="text-lg text-gray-400 max-w-2xl">Where I've worked, and what I've built.</p>
 			</div>
 			<div class="grid md:grid-cols-2 gap-6 mb-12">
 				<div class="p-6 rounded-xl border border-gray-800">
 					<h3 class="font-semibold text-white text-xl mb-2">Apple</h3>
-					<p class="text-gray-400">I worked at Apple.</p>
+					<p class="text-gray-400">At Apple, I built automations for the Safari browser that many of you use every day.</p>
 				</div>
 				<div class="p-6 rounded-xl border border-gray-800">
 					<h3 class="font-semibold text-white text-xl mb-2">PlayStation</h3>
-					<p class="text-gray-400">At PlayStation I worked in software engineering, data engineering and backend.</p>
+					<p class="text-gray-400">At PlayStation, I built the data systems behind sales and marketing for millions of users.</p>
 				</div>
 			</div>
 			<h3 class="text-xl font-semibold text-white mb-4">Apps I built and shipped</h3>
@@ -158,7 +161,7 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 					<span class="absolute -top-3 left-8 px-3 py-1 bg-white text-black text-xs font-bold rounded-full uppercase tracking-wide">Most popular</span>
 					<h3 class="text-xl font-bold text-white mb-1">90-Day Tech Setup</h3>
 					<p class="text-3xl font-bold text-white mb-1">$6,000 <span class="text-base font-normal text-gray-500">/month for 3 months</span></p>
-					<p class="text-gray-400 mb-4 leading-relaxed">I take over your tech and set it up so it saves you time every week. Only 2 new clients a month.</p>
+					<p class="text-gray-400 mb-4 leading-relaxed">I take your tech off your plate and set it up so it saves you time every week. Only 2 new clients a month.</p>
 					<p class="text-gray-300 text-sm mb-6">If I don't hit the hours-saved goal we agreed in the Review by day 90, I refund the last month. This applies as long as you give me access, reply within a few days, and use what I build.</p>
 					<a id="cta-setup" href={mailto('90-Day Tech Setup')} class="mt-auto inline-flex justify-center px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors">Talk to me about the 90-Day Setup</a>
 				</div>
@@ -214,7 +217,7 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 		<section id="guarantee" class="py-20 border-t border-gray-800">
 			<div class="mb-12">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">My guarantees</h2>
-				<p class="text-lg text-gray-400 max-w-2xl">I only get paid well if you get something real.</p>
+				<p class="text-lg text-gray-400 max-w-2xl">If it doesn't work, you don't pay for it.</p>
 			</div>
 			<div class="grid md:grid-cols-2 gap-6">
 				<div class="p-8 rounded-2xl border border-gray-800">
@@ -250,7 +253,7 @@ const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.03
 			<div class="max-w-2xl mx-auto text-center">
 				<h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Let's talk about your business</h2>
 				<p class="text-lg text-gray-400 mb-10">
-					Tell me what is taking your time. I will tell you honestly if I can help. I take only 2 new clients a month.
+					Tell me what's taking your time. I'll tell you honestly if I can help. I take only 2 new clients a month.
 				</p>
 				<div class="flex flex-wrap justify-center items-center gap-4">
 					<a
