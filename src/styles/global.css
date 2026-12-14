@@ -1,8 +1,13 @@
+/* Self-hosted fonts (SPEC 1.2) */
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Font Definitions */
+/* Legacy fonts, used by blog / terms / privacy / 404 (dark theme, body.legacy) */
 @font-face {
 	font-family: 'Atkinson';
 	src: url('../assets/fonts/atkinson-regular.woff') format('woff');
@@ -19,89 +24,133 @@
 	font-display: swap;
 }
 
-/* Base layer customizations */
+/* SPEC 1.6 tokens */
+:root {
+	--paper: 245 246 248;
+	--surface: 255 255 255;
+	--sunk: 236 238 242;
+	--ink: 12 17 29;
+	--ink-body: 58 66 82;
+	--ink-muted: 90 99 118;
+	--line: 203 209 219;
+	--line-strong: 128 138 156;
+	--cobalt: 43 63 224;
+	--cobalt-hover: 31 48 184;
+	--cobalt-tint: 238 240 254;
+	--marker: 255 224 102;
+	--ok: 15 122 72;
+	--ok-tint: 230 244 236;
+	--night: 12 17 29;
+	--night-raised: 20 26 40;
+	--night-line: 58 68 88;
+	--night-line-strong: 122 132 153;
+	--night-text: 243 245 248;
+	--night-body: 180 188 202;
+	--night-muted: 148 157 174;
+	--periwinkle: 154 168 255;
+	--ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+html {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	scroll-padding-top: 5rem;
+}
+
+/* New light site (home page): body.site */
+body.site {
+	@apply bg-paper font-sans text-body text-ink;
+	font-feature-settings: 'ss01', 'cv11';
+}
+
+.mark {
+	background: linear-gradient(transparent 58%, rgb(var(--marker)) 58%, rgb(var(--marker)) 92%, transparent 92%);
+	padding: 0 .08em;
+	margin: 0 -.04em;
+}
+
+.bits-bg {
+	background-image: radial-gradient(rgb(var(--ink) / .10) 1px, transparent 1.2px);
+	background-size: 24px 24px;
+	-webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 30%, transparent 75%);
+	mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 30%, transparent 75%);
+}
+
+.perf {
+	background-image: radial-gradient(circle at 0 50%, rgb(var(--paper)) 9px, transparent 9.5px), radial-gradient(circle at 100% 50%, rgb(var(--paper)) 9px, transparent 9.5px);
+}
+
+.cta-grid {
+	background-image: radial-gradient(rgb(var(--periwinkle) / .18) 1px, transparent 1.2px);
+	background-size: 24px 24px;
+	-webkit-mask-image: radial-gradient(ellipse 50% 70% at 50% 100%, #000, transparent);
+	mask-image: radial-gradient(ellipse 50% 70% at 50% 100%, #000, transparent);
+}
+
+.site details summary { list-style: none; }
+.site details summary::-webkit-details-marker { display: none; }
+.site details[open] .chev { transform: rotate(45deg); }
+
+/* Hero entrance (SPEC 1.4): one time, fade + rise, staggered. Only when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes rise {
+		from { opacity: 0; transform: translateY(8px); }
+		to { opacity: 1; transform: none; }
+	}
+	.enter { animation: rise 500ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+	.enter-ticket { animation: rise 600ms var(--ease-out) both; animation-delay: 380ms; }
+}
+
+/* Reduced motion: no transforms, no loops (SPEC 1.4, acceptance 10). */
+@media (prefers-reduced-motion: reduce) {
+	.site *, .site *::before, .site *::after {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Legacy dark theme for blog / terms / privacy / 404 */
 @layer base {
-	html, body {
+	html:has(body.legacy), body.legacy {
 		height: 100%;
 	}
 
-	body {
+	body:where(.legacy) {
 		font-family: 'Atkinson', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 		@apply leading-relaxed text-white bg-black flex flex-col;
 	}
 
-	h1, h2, h3, h4, h5, h6 {
+	:where(.legacy) h1, :where(.legacy) h2, :where(.legacy) h3, :where(.legacy) h4, :where(.legacy) h5, :where(.legacy) h6 {
 		@apply font-bold leading-tight mb-2 text-white;
 	}
 
-	h1 {
-		@apply text-4xl;
-	}
+	:where(.legacy) h1 { @apply text-4xl; }
+	:where(.legacy) h2 { @apply text-3xl; }
+	:where(.legacy) h3 { @apply text-2xl; }
+	:where(.legacy) h4 { @apply text-xl; }
 
-	h2 {
-		@apply text-3xl;
-	}
+	:where(.legacy) p { @apply mb-6; }
 
-	h3 {
-		@apply text-2xl;
-	}
+	:where(.legacy) a { @apply text-white no-underline transition-all duration-200; }
 
-	h4 {
-		@apply text-xl;
-	}
+	:where(.legacy) pre { @apply bg-gray-800 text-white p-4 rounded-lg overflow-x-auto mb-6; }
 
-	p {
-		@apply mb-6;
-	}
-
-	a {
-		@apply text-white no-underline transition-all duration-200;
-	}
-
-	/* Code blocks */
-	pre {
-		@apply bg-gray-800 text-white p-4 rounded-lg overflow-x-auto mb-6;
-	}
-
-	code {
+	:where(.legacy) code {
 		font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 		@apply text-sm bg-gray-800 py-0.5 px-1.5 rounded;
 	}
 
-	pre code {
-		@apply bg-transparent p-0 rounded-none text-sm leading-relaxed;
-	}
+	:where(.legacy) pre code { @apply bg-transparent p-0 rounded-none text-sm leading-relaxed; }
 
-	blockquote {
-		@apply border-l-4 border-white pl-4 ml-0 mb-6 italic text-gray-400;
-	}
+	:where(.legacy) blockquote { @apply border-l-4 border-white pl-4 ml-0 mb-6 italic text-gray-400; }
 
-	/* Lists in prose content */
-	article ul, article ol {
-		@apply mb-6 pl-6 text-gray-300;
-	}
-
-	article ul {
-		@apply list-disc;
-	}
-
-	article ol {
-		@apply list-decimal;
-	}
-
-	article li {
-		@apply mb-2;
-	}
-
-	article p {
-		@apply text-gray-300;
-	}
-
-	article h2, article h3, article h4 {
-		@apply text-white;
-	}
-
-	article a {
-		@apply text-blue-400 hover:text-blue-300;
-	}
+	:where(.legacy) article ul, :where(.legacy) article ol { @apply mb-6 pl-6 text-gray-300; }
+	:where(.legacy) article ul { @apply list-disc; }
+	:where(.legacy) article ol { @apply list-decimal; }
+	:where(.legacy) article li { @apply mb-2; }
+	:where(.legacy) article p { @apply text-gray-300; }
+	:where(.legacy) article h2, :where(.legacy) article h3, :where(.legacy) article h4 { @apply text-white; }
+	:where(.legacy) article a { @apply text-blue-400 hover:text-blue-300; }
 }

@@ -1,13 +1,16 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
 	title: string;
 	description?: string;
+	// 'site' = light redesign (home page). Default 'legacy' = dark theme for blog/terms/privacy/404.
+	variant?: 'site' | 'legacy';
 }
 
-const { title, description = 'BitsOf - Digital Products That Matter' } = Astro.props;
+const { title, description = 'BitsOf - Digital Products That Matter', variant = 'legacy' } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -46,10 +49,22 @@ const { title, description = 'BitsOf - Digital Products That Matter' } = Astro.p
 			});
 		</script>
 	</head>
-	<body class="bg-black pt-20 text-white">
-		<Header />
-		<main class="w-full px-6 max-md:px-4">
-			<slot />
-		</main>
+	<body class={variant === 'site' ? 'site' : 'legacy bg-black pt-20 text-white'}>
+	{variant === 'site' ? (
+		<>
+			<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-small focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-cobalt focus:ring-offset-2 focus:ring-offset-paper">Skip to content</a>
+			<SiteHeader />
+			<main id="main">
+				<slot />
+			</main>
+		</>
+	) : (
+		<>
+			<Header />
+			<main class="w-full px-6 max-md:px-4">
+				<slot />
+			</main>
+		</>
+	)}
 	</body>
 </html>
