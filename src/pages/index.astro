@@ -76,8 +76,8 @@ const moreCount = problems.length - VISIBLE_PROBLEMS;
 const steps = [
 	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what\'s broken. You and I agree on what it should save you.' },
 	{ title: 'The plan', text: 'You leave with a written plan, in plain words, with what to fix first and what it\'s worth to you.' },
-	{ title: 'Setup', text: 'I do the work over 90 days. I set things up, connect them, and train you and your team. You don\'t need to learn tech.' },
-	{ title: 'Ongoing', text: 'After setup, I keep it running. Something breaks, you call me.' },
+	{ title: 'Projects', text: 'I build the fixes from your plan for a flat price. I set things up, connect them, and train you and your team. You don\'t need to learn tech.' },
+	{ title: 'Ongoing', text: 'Once it\'s built, I keep it running. Something breaks, you call me.' },
 ];
 
 const faqs = [
@@ -87,8 +87,7 @@ const faqs = [
 	{ q: 'What if I start after the Review?', a: 'If you hire me within 30 days, the $1,500 is credited toward your first payment.' },
 	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself.' },
 	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what\'s still falling through the cracks.' },
-	{ q: 'What\'s the coaching for?', a: 'If you\'d rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It\'s for owners who want to learn. If you\'d rather I handle it, the 90-Day Setup is for you.' },
-	{ q: 'Can I pay based on results?', a: 'Yes, for the right fit. After the Review, if the results are easy to measure, we can tie my pay to what I deliver.' },
+	{ q: 'What\'s the coaching for?', a: 'If you\'d rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It\'s for owners who want to learn. If you\'d rather I handle it, start with the Tech Review, then a Project.' },
 ];
 
 // Work-order card rows (SPEC 3.2): illustrative, labeled "Example setup".
@@ -445,42 +444,35 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			<article class="relative flex flex-col rounded-card bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
 				<h3 class="mb-0 font-display text-h3 text-night-text">Tech Review</h3>
 				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,500</span> <span class="text-small text-night-body">one-time</span></p>
-				<p class="mb-0 mt-5 text-small text-night-body">I look at how your business runs and hand you a plan. If you hire me within 30 days, the $1,500 is credited toward your first payment.</p>
-				<div class="mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">{guarantee.review}</p></div>
+				<p class="mb-0 mt-5 text-small text-night-body">I spend a day in your business, then hand you a plan where every item shows the hours or dollars it saves, plus one fix built that day. Free if the plan can't find at least 3x what you paid.</p>
+				<div class="mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">Founding clients: my first 3 Reviews are $750 in exchange for a short before-and-after case study.</p></div>
+					<p class="mb-0 mt-4 text-small text-night-body">If you hire me within 30 days, the $1,500 is credited toward your first payment.</p>
 				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Book a Tech Review</a></div>
 			</article>
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
-				<h3 class="mb-0 font-display text-h3">90-Day Tech Setup</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$6,000</span> <span class="text-small text-ink-muted">/month for 3 months</span></p>
-				<p class="mb-0 mt-5 text-small text-ink-body">I take your tech off your plate and set it up so it saves you time every week. Only 2 new clients a month.</p>
-				<div class="mb-8 mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">{guarantee.monthly}</p></div>
-				<a id="cta-setup" href={mailto('90-Day Tech Setup')} class={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about the 90-Day Setup</a>
+				<h3 class="mb-0 font-display text-h3">Projects</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em]">Flat price</span> <span class="text-small text-ink-muted">quoted from your plan</span></p>
+				<p class="mb-0 mt-5 text-small text-ink-body">Flat price, quoted from your plan. Free if it doesn't save you at least 3x its price in the first year.</p>
+				<div class="mt-auto pt-8"><a id="cta-projects" href={mailto('Projects')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about a project</a></div>
 			</article>
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
-				<h3 class="mb-0 font-display text-h3">All Your Tech, Handled</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$10,000</span> <span class="text-small text-ink-muted">/month, 6-month minimum</span></p>
-				<p class="mb-0 mt-5 text-small text-ink-body">I handle everything: custom software and automations, managing your tools and vendors, your website, and being your go-to tech person.</p>
-				<p class="mb-0 mt-5 inline-flex self-start rounded-full bg-sunk px-3 py-1 text-[13px] font-medium text-ink-body">Limited to 1–2 clients.</p>
-				<div class="mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">{guarantee.monthly}</p></div>
-				<div class="mt-auto pt-8"><a id="cta-handled" href={mailto('All Your Tech, Handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about All Your Tech</a></div>
+				<h3 class="mb-0 font-display text-h3">Keep It Running</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,000/mo</span> <span class="text-small text-ink-muted">teams under 10 people</span></p>
+				<p class="mb-0 mt-2 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$2,000/mo</span> <span class="text-small text-ink-muted">10 or more</span></p>
+				<p class="mb-0 mt-5 text-small text-ink-body">Your tools stay connected, your automations keep working, and you have someone to call. Includes small changes each month; bigger work becomes a flat-price project. A month is free if it doesn't save you 3x the fee. Cancel anytime.</p>
+				<div class="mt-auto pt-8"><a id="cta-running" href={mailto('Keep It Running')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Ask about Keep It Running</a></div>
 			</article>
 		</div>
 
-		<div class="mt-4 grid grid-cols-1 divide-y divide-line overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+		<div class="mt-4 grid grid-cols-1 divide-y divide-line overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-2 lg:divide-x lg:divide-y-0">
 			<article class="flex flex-col p-7">
-				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Keep It Running</h3>
-				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">/month, after setup</span></p>
-				<p class="mb-0 mt-3 text-small text-ink-body">Once your setup is done, I keep everything working. You call me when something breaks.</p>
-				<p class="mb-0 mt-3 flex gap-2 text-[13px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><span>{guarantee.monthly}</span></p>
-				<a id="cta-running" href={mailto('Keep It Running')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Ask about Keep It Running</a>
-			</article>
-			<article class="flex flex-col p-7">
-				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Performance Partnership</h3>
-				<p class="mb-0 mt-2 font-display text-[26px] font-bold tracking-[-0.04em]">Paid on results</p>
-				<p class="mb-0 mt-3 text-small text-ink-body">After your Tech Review, if it's a good fit, we can set up a win-win deal where my pay is tied to the results I get you, like hours saved, costs cut or new sales. We agree on the numbers up front, in writing.</p>
-				<a id="cta-performance" href={mailto('Performance Partnership')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Ask about a performance deal</a>
+				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">All Your Tech Handled</h3>
+				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$10,000/mo</span></p>
+				<p class="mb-0 mt-3 text-small text-ink-body">For bigger teams that want me as their part-time head of tech.</p>
+				<p class="mb-0 mt-3 text-small text-ink-body">Same 3x guarantee each month. A month is free if it doesn't save you 3x the fee. Cancel anytime.</p>
+				<a id="cta-handled" href={mailto('All Your Tech Handled')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Ask about All Your Tech Handled</a>
 			</article>
 			<article class="flex flex-col p-7">
 				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Build it yourself, with me</h3>
@@ -489,6 +481,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<a id="cta-coaching" href={offerHref(STRIPE_LINK_COACHING, 'Build-it-yourself coaching')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Get coaching</a>
 			</article>
 		</div>
+		<p class="mb-0 mt-5 text-small text-ink-muted">The guarantee covers my fees, not software or outside specialists. You sign off on the starting numbers, and you use what we build.</p>
 	</section>
 
 	<!-- 7. How it works -->
