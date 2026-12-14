@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import MainLayout from '../layouts/MainLayout.astro';
 import Testimonials from '../components/Testimonials.astro';
+import AppleTestSuite from '../components/AppleTestSuite.astro';
 import {
 	SITE_TITLE,
 	SITE_DESCRIPTION,
@@ -20,7 +21,7 @@ import {
 	USERS_IMPACTED,
 	BUILT_ITEMS,
 } from '../consts';
-import shotYapspan from '../assets/work/shot-yapspan-d.jpg';
+import chartYapspan from '../assets/work/yapspan-what-matters.png';
 import shotYapdo from '../assets/work/shot-yapdo-m.jpg';
 import shotYaplearn from '../assets/work/shot-yaplearn-d.jpg';
 import shotDomore from '../assets/work/shot-domore-d.jpg';
@@ -76,19 +77,21 @@ const faqs = [
 	{ q: 'Can I pay based on results?', a: 'Yes, for the right fit. After the Review, if the results are easy to measure, we can tie my pay to what I deliver.' },
 ];
 
-// Work-order card rows (SPEC 3.2): illustrative, labeled "Example setup". Copy comes from the pain cards.
+// Work-order card rows (SPEC 3.2): illustrative, labeled "Example setup".
+// Icons are lucide (ISC) line icons, inlined as SVG children (24px grid, stroke 2). lucide has no package-alert in this version, so low-stock uses "package".
 const workOrder = [
-	{ text: 'New leads get a reply in minutes', live: true },
-	{ text: 'Low-stock alerts before you run out', live: true },
-	{ text: 'Nightly backups, accounts locked down', live: true },
-	{ text: 'Invoices that chase themselves', live: false },
+	{ text: 'Website built and live', sub: 'Mobile, fast, yours', live: true, icon: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>' },
+	{ text: 'New leads sent straight to your phone', sub: 'Every form and call, in one place', live: true, icon: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/>' },
+	{ text: 'Low-stock alerts before you run out', sub: 'Texted when stock runs low', live: true, icon: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>' },
+	{ text: 'Google and Meta ads running', sub: 'Tracked weekly, cut what doesn\'t pay', live: true, icon: '<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>' },
+	{ text: 'AI assistant on your phone that knows your business', sub: 'Answers questions, books, follows up', live: false, icon: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>' },
 ];
 
 const icon = (name: string) => BUILT_ITEMS.find((b) => b.name === name)?.logo ?? '';
 const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
 const shield = 'M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z';
 
-const statNum = 'font-display text-[clamp(2.125rem,1.5rem+2.6vw,3.75rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums';
+const statNum = 'font-display text-[clamp(2.125rem,1.5rem+2.6vw,3.75rem)] font-bold leading-none tracking-[-0.04em] tabular-nums';
 const eyebrowCobalt = 'font-mono text-eyebrow uppercase text-cobalt';
 const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full border border-line-strong bg-surface px-6 text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`;
 ---
@@ -114,12 +117,12 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<dl class="enter mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3" style="--i:5">
 					<div class="bg-surface p-5">
 						<dt class="font-mono text-eyebrow uppercase text-ink-muted">Previously</dt>
-						<dd class="mt-2.5 font-display text-[19px] font-semibold tracking-[-0.01em]">Apple</dd>
+						<dd class="mt-2.5 font-display text-[19px] font-[650] tracking-[-0.03em]">Apple</dd>
 						<dd class="mt-1 text-[14px] leading-snug text-ink-body">Safari automation</dd>
 					</div>
 					<div class="bg-surface p-5">
 						<dt class="font-mono text-eyebrow uppercase text-ink-muted">Previously</dt>
-						<dd class="mt-2.5 font-display text-[19px] font-semibold tracking-[-0.01em]">PlayStation</dd>
+						<dd class="mt-2.5 font-display text-[19px] font-[650] tracking-[-0.03em]">PlayStation</dd>
 						<dd class="mt-1 text-[14px] leading-snug text-ink-body">Store systems for millions of players</dd>
 					</div>
 					<div class="bg-surface p-5">
@@ -128,7 +131,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 							{['YapSpan', 'YapDo', 'DoMore'].map((n) => (
 								<img src={icon(n)} width="28" height="28" class="h-7 w-7 rounded-lg ring-2 ring-white" alt="" />
 							))}
-							<span class="pl-3 font-display text-[19px] font-semibold tracking-[-0.01em]">4 apps</span>
+							<span class="pl-3 font-display text-[19px] font-[650] tracking-[-0.03em]">4 apps</span>
 						</dd>
 						<dd class="mt-1 text-[14px] leading-snug text-ink-body">YapSpan, YapDo, YapLearn, DoMore</dd>
 					</div>
@@ -143,24 +146,32 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						<div class="flex items-center justify-between px-6 pb-4 pt-5">
 							<div>
 								<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">Work order</p>
-								<p class="mt-1 font-display text-[22px] font-semibold tracking-[-0.02em]">BIT-0412</p>
+								<p class="mt-1 font-display text-[22px] font-[650] tracking-[-0.03em]">BIT-0412</p>
+								<p class="mb-0 mt-1 font-mono text-xs text-ink-muted">5 systems &middot; set up in 14 days</p>
 							</div>
-							<span class="rounded-full bg-sunk px-2.5 py-1 font-mono text-[11px] text-ink-body">Example setup</span>
+							<span class="shrink-0 whitespace-nowrap rounded-full bg-sunk px-2.5 py-1 font-mono text-[11px] text-ink-body">Example setup</span>
 						</div>
 						<div class="perf relative h-5" aria-hidden="true"><div class="absolute inset-x-6 top-1/2 border-t border-dashed border-line-strong/50"></div></div>
-						<ul class="divide-y divide-line px-5 py-2 text-[14px] sm:px-6 sm:text-[15px]">
-							{workOrder.map((r) => (
-								<li class="flex items-center justify-between gap-4 py-3.5">
-									<span>{r.text}</span>
-									{r.live ? (
-										<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-ok-tint px-2.5 py-1 font-mono text-[11px] font-medium text-ok"><span class="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true"></span>Live</span>
-									) : (
-										<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-cobalt-tint px-2.5 py-1 font-mono text-[11px] font-medium text-cobalt"><span class="h-1.5 w-1.5 rounded-full bg-cobalt motion-safe:animate-pulse" aria-hidden="true"></span>Setting up</span>
-									)}
-								</li>
-							))}
-						</ul>
-						<div class="flex items-center gap-3 rounded-b-[22px] border-t border-line bg-paper/60 px-6 py-4">
+						<!-- Row dividers use line-strong (#808A9C), 3.5:1 on the white card -->
+							<ul class="divide-y divide-line-strong px-5 sm:px-6">
+								{workOrder.map((r) => (
+									<li class="flex items-center gap-3 py-4">
+										<span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sunk text-cobalt" aria-hidden="true">
+											<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={r.icon}></svg>
+										</span>
+										<div class="min-w-0 flex-1">
+											<p class="mb-0 text-[15px] font-medium leading-snug text-ink">{r.text}</p>
+											<p class="mb-0 mt-0.5 text-[13px] leading-snug text-ink-muted">{r.sub}</p>
+										</div>
+										{r.live ? (
+											<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-green-50 px-2.5 py-1 font-mono text-[11px] font-medium text-green-700"><span class="h-1.5 w-1.5 rounded-full bg-green-600" aria-hidden="true"></span>Live</span>
+										) : (
+											<span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-accent-50 px-2.5 py-1 font-mono text-[11px] font-medium text-accent-700"><span class="h-1.5 w-1.5 rounded-full bg-cobalt motion-safe:animate-pulse" aria-hidden="true"></span>Setting up</span>
+										)}
+									</li>
+								))}
+							</ul>
+						<div class="flex items-center gap-3 rounded-b-[22px] border-t border-line-strong bg-paper/60 px-6 py-4">
 							{JEFF_PHOTO && <img src={JEFF_PHOTO} alt="Jeff Do" width="44" height="44" class="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white" />}
 							<div class="min-w-0">
 								<p class="mb-0 text-[14px] font-medium leading-tight">Handled by Jeff Do</p>
@@ -287,10 +298,9 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						<div class="flex items-center gap-3"><img src={icon('YapSpan')} width="36" height="36" class="h-9 w-9 rounded-[10px]" alt="" /><h3 class="mb-0 font-display text-h3">YapSpan</h3><span class="ml-auto font-mono text-[12px] text-ink-muted motion-safe:transition group-hover:text-cobalt">yapspan.com &nearr;</span></div>
 						<p class="mt-4 max-w-md text-body text-ink-body">{BUILT_ITEMS[0].desc}</p>
 					</div>
-					<div class="px-7 md:px-8">
-						<div class="overflow-hidden rounded-t-xl border border-b-0 border-line bg-surface shadow-e2">
-							<div class="flex items-center gap-1.5 border-b border-line px-3 py-2.5" aria-hidden="true"><span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span></div>
-							<Picture src={shotYapspan} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[600, 900, 1200]} sizes="(min-width: 1024px) 640px, 90vw" alt="YapSpan homepage" loading="lazy" decoding="async" class="aspect-[16/8.2] w-full object-cover object-top motion-safe:transition motion-safe:duration-500 group-hover:scale-[1.015]" />
+					<div class="px-7 pb-7 md:px-8 md:pb-8">
+						<div class="overflow-hidden rounded-xl shadow-e2 ring-1 ring-line">
+							<Picture src={chartYapspan} formats={['avif', 'webp']} fallbackFormat="png" widths={[640, 960, 1280]} sizes="(min-width: 1024px) 640px, 90vw" alt="YapSpan What Matters chart: what affects lifespan the most, ranked by years" loading="lazy" decoding="async" class="block h-auto w-full motion-safe:transition motion-safe:duration-500 group-hover:scale-[1.015]" />
 						</div>
 					</div>
 				</a>
@@ -332,44 +342,59 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 
 			<Testimonials />
 
-			<!-- Apple and PlayStation: wording and animation match jeffo.io (jeffery-do/jeffio-io-simple, pre-#30 showcase fbae916) -->
-			<p class="mb-0 mt-14 font-mono text-eyebrow uppercase text-ink-muted">Where I worked before</p>
-			<div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-				<div class="flex flex-col rounded-card border border-line p-7 md:p-8">
-					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">Apple</p>
-					<h3 class="mb-0 mt-4 font-display text-h3">Software Engineer in Test (Intern)</h3>
-					<p class="mb-0 mt-3 text-body text-ink-body">Built systems to automate testing for the Safari browser. Improved automated testing, analyzed flakiness, and tested essential edge cases.</p>
-					<ul class="mb-0 mt-5 list-disc space-y-1.5 pl-5 text-small text-ink-body marker:text-ink-muted">
-						<li>Automated testing systems for Safari browser</li>
-						<li>Automation infrastructure and frameworks</li>
-						<li>Analyzed test flakiness patterns</li>
-						<li>Improved test coverage and reliability</li>
-					</ul>
-				</div>
-				<!-- PlayStation: the animation is dark-only artwork, so the card is a night panel to match it -->
-				<div class="flex flex-col overflow-hidden rounded-card bg-night text-night-text">
-					<div class="p-7 pb-6 md:p-8 md:pb-6">
-						<p class="mb-0 font-mono text-eyebrow uppercase text-night-muted">PlayStation <span aria-hidden="true">/</span> 2022 - 2024</p>
-						<h3 class="mb-0 mt-4 font-display text-h3 text-night-text">Software Engineer</h3>
-						<p class="mb-0 mt-3 text-body text-night-body">Segmentation engine for marketing on Databricks, sales data pipelines, dev productivity, backend.</p>
+			<!-- Apple and PlayStation: wording and animation match jeffo.io (jeffery-do/jeffio-io-simple). Same structure: heading on top, bullets, media at the bottom. -->
+				<p class="mb-0 mt-14 font-mono text-eyebrow uppercase text-ink-muted">Where I worked before</p>
+				<div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+					<div class="flex flex-col rounded-card border border-line">
+						<div class="p-7 pb-6 md:p-8 md:pb-6">
+							<div class="flex items-baseline justify-between gap-3">
+								<h3 class="mb-0 font-display text-h3">Apple</h3>
+								<span class="font-mono text-[12px] text-ink-muted">2021</span>
+							</div>
+							<ul class="mb-0 mt-4 list-disc space-y-1.5 pl-5 text-small text-ink-body marker:text-ink-muted">
+								<li>Built automated testing systems for the Safari browser</li>
+								<li>Automation infrastructure and frameworks</li>
+								<li>Analyzed test flakiness patterns</li>
+								<li>Improved test coverage and reliability</li>
+							</ul>
+						</div>
+						<!-- The animation is dark-only artwork, so it sits in a dark media frame on the light card. Poster below md and under reduced motion. -->
+						<div class="mt-auto px-7 pb-7 md:px-8 md:pb-8">
+							<div class="relative aspect-video overflow-hidden rounded-xl border border-night-line bg-night-raised">
+								<img src="/built/apple-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 block h-full w-full object-cover md:hidden motion-reduce:md:block" />
+								<div class="absolute inset-0 hidden md:block motion-reduce:md:hidden"><AppleTestSuite /></div>
+							</div>
+						</div>
 					</div>
-					<div class="mt-auto px-7 pb-7 md:px-8 md:pb-8">
-						<div class="relative aspect-video overflow-hidden rounded-xl border border-night-line bg-night-raised">
-							<img src="/built/playstation-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" class="absolute inset-0 block h-full w-full object-cover md:hidden motion-reduce:md:block" />
-							<video id="ps-video" class="absolute inset-0 hidden h-full w-full object-cover md:block motion-reduce:md:hidden" muted loop playsinline preload="none" poster="/built/playstation-poster-static.webp" aria-hidden="true" tabindex="-1">
-								<source src="/built/playstation-segmentation.webm" type="video/webm" />
-								<source src="/built/playstation-segmentation.mp4" type="video/mp4" />
-							</video>
-							<div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-4 pt-24 md:px-5 md:pb-5 md:pt-16">
-								<p class="mb-0 text-sm font-semibold text-white md:text-base">Software Engineer</p>
-								<p class="mb-0 mt-1 text-sm text-white/80 md:text-base">Segmentation engine for marketing on Databricks, sales data pipelines, dev productivity, backend.</p>
+					<!-- PlayStation: the animation is dark-only artwork, so the card is a night panel to match it -->
+					<div class="flex flex-col overflow-hidden rounded-card bg-night text-night-text">
+						<div class="p-7 pb-6 md:p-8 md:pb-6">
+							{/* TODO: add the correct PlayStation years. The old range was wrong, so no years are shown until Jeff confirms them. */}
+							<h3 class="mb-0 font-display text-h3 text-night-text">PlayStation</h3>
+							<ul class="mb-0 mt-4 list-disc space-y-1.5 pl-5 text-small text-night-body marker:text-night-muted">
+								<li>Segmentation engine on Databricks calculating rules across millions of users for personalization and ads</li>
+								<li>High-frequency sales data pipelines for marketing</li>
+								<li>Developer productivity and test infrastructure</li>
+								<li>Backend services (Java, Scala, Go, Spark, Flink, Kubernetes)</li>
+							</ul>
+						</div>
+						<div class="mt-auto px-7 pb-7 md:px-8 md:pb-8">
+							<div class="relative aspect-video overflow-hidden rounded-xl border border-night-line bg-night-raised">
+								<img src="/built/playstation-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" class="absolute inset-0 block h-full w-full object-cover md:hidden motion-reduce:md:block" />
+								<video id="ps-video" class="absolute inset-0 hidden h-full w-full object-cover md:block motion-reduce:md:hidden" muted loop playsinline preload="none" poster="/built/playstation-poster-static.webp" aria-hidden="true" tabindex="-1">
+									<source src="/built/playstation-segmentation.webm" type="video/webm" />
+									<source src="/built/playstation-segmentation.mp4" type="video/mp4" />
+								</video>
+								<div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-4 pt-24 md:px-5 md:pb-5 md:pt-16">
+									<p class="mb-0 text-sm font-semibold text-white md:text-base">PlayStation</p>
+									<p class="mb-0 mt-1 text-sm text-white/80 md:text-base">Segmentation engine on Databricks calculating rules across millions of users for personalization and ads</p>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
 
-			<!-- Stack line: all 22 names, one line of text -->
+				<!-- Stack line: all 22 names, one line of text -->
 			<div class="mt-12 flex flex-col gap-4 border-t border-line pt-8 md:flex-row md:items-baseline md:gap-10">
 				<p class="mb-0 shrink-0 font-mono text-eyebrow uppercase text-ink-muted">Works with the tools you already use</p>
 				<p class="mb-0 text-small leading-7 text-ink-body">{TOOLS.map((t, i) => (<>{i > 0 && <span class="text-line-strong" aria-hidden="true"> / </span>}{t}</>))}</p>
@@ -391,7 +416,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 		<div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
 			<article class="relative flex flex-col rounded-card bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
 				<h3 class="mb-0 font-display text-h3 text-night-text">Tech Review</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-semibold leading-none tracking-[-0.035em] tabular-nums">$1,500</span> <span class="text-small text-night-body">one-time</span></p>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,500</span> <span class="text-small text-night-body">one-time</span></p>
 				<p class="mb-0 mt-5 text-small text-night-body">I look at how your business runs and hand you a plan. If you hire me within 30 days, the $1,500 is credited toward your first payment.</p>
 				<div class="mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If you don't leave with a plan worth more than you paid, I refund it.</p></div>
 				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Book a Tech Review</a></div>
@@ -399,7 +424,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
 				<h3 class="mb-0 font-display text-h3">90-Day Tech Setup</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-semibold leading-none tracking-[-0.035em] tabular-nums">$6,000</span> <span class="text-small text-ink-muted">/month for 3 months</span></p>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$6,000</span> <span class="text-small text-ink-muted">/month for 3 months</span></p>
 				<p class="mb-0 mt-5 text-small text-ink-body">I take your tech off your plate and set it up so it saves you time every week. Only 2 new clients a month.</p>
 				<div class="mb-8 mt-5 flex gap-2.5 rounded-xl bg-ok-tint/70 p-3.5 text-[14px] leading-snug text-ink"><svg class="mt-px h-4 w-4 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">If I don't hit the hours-saved goal we agreed in the Review by day 90, you get the last month back.</p></div>
 				<a id="cta-setup" href={mailto('90-Day Tech Setup')} class={`mt-auto inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about the 90-Day Setup</a>
@@ -407,7 +432,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
 				<h3 class="mb-0 font-display text-h3">All Your Tech, Handled</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-semibold leading-none tracking-[-0.035em] tabular-nums">$10,000</span> <span class="text-small text-ink-muted">/month, 6-month minimum</span></p>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$10,000</span> <span class="text-small text-ink-muted">/month, 6-month minimum</span></p>
 				<p class="mb-0 mt-5 text-small text-ink-body">I handle everything: custom software and automations, managing your tools and vendors, your website, and being your go-to tech person.</p>
 				<p class="mb-0 mt-5 inline-flex self-start rounded-full bg-sunk px-3 py-1 text-[13px] font-medium text-ink-body">Limited to 1–2 clients.</p>
 				<div class="mt-auto pt-8"><a id="cta-handled" href={mailto('All Your Tech, Handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about All Your Tech</a></div>
@@ -416,20 +441,20 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 
 		<div class="mt-4 grid grid-cols-1 divide-y divide-line overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-3 lg:divide-x lg:divide-y-0">
 			<article class="flex flex-col p-7">
-				<h3 class="mb-0 font-display text-[18px] font-semibold tracking-[-0.01em]">Keep It Running</h3>
-				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-semibold tracking-[-0.03em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">/month, after setup</span></p>
+				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Keep It Running</h3>
+				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">/month, after setup</span></p>
 				<p class="mb-0 mt-3 text-small text-ink-body">Once your setup is done, I keep everything working. You call me when something breaks.</p>
 				<a id="cta-running" href={mailto('Keep It Running')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Ask about Keep It Running</a>
 			</article>
 			<article class="flex flex-col p-7">
-				<h3 class="mb-0 font-display text-[18px] font-semibold tracking-[-0.01em]">Performance Partnership</h3>
-				<p class="mb-0 mt-2 font-display text-[26px] font-semibold tracking-[-0.03em]">Paid on results</p>
+				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Performance Partnership</h3>
+				<p class="mb-0 mt-2 font-display text-[26px] font-bold tracking-[-0.04em]">Paid on results</p>
 				<p class="mb-0 mt-3 text-small text-ink-body">After your Tech Review, if it's a good fit, we can set up a win-win deal where my pay is tied to the results I get you, like hours saved, costs cut or new sales. We agree on the numbers up front, in writing.</p>
 				<a id="cta-performance" href={mailto('Performance Partnership')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Ask about a performance deal</a>
 			</article>
 			<article class="flex flex-col p-7">
-				<h3 class="mb-0 font-display text-[18px] font-semibold tracking-[-0.01em]">Build it yourself, with me</h3>
-				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-semibold tracking-[-0.03em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">1:1 coaching</span></p>
+				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Build it yourself, with me</h3>
+				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">1:1 coaching</span></p>
 				<p class="mb-0 mt-3 text-small text-ink-body">Get your first AI-built app shipped in 4 weeks. I coach you one on one, so you build it and you own it.</p>
 				<a id="cta-coaching" href={offerHref(STRIPE_LINK_COACHING, 'Build-it-yourself coaching')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Get coaching</a>
 			</article>
@@ -503,7 +528,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 	<footer class="mx-auto max-w-page px-5 py-14 md:px-10">
 		<div class="grid grid-cols-2 gap-10 md:grid-cols-12">
 			<div class="col-span-2 md:col-span-5">
-				<div class="flex items-center gap-2.5"><span class="grid h-8 w-8 grid-cols-2 place-items-center rounded-[9px] bg-ink font-mono text-[10px] leading-none text-white" aria-hidden="true"><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="font-display text-[19px] font-semibold tracking-[-0.02em]">Bitsof</span></div>
+				<div class="flex items-center gap-2.5"><span class="grid h-8 w-8 grid-cols-2 place-items-center rounded-[9px] bg-ink font-mono text-[10px] leading-none text-white" aria-hidden="true"><span>1</span><span>0</span><span>0</span><span>1</span></span><span class="font-display text-[19px] font-[650] tracking-[-0.03em]">Bitsof</span></div>
 				<p class="mb-0 mt-4 max-w-xs text-small text-ink-muted">Your tech, handled by one person you know. Bay Area.</p>
 			</div>
 			<nav aria-label="Footer navigate" class="md:col-span-2"><p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">Navigate</p><ul class="mt-4 space-y-2.5 text-small text-ink-body"><li><a href="#problems" class={`rounded hover:text-ink ${ring}`}>What I fix</a></li><li><a href="#proof" class={`rounded hover:text-ink ${ring}`}>Work</a></li><li><a href="#offers" class={`rounded hover:text-ink ${ring}`}>Offers</a></li><li><a href="/blog" class={`rounded hover:text-ink ${ring}`}>Blog</a></li></ul></nav>

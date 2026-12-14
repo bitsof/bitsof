@@ -6,7 +6,7 @@ import { TESTIMONIALS } from '../consts';
 	<div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
 		{TESTIMONIALS.map((t) => (
 			<figure class="rounded-card bg-paper p-8">
-				<blockquote class="font-display text-[26px] leading-snug tracking-[-0.015em] text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
+				<blockquote class="font-display text-[26px] font-[650] leading-snug tracking-[-0.03em] text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
 				<figcaption class="mt-5 text-small text-ink-muted">
 					<span class="font-medium text-ink">{t.name}</span>, {t.business}{t.role ? `, ${t.role}` : ''}
 				</figcaption>

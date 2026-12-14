@@ -1,0 +1,275 @@
+---
+// "Safari Automated Test Suite": six animated test machines in plain SVG + CSS.
+// Ported from jeffo.io's AppleTestSuiteAnimation.tsx (jeffery-do/jeffio-io-simple, commit 720c30a), without React.
+// Decorative only: the page carries the meaning in real text, so the wrapper is aria-hidden.
+// HTML text is sized in cqw (container width) so the whole thing scales like a video; SVG parts scale with their viewBox.
+const machines = [
+	{ id: 1, label: 'button click', delay: 0 },
+	{ id: 2, label: 'window resize', delay: 0.5 },
+	{ id: 3, label: 'modal popup', delay: 1 },
+	{ id: 4, label: 'edge detection', delay: 1.5 },
+	{ id: 5, label: 'performance', delay: 2 },
+	{ id: 6, label: 'form input', delay: 2.5 },
+];
+const logs = [
+	{ time: '00:01', msg: '✓ Button click registered', color: '#4ade80' },
+	{ time: '00:02', msg: '✓ Responsive layout verified', color: '#4ade80' },
+	{ time: '00:03', msg: '✓ Modal open/close cycle', color: '#4ade80' },
+	{ time: '00:04', msg: '⚠ Edge overflow detected', color: '#f59e0b' },
+	{ time: '00:05', msg: '✓ Performance under 1s', color: '#4ade80' },
+	{ time: '00:06', msg: '✓ Form validation passed', color: '#4ade80' },
+];
+const cursor = 'M0,0 L0,8 L2,6 L4,10 L6,9 L4,5 L7,5 Z';
+const appleLogo = 'M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z';
+---
+
+<div id="apple-anim" class="ats relative aspect-video overflow-hidden rounded-xl border border-gray-700 bg-gray-900" aria-hidden="true">
+	<svg class="absolute right-[1.6cqw] top-[1.6cqw] z-10 h-[4cqw] w-[4cqw] text-gray-500" viewBox="0 0 24 24" fill="currentColor"><path d={appleLogo}></path></svg>
+	<div class="absolute left-[2cqw] top-[1.6cqw] font-mono text-[1.7cqw] leading-none text-gray-500">Safari Automated Test Suite</div>
+
+	<div class="grid h-full grid-cols-3 gap-[1cqw] px-[1.5cqw] pb-[6.5cqw] pt-[5cqw]">
+		{machines.map((m) => (
+			<div class="flex flex-col overflow-hidden rounded border-2 border-gray-600 bg-gray-800" style={`--d:${m.delay}s`}>
+				<div class="flex h-[2.8cqw] shrink-0 items-center gap-[0.8cqw] bg-gray-700 px-[0.8cqw]">
+					<span class="flex gap-[0.4cqw]"><span class="h-[0.9cqw] w-[0.9cqw] rounded-full bg-red-500"></span><span class="h-[0.9cqw] w-[0.9cqw] rounded-full bg-yellow-500"></span><span class="h-[0.9cqw] w-[0.9cqw] rounded-full bg-green-500"></span></span>
+					<span class="text-[1.3cqw] leading-none text-gray-400">Machine {m.id}</span>
+				</div>
+				<div class="relative min-h-0 flex-1 overflow-hidden bg-gray-900">
+					{m.id === 1 && (
+						<svg viewBox="0 0 100 60" class="h-full w-full">
+							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
+							<text x="15" y="14" font-size="4" fill="#6b7280">Test Page</text>
+							<rect x="15" y="22" width="30" height="12" rx="2" class="btn1"></rect>
+							<text x="30" y="30" font-size="4" fill="white" text-anchor="middle">Submit</text>
+							<rect x="55" y="22" width="30" height="12" rx="2" fill="#374151" stroke="#4b5563" stroke-width="0.5"></rect>
+							<text x="70" y="30" font-size="4" fill="#9ca3af" text-anchor="middle">Cancel</text>
+							<rect x="15" y="40" width="70" height="6" rx="1" fill="#111827" stroke="#374151" stroke-width="0.3"></rect>
+							<text x="18" y="44.5" font-size="3" fill="#4ade80">✓ Click detected</text>
+							<g class="cursor1">
+								<circle cx="0" cy="0" r="3" fill="#3b82f6" opacity="0.3" class="ripple1"></circle>
+								<path d={cursor} fill="white" stroke="#000" stroke-width="0.3"></path>
+							</g>
+						</svg>
+					)}
+					{m.id === 2 && (
+						<svg viewBox="0 0 100 60" class="h-full w-full">
+							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
+							<text x="15" y="14" font-size="4" fill="#6b7280">Responsive Test</text>
+							<g transform="translate(20, 20)">
+								<rect class="resizeWindow" rx="2" fill="#1f2937" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2,1"></rect>
+								<g class="reflowContent">
+									<rect x="3" y="3" width="20" height="3" fill="#374151" rx="0.5"></rect>
+									<rect x="3" y="8" width="15" height="2" fill="#4b5563" rx="0.5"></rect>
+									<rect x="3" y="12" width="18" height="2" fill="#4b5563" rx="0.5"></rect>
+								</g>
+							</g>
+							<text x="15" y="55" font-size="3" fill="#f59e0b">↔ 320px → 1024px</text>
+							<text x="60" y="55" font-size="3" fill="#4ade80">✓ Reflowed</text>
+						</svg>
+					)}
+					{m.id === 3 && (
+						<svg viewBox="0 0 100 60" class="h-full w-full">
+							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
+							<text x="15" y="14" font-size="4" fill="#6b7280">Modal Test</text>
+							<rect x="15" y="22" width="25" height="8" rx="1" fill="#8b5cf6"></rect>
+							<text x="27.5" y="27.5" font-size="3" fill="white" text-anchor="middle">Open</text>
+							<rect x="10" y="18" width="80" height="38" fill="#000" class="backdrop"></rect>
+							<g class="modal">
+								<rect x="-20" y="-15" width="40" height="30" rx="2" fill="#1f2937" stroke="#374151"></rect>
+								<rect x="-20" y="-15" width="40" height="6" rx="2" fill="#374151"></rect>
+								<text x="0" y="-10.5" font-size="3" fill="#9ca3af" text-anchor="middle">Dialog</text>
+								<circle cx="17" cy="-12" r="2" fill="#ef4444"></circle>
+								<text x="0" y="2" font-size="3" fill="#6b7280" text-anchor="middle">Modal content</text>
+								<rect x="-10" y="8" width="20" height="5" rx="1" fill="#3b82f6"></rect>
+								<text x="0" y="12" font-size="2.5" fill="white" text-anchor="middle">Confirm</text>
+							</g>
+							<g class="cursorModal"><path d={cursor} fill="white" stroke="#000" stroke-width="0.3"></path></g>
+						</svg>
+					)}
+					{m.id === 4 && (
+						<svg viewBox="0 0 100 60" class="h-full w-full">
+							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
+							<text x="15" y="14" font-size="4" fill="#6b7280">Edge Detection</text>
+							<rect x="15" y="20" width="60" height="25" rx="1" fill="#111827" class="overflowBorder" stroke-width="1" stroke-dasharray="3,2"></rect>
+							<text x="17" y="26" font-size="3" fill="#4b5563">viewport</text>
+							<g class="slideElement">
+								<rect x="20" y="28" width="45" height="12" rx="1" fill="#3b82f6" opacity="0.8"></rect>
+								<text x="42.5" y="36" font-size="4" fill="white" text-anchor="middle">Element</text>
+							</g>
+							<g class="warning">
+								<text x="78" y="35" font-size="6" fill="#ef4444">⚠</text>
+								<text x="20" y="52" font-size="3" fill="#ef4444">Overflow detected!</text>
+							</g>
+							<text x="55" y="52" font-size="3" fill="#4ade80">✓ Clipping check</text>
+						</svg>
+					)}
+					{m.id === 5 && (
+						<svg viewBox="0 0 100 60" class="h-full w-full">
+							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
+							<text x="15" y="14" font-size="4" fill="#6b7280">Performance</text>
+							<text x="12" y="24" font-size="3" fill="#9ca3af">DOM:</text>
+							<rect x="28" y="20" width="0" height="4" fill="#22c55e" class="wf1"></rect>
+							<text x="55" y="24" font-size="3" fill="#22c55e" class="numTick">124ms</text>
+							<text x="12" y="31" font-size="3" fill="#9ca3af">CSS:</text>
+							<rect x="28" y="27" width="0" height="4" fill="#3b82f6" class="wf2"></rect>
+							<text x="65" y="31" font-size="3" fill="#3b82f6" class="numTick">187ms</text>
+							<text x="12" y="38" font-size="3" fill="#9ca3af">JS:</text>
+							<rect x="28" y="34" width="0" height="4" fill="#f59e0b" class="wf3"></rect>
+							<text x="50" y="38" font-size="3" fill="#f59e0b" class="numTick">98ms</text>
+							<text x="12" y="45" font-size="3" fill="#9ca3af">Paint:</text>
+							<rect x="28" y="41" width="0" height="4" fill="#8b5cf6" class="wf4"></rect>
+							<text x="70" y="45" font-size="3" fill="#8b5cf6" class="numTick">215ms</text>
+							<rect x="12" y="50" width="76" height="1" fill="#374151"></rect>
+							<rect x="12" y="50" height="1" fill="#4ade80" class="timerBar"></rect>
+							<text x="12" y="57" font-size="3" fill="#4ade80">Total: 624ms ✓</text>
+						</svg>
+					)}
+					{m.id === 6 && (
+						<svg viewBox="0 0 100 60" class="h-full w-full">
+							<rect x="10" y="8" width="80" height="8" rx="1" fill="#1f2937"></rect>
+							<text x="15" y="14" font-size="4" fill="#6b7280">Form Input</text>
+							<text x="12" y="26" font-size="3" fill="#9ca3af">Email:</text>
+							<rect x="28" y="21" width="60" height="8" rx="1" fill="#111827" stroke="#374151" stroke-width="0.5"></rect>
+							<clipPath id="ats-text-clip"><rect x="30" y="23" class="typingText" height="4"></rect></clipPath>
+							<text x="30" y="27" font-size="3" fill="#e5e7eb" clip-path="url(#ats-text-clip)">test@example.com</text>
+							<rect x="30" y="23" width="1" height="4" fill="#3b82f6" class="textCursor" style="transform: translateX(40px)"></rect>
+							<text x="12" y="40" font-size="3" fill="#9ca3af">Pass:</text>
+							<rect x="28" y="35" width="60" height="8" rx="1" fill="#111827" stroke="#374151" stroke-width="0.5"></rect>
+							<text x="30" y="41" font-size="3" fill="#6b7280">••••••••</text>
+							<rect x="28" y="48" width="30" height="7" rx="1" fill="#22c55e"></rect>
+							<text x="43" y="53" font-size="3" fill="white" text-anchor="middle">Submit</text>
+							<g class="inputCursor"><path d={cursor} fill="white" stroke="#000" stroke-width="0.3"></path></g>
+						</svg>
+					)}
+				</div>
+				<div class="flex h-[2.8cqw] shrink-0 items-center justify-between bg-gray-800 px-[0.8cqw]">
+					<span class="text-[1.3cqw] capitalize leading-none text-gray-500">{m.label}</span>
+					<span class="flex items-center gap-[0.5cqw]"><span class="h-[1.1cqw] w-[1.1cqw] rounded-full bg-green-500"></span><span class="text-[1.3cqw] leading-none text-green-400">PASS</span></span>
+				</div>
+			</div>
+		))}
+	</div>
+
+	<div class="absolute inset-x-0 bottom-0 h-[5.5cqw] overflow-hidden border-t border-gray-800 bg-gray-950/90">
+		<div class="log flex h-full w-max items-center gap-[3cqw] whitespace-nowrap px-[1.5cqw]">
+			{[...logs, ...logs].map((l) => (
+				<span class="font-mono text-[1.5cqw]" style={`color:${l.color}`}>[{l.time}] {l.msg}</span>
+			))}
+		</div>
+	</div>
+</div>
+
+<style>
+	.ats { container-type: inline-size; }
+
+	.cursor1 { animation: cursorMove1 4s ease-in-out infinite; animation-delay: var(--d); }
+	.btn1 { animation: buttonPress 4s ease-in-out infinite; animation-delay: var(--d); transform-origin: center; fill: #3b82f6; }
+	.ripple1 { animation: clickRipple 0.5s ease-out infinite; animation-delay: calc(var(--d) + 0.8s); }
+	.resizeWindow { animation: windowResize 6s ease-in-out infinite; animation-delay: var(--d); }
+	.reflowContent { animation: contentReflow 6s ease-in-out infinite; animation-delay: var(--d); }
+	.modal { animation: modalOpen 5s ease-out infinite; animation-delay: var(--d); transform-origin: center; }
+	.backdrop { animation: backdrop 5s ease-out infinite; animation-delay: var(--d); }
+	.cursorModal { animation: cursorModal 5s ease-in-out infinite; animation-delay: var(--d); }
+	.slideElement { animation: elementSlide 4s ease-in-out infinite; animation-delay: var(--d); }
+	.overflowBorder { animation: overflowCheck 4s ease-in-out infinite; animation-delay: var(--d); }
+	.warning { animation: warningPulse 4s ease-in-out infinite; animation-delay: var(--d); }
+	.timerBar { animation: timerCount 3s linear infinite; animation-delay: var(--d); }
+	.wf1 { animation: waterfallBar1 3s ease-out infinite; animation-delay: var(--d); }
+	.wf2 { animation: waterfallBar2 3s ease-out infinite; animation-delay: var(--d); }
+	.wf3 { animation: waterfallBar3 3s ease-out infinite; animation-delay: var(--d); }
+	.wf4 { animation: waterfallBar4 3s ease-out infinite; animation-delay: var(--d); }
+	.numTick { animation: numberTick 3s linear infinite; animation-delay: var(--d); }
+	.typingText { animation: typing 4s steps(5) infinite; animation-delay: var(--d); }
+	.textCursor { animation: cursorBlink 0.5s infinite; }
+	.inputCursor { animation: inputCursor 4s ease-in-out infinite; animation-delay: var(--d); }
+	.log { animation: scrollLog 20s linear infinite; }
+
+	@keyframes cursorMove1 {
+		0%, 100% { transform: translate(20px, 30px); }
+		20% { transform: translate(50px, 25px); }
+		40% { transform: translate(50px, 25px); }
+		60% { transform: translate(80px, 35px); }
+		80% { transform: translate(80px, 35px); }
+	}
+	@keyframes buttonPress {
+		0%, 15%, 35%, 55%, 75%, 100% { transform: scale(1); fill: #3b82f6; }
+		20%, 25% { transform: scale(0.95); fill: #2563eb; }
+		60%, 65% { transform: scale(0.95); fill: #2563eb; }
+	}
+	@keyframes clickRipple {
+		0% { r: 2; opacity: 0.6; }
+		100% { r: 10; opacity: 0; }
+	}
+	@keyframes windowResize {
+		0%, 100% { width: 60px; height: 30px; }
+		25% { width: 80px; height: 25px; }
+		50% { width: 40px; height: 40px; }
+		75% { width: 70px; height: 20px; }
+	}
+	@keyframes contentReflow {
+		0%, 100% { transform: translate(0, 0); }
+		25% { transform: translate(5px, -2px); }
+		50% { transform: translate(-5px, 5px); }
+		75% { transform: translate(3px, -3px); }
+	}
+	@keyframes modalOpen {
+		0%, 20%, 80%, 100% { opacity: 0; transform: scale(0.8) translate(50px, 30px); }
+		30%, 70% { opacity: 1; transform: scale(1) translate(50px, 30px); }
+	}
+	@keyframes backdrop {
+		0%, 20%, 80%, 100% { opacity: 0; }
+		30%, 70% { opacity: 0.5; }
+	}
+	@keyframes cursorModal {
+		0%, 25% { transform: translate(30px, 25px); }
+		30%, 65% { transform: translate(70px, 20px); }
+		70%, 100% { transform: translate(70px, 20px); }
+	}
+	@keyframes elementSlide {
+		0%, 100% { transform: translateX(0); }
+		25% { transform: translateX(30px); }
+		50% { transform: translateX(30px); }
+		75% { transform: translateX(0); }
+	}
+	@keyframes overflowCheck {
+		0%, 24%, 51%, 100% { stroke: #22c55e; }
+		25%, 50% { stroke: #ef4444; }
+	}
+	@keyframes warningPulse {
+		0%, 24%, 51%, 100% { opacity: 0; }
+		25%, 50% { opacity: 1; }
+	}
+	@keyframes timerCount {
+		0% { width: 0; }
+		100% { width: 50px; }
+	}
+	@keyframes waterfallBar1 { 0% { width: 0; } 20%, 100% { width: 25px; } }
+	@keyframes waterfallBar2 { 0%, 20% { width: 0; } 40%, 100% { width: 35px; } }
+	@keyframes waterfallBar3 { 0%, 40% { width: 0; } 60%, 100% { width: 20px; } }
+	@keyframes waterfallBar4 { 0%, 60% { width: 0; } 80%, 100% { width: 40px; } }
+	@keyframes numberTick {
+		0% { opacity: 0; }
+		10%, 90% { opacity: 1; }
+		100% { opacity: 0; }
+	}
+	@keyframes typing {
+		0%, 100% { width: 0; }
+		20% { width: 10px; }
+		40% { width: 20px; }
+		60% { width: 30px; }
+		80% { width: 40px; }
+	}
+	@keyframes cursorBlink {
+		0%, 50% { opacity: 1; }
+		51%, 100% { opacity: 0; }
+	}
+	@keyframes inputCursor {
+		0%, 15% { transform: translate(20px, 28px); }
+		20%, 85% { transform: translate(55px, 28px); }
+		90%, 100% { transform: translate(55px, 42px); }
+	}
+	@keyframes scrollLog {
+		0% { transform: translateX(0); }
+		100% { transform: translateX(-50%); }
+	}
+</style>
