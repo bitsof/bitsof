@@ -355,10 +355,15 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 					</div>
 					<div class="mt-auto px-7 pb-7 md:px-8 md:pb-8">
 						<div class="relative aspect-video overflow-hidden rounded-xl border border-night-line bg-night-raised">
-							<video id="ps-video" class="absolute inset-0 h-full w-full object-cover" muted loop playsinline preload="metadata" poster="/built/playstation-poster.jpg" aria-label="Animation: a Sales Rep builds a rule, it segments all PlayStation users, matching user IDs are output and targeted with ads, and revenue lift rises 10%.">
+							<img src="/built/playstation-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" class="absolute inset-0 block h-full w-full object-cover md:hidden motion-reduce:md:block" />
+							<video id="ps-video" class="absolute inset-0 hidden h-full w-full object-cover md:block motion-reduce:md:hidden" muted loop playsinline preload="none" poster="/built/playstation-poster-static.webp" aria-hidden="true" tabindex="-1">
 								<source src="/built/playstation-segmentation.webm" type="video/webm" />
 								<source src="/built/playstation-segmentation.mp4" type="video/mp4" />
 							</video>
+							<div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-4 pt-24 md:px-5 md:pb-5 md:pt-16">
+								<p class="mb-0 text-sm font-semibold text-white md:text-base">Software Engineer</p>
+								<p class="mb-0 mt-1 text-sm text-white/80 md:text-base">Segmentation engine for marketing on Databricks, sales data pipelines, dev productivity, backend.</p>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -513,13 +518,15 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 </MainLayout>
 
 <script>
-	// PlayStation animation: starts only when the visitor has not asked for reduced motion (the poster shows otherwise).
+	// PlayStation animation: plays only at md and up and only when the visitor has not asked for reduced motion (the poster shows otherwise).
 	const ps = document.getElementById('ps-video') as HTMLVideoElement | null;
 	if (ps) {
 		const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const sync = () => { if (rm.matches) ps.pause(); else ps.play().catch(() => {}); };
+		const md = window.matchMedia('(min-width: 768px)');
+		const sync = () => { if (rm.matches || !md.matches) ps.pause(); else ps.play().catch(() => {}); };
 		sync();
 		rm.addEventListener('change', sync);
+		md.addEventListener('change', sync);
 	}
 
 	const btn = document.getElementById('see-more');
