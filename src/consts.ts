@@ -1,7 +1,7 @@
 // Hero copy (Marketing, final 2026-12-14). Single strings so a follow-up PR can swap them in one place.
-export const HERO_HEADLINE = 'Stop being your own IT guy.';
-export const HERO_SUBHEAD = 'You run the business. I\'ll handle the website, leads, ads and AI, start to finish.';
-export const SITE_TITLE = 'Bitsof | Tech help for small businesses, so you save time and make more money';
+export const HERO_HEADLINE = 'You run the business. I\'ll run the tech.';
+export const HERO_SUBHEAD = 'Stop being your own IT guy. I\'ll handle the website, leads, ads and AI, start to finish.';
+export const SITE_TITLE = 'Bitsof | You run the business. I\'ll run the tech.';
 export const SITE_DESCRIPTION = HERO_SUBHEAD;
 export const SITE_URL = 'https://www.bitsof.work';
 export const CONTACT_EMAIL = 'jeffo@jeffo.io';

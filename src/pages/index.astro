@@ -38,7 +38,7 @@ const ringSurface = 'focus-visible:outline-none focus-visible:ring-2 focus-visib
 const ringNight = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-periwinkle focus-visible:ring-offset-2 focus-visible:ring-offset-night';
 
 // The highlighter swipe goes on the role words; the headline text itself is unchanged.
-const HERO_MARK = 'IT guy';
+const HERO_MARK = 'I\'ll run the tech';
 const [heroBefore, heroAfter] = HERO_HEADLINE.split(HERO_MARK);
 
 const problems = [
@@ -106,7 +106,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 					For business owners, not tech people
 				</div>
 				<p class="enter mt-8 font-mono text-eyebrow uppercase leading-[1.5] text-ink-muted" style="--i:1">Tech help for small businesses <span class="text-ink-muted" aria-hidden="true">/</span> Bay Area</p>
-				<h1 class="enter mt-4 font-display text-display text-ink" style="--i:2">{heroBefore}<span class="whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
+				<h1 class="enter mt-4 font-display text-display text-ink" style="--i:2">{heroBefore.trimEnd()}<br /><span class="whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
 				<p class="enter mt-7 max-w-[34rem] text-lead text-ink-body" style="--i:3">{HERO_SUBHEAD}</p>
 				<div class="enter mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
 					<a id="cta-hero" href={EMAIL_LINK} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>Book a Tech Review <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
