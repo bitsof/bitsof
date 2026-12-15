@@ -6,12 +6,9 @@ import AppleTestSuite from '../components/AppleTestSuite.astro';
 import {
 	SITE_TITLE,
 	SITE_DESCRIPTION,
-	CONTACT_EMAIL,
 	LINKEDIN_URL,
 	JEFF_PHOTO,
-	STRIPE_LINK_REVIEW,
-	STRIPE_LINK_COACHING,
-		EMAIL_LINK,
+		CONSULT_LABEL, consultHref,
 	HERO_HEADLINE,
 	HERO_SUBHEAD,
 	ADDED_REVENUE, COST_SAVED,
@@ -27,10 +24,6 @@ import shotYaplearn from '../assets/work/shot-yaplearn-d.jpg';
 import shotDomore from '../assets/work/shot-domore-d.jpg';
 import shotMia from '../assets/work/shot-mia-d.jpg';
 
-// Contact/booking: the site's only mechanism is email, so every non-payment button opens a pre-filled email.
-const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
-// Use the Stripe Payment Link when it has been set in src/consts.ts, otherwise fall back to email.
-const offerHref = (stripeLink: string, subject: string) => (stripeLink || mailto(subject));
 
 // Focus rings (SPEC 4): cobalt on light, periwinkle on night.
 const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
@@ -78,6 +71,7 @@ const steps = [
 const faqs = [
 	{ q: 'Who is this for?', a: 'Owners of small businesses such as restaurants, manufacturers, construction companies and real estate teams, who want their tech handled by one person they know.' },
 	{ q: 'Do I need to know anything about tech?', a: 'No. I explain everything in plain words, and you never have to pick a tool on your own.' },
+	{ q: 'Does it cost anything to talk first?', a: 'No, the first call is free. I hear what\'s going on, and I\'ll tell you honestly if I can help.' },
 	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the numbers for what it should save you, and the plan is measured against them.' },
 	{ q: 'What if I start after the Review?', a: 'If you hire me within 30 days, what you paid is credited toward the work.' },
 	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what\'s still falling through the cracks.' },
@@ -122,7 +116,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h1 class="hero-h1 enter mt-4 font-display font-bold tracking-[-0.04em] text-ink" style="--i:2"><span class="hero-h1-line">{heroWords.join(' ')} <br class="sm:hidden" />{heroLastWord}</span><br class="hidden sm:block" /><span class="hero-h1-line whitespace-nowrap"><span class="mark">{HERO_MARK}</span>{heroAfter}</span></h1>
 				<p class="enter mt-7 max-w-[34rem] text-lead text-ink-body" style="--i:3">{HERO_SUBHEAD}</p>
 				<div class="enter mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
-					<a id="cta-hero" href={EMAIL_LINK} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>Book a Tech Review <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
+					<a id="cta-hero" href={consultHref('hero')} class={`group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>{CONSULT_LABEL} <span aria-hidden="true" class="motion-safe:transition group-hover:translate-x-0.5">&rarr;</span></a>
 					<a href="#offers" class={btnSecondary.replace(ringSurface, ring)}>See offers and prices</a>
 				</div>
 				<!-- Proof strip: owner promises -->
@@ -444,7 +438,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h3 class="mb-0 mt-4 font-display text-h3">Tech Review</h3>
 				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,500</span> <span class="text-small text-ink-muted">one-time</span></p>
 				<p class="mb-0 mt-5 text-small text-ink-body">I spend a day in your business and hand you a plan showing what each fix saves, plus one fix built that day. Hire me within 30 days and the $1,500 goes toward the work.</p>
-				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Book a Tech Review</a></div>
+				<div class="mt-auto pt-8"><a id="cta-review" href={consultHref('tech-review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Start with a free call</a></div>
 			</article>
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
@@ -455,7 +449,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h3 class="mb-0 mt-4 font-display text-h3">3-Month Build</h3>
 				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$6,000/mo</span> <span class="text-small text-ink-muted">for 3 months</span></p>
 				<p class="mb-0 mt-5 text-small text-ink-body">For one big build, like a new website, a lead system or an AI assistant. We agree on what it should earn you before I start.</p>
-				<div class="mt-auto pt-8"><a id="cta-build" href={mailto('3-Month Build')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Plan a 3-Month Build</a></div>
+				<div class="mt-auto pt-8"><a id="cta-build" href={consultHref('3-month-build')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Start with a free call</a></div>
 			</article>
 
 			<article class="relative flex flex-col rounded-card border border-night bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
@@ -466,7 +460,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h3 class="mb-0 mt-4 font-display text-h3 text-night-text">All Your Tech Handled</h3>
 				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$10,000/mo</span></p>
 				<p class="mb-0 mt-5 text-small text-night-body">For businesses that want all their tech handled by someone who really knows it. Website, leads, ads, AI and every tool in between, so tech never lands on your desk again. Cancel anytime.</p>
-				<div class="mt-auto pt-8"><a id="cta-handled" href={mailto('All Your Tech Handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-4 text-center text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Talk about All Your Tech Handled</a></div>
+				<div class="mt-auto pt-8"><a id="cta-handled" href={consultHref('all-tech-handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-4 text-center text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Start with a free call</a></div>
 			</article>
 		</div>
 
@@ -479,7 +473,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				</div>
 				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000/mo</span></p>
 				<p class="mb-0 mt-3 text-small text-ink-body">After a build, I keep your tools connected and your automations working, with someone to call when something breaks. Small changes included. Cancel anytime.</p>
-				<a id="cta-running" href={mailto('Keep It Running')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Ask about Keep It Running <span aria-hidden="true">&rarr;</span></a>
+				<a id="cta-running" href={consultHref('keep-it-running')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Start with a free call <span aria-hidden="true">&rarr;</span></a>
 			</article>
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-6 shadow-e1">
@@ -489,7 +483,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				</div>
 				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em]">Flat price</span> <span class="text-small text-ink-muted">quoted from your plan</span></p>
 				<p class="mb-0 mt-3 text-small text-ink-body">Bigger than three months? I'll scope it and quote one flat price.</p>
-				<a id="cta-projects" href={mailto('Larger Projects')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Talk to me about a project <span aria-hidden="true">&rarr;</span></a>
+				<a id="cta-projects" href={consultHref('larger-projects')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Start with a free call <span aria-hidden="true">&rarr;</span></a>
 			</article>
 
 			<!-- Coaching: suggested option for simpler projects. Blue accent pill + 1px blue border, no 3x badge. -->
@@ -498,7 +492,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<h3 class="mb-0 mt-3 font-display text-[18px] font-[650] tracking-[-0.03em]">Build it yourself, with me</h3>
 				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">1:1 coaching</span></p>
 				<p class="mb-0 mt-3 text-small text-ink-body">Have a simpler project and don't need a retainer? I'll coach you one on one, and in 4 weeks you'll ship your first AI-built app. I'll fill in any missing pieces and guide your next steps. You build it, you own it.</p>
-				<div class="mt-auto pt-5"><a id="cta-coaching" href={offerHref(STRIPE_LINK_COACHING, 'Build-it-yourself coaching')} class={`inline-flex h-10 items-center justify-center rounded-full bg-cobalt px-5 text-[14px] font-medium text-white hover:bg-cobalt-hover active:translate-y-px motion-safe:transition ${ringSurface}`}>Get coaching</a></div>
+				<div class="mt-auto pt-5"><a id="cta-coaching" href={consultHref('coaching')} class={`inline-flex h-10 items-center justify-center rounded-full bg-cobalt px-5 text-[14px] font-medium text-white hover:bg-cobalt-hover active:translate-y-px motion-safe:transition ${ringSurface}`}>Start with a free call</a></div>
 			</article>
 		</div>
 	</section>
@@ -538,7 +532,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 					{steps.map((s, i) => (
 						<li class="relative">
 							<span class={`relative inline-flex h-8 items-center rounded-full px-3 font-mono text-[12px] font-medium ${i === 0 ? 'bg-ink text-white' : 'border border-line bg-surface text-ink'}`}>{String(i + 1).padStart(2, '0')}</span>
-							<h3 class="mb-0 mt-5 font-display text-h3">{s.link ? <a href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`rounded underline decoration-line-strong underline-offset-4 hover:text-cobalt hover:decoration-cobalt ${ringSurface}`}>{s.title}</a> : s.title}</h3>
+							<h3 class="mb-0 mt-5 font-display text-h3">{s.link ? <a href={consultHref('we-meet')} class={`rounded underline decoration-line-strong underline-offset-4 hover:text-cobalt hover:decoration-cobalt ${ringSurface}`}>{s.title}</a> : s.title}</h3>
 							<p class="mb-0 mt-2.5 text-[15px] leading-relaxed text-ink-body">{s.text}</p>
 						</li>
 					))}
@@ -554,7 +548,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<div class="lg:sticky lg:top-28">
 					<p class={eyebrowCobalt}>FAQ</p>
 					<h2 id="faq-h" class="mt-4 font-display text-h2">Questions I get</h2>
-					<p class="mb-0 mt-4 text-body text-ink-body">Something else? <a href={EMAIL_LINK} class={`rounded font-medium text-cobalt underline decoration-cobalt/30 underline-offset-4 hover:decoration-cobalt ${ring}`}>Email me</a>.</p>
+					<p class="mb-0 mt-4 text-body text-ink-body">Something else? <a href={consultHref('faq')} class={`rounded font-medium text-cobalt underline decoration-cobalt/30 underline-offset-4 hover:decoration-cobalt ${ring}`}>{CONSULT_LABEL}</a>.</p>
 				</div>
 			</div>
 			<div class="divide-y divide-line border-y border-line lg:col-span-8">
@@ -575,9 +569,9 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			<div class="relative mx-auto max-w-2xl">
 				{JEFF_PHOTO && <img src={JEFF_PHOTO} alt="Jeff Do" width="64" height="64" loading="lazy" class="mx-auto h-16 w-16 rounded-full object-cover ring-4 ring-night-raised" />}
 				<h2 id="contact-h" class="mt-7 font-display text-h1 text-night-text">Tell me what's eating your week</h2>
-				<p class="mx-auto mt-5 max-w-xl text-lead text-night-body">Book a Tech Review and I'll show you where your time and money are going, and what to fix first. If I can't help, I'll tell you.</p>
+				<p class="mx-auto mt-5 max-w-xl text-lead text-night-body">The first call is free. Tell me what's going on and I'll call you back. If I can't help, I'll tell you.</p>
 				<div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-					<a id="cta-contact" href={mailto('Talking about my business')} class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-medium text-night shadow-e3 hover:bg-periwinkle active:translate-y-px motion-safe:transition sm:w-auto ${ringNight}`}>Book a Tech Review</a>
+					<a id="cta-contact" href={consultHref('contact')} class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-medium text-night shadow-e3 hover:bg-periwinkle active:translate-y-px motion-safe:transition sm:w-auto ${ringNight}`}>{CONSULT_LABEL}</a>
 					<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-night-lineStrong px-7 text-[16px] font-medium text-night-text hover:border-night-text active:bg-night-raised motion-safe:transition sm:w-auto ${ringNight}`}>
 						<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={linkedinIcon}></path></svg>
 						LinkedIn
@@ -600,7 +594,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 		</div>
 		<div class="mt-12 flex flex-col justify-between gap-3 border-t border-line pt-6 text-[13px] text-ink-muted sm:flex-row">
 			<p class="mb-0">&copy; {new Date().getFullYear()} Bitsof LLC</p>
-			<a href={`mailto:${CONTACT_EMAIL}`} class={`rounded hover:text-ink ${ring}`}>{CONTACT_EMAIL}</a>
+			<a href={consultHref('footer')} class={`rounded hover:text-ink ${ring}`}>{CONSULT_LABEL}</a>
 		</div>
 	</footer>
 </MainLayout>
