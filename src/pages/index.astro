@@ -94,10 +94,10 @@ const faqs = [
 // Icons are lucide (ISC) line icons, inlined as SVG children (24px grid, stroke 2). lucide has no package-alert in this version, so low-stock uses "package".
 const workOrder = [
 	{ text: 'Website built and live', sub: 'Mobile, fast, yours', live: true, icon: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>' },
-	{ text: 'New leads sent straight to your phone', sub: 'Every form and call, in one place', live: true, icon: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/>' },
-	{ text: 'Low-stock alerts before you run out', sub: 'Texted when stock runs low', live: true, icon: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>' },
-	{ text: 'Google and Meta ads running', sub: 'Tracked weekly, cut what doesn\'t pay', live: true, icon: '<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>' },
-	{ text: 'AI assistant on your phone', sub: 'Knows your business, answers and books for you', live: false, icon: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>' },
+	{ text: 'Leads sent to your phone', sub: 'Every form and call in one place', live: true, icon: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/>' },
+	{ text: 'Low-stock alerts', sub: 'Texted before you run out', live: true, icon: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>' },
+	{ text: 'Google and Meta ads', sub: 'Tracked weekly, cut what doesn\'t pay', live: true, icon: '<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>' },
+	{ text: 'AI assistant on your phone', sub: 'Answers and books for you', live: false, icon: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>' },
 ];
 
 const icon = (name: string) => BUILT_ITEMS.find((b) => b.name === name)?.logo ?? '';
@@ -113,8 +113,8 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 	<!-- 2. Hero -->
 	<section class="relative overflow-hidden">
 		<div class="bits-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
-		<div class="relative mx-auto grid max-w-page grid-cols-1 gap-0 px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-24 min-[1200px]:grid-cols-12 min-[1200px]:gap-10">
-			<div class="min-[1200px]:col-span-8">
+		<div class="relative mx-auto grid max-w-page grid-cols-1 gap-0 px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-24 min-[1200px]:grid-cols-[minmax(0,1fr)_460px] min-[1200px]:gap-10">
+			<div>
 				<div class="enter inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 px-3.5 text-[13px] text-ink-body shadow-e1" style="--i:0">
 					For business owners, not tech people
 				</div>
@@ -143,13 +143,13 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						<dd class="mt-1 text-[14px] leading-snug text-ink-body">No tech homework for you</dd>
 					</div>
 				</dl>
+				<p class="enter mb-0 mt-5 text-[14px] leading-relaxed text-ink-muted" style="--i:6">Tech guy, helping small businesses solve all their tech problems. Former Apple and PlayStation engineer, based in the Bay Area.</p>
 			</div>
 
 			<!-- Work order -->
-			<div class="relative mt-12 min-[1200px]:col-span-4 min-[1200px]:mt-0 min-[1200px]:pt-6">
-				<div class="enter-ticket relative max-w-[560px] min-[1200px]:mx-auto min-[1200px]:max-w-[27rem]">
-					<div aria-hidden="true" class="absolute inset-x-6 -bottom-3 top-6 hidden rounded-[22px] border border-line bg-surface/70 shadow-e1 min-[1200px]:block min-[1200px]:-rotate-[2.5deg]"></div>
-					<div class="relative rounded-[22px] border border-line bg-surface shadow-e3 min-[1200px]:rotate-[0.8deg]">
+			<div class="relative mt-12 min-[1200px]:mt-0">
+				<div class="enter-ticket relative max-w-[560px] min-[1200px]:ml-auto min-[1200px]:max-w-[460px]">
+					<div class="relative rounded-2xl border border-line bg-surface shadow-e3">
 						<div class="flex items-center justify-between px-6 pb-4 pt-5">
 							<div>
 								<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">Work order</p>
@@ -158,27 +158,28 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 							</div>
 							<span class="shrink-0 whitespace-nowrap rounded-full bg-sunk px-2.5 py-1 font-mono text-[11px] text-ink-body">Example setup</span>
 						</div>
-						<div class="perf relative h-5" aria-hidden="true"><div class="absolute inset-x-6 top-1/2 border-t border-dashed border-line-strong/50"></div></div>
 						<!-- Row dividers use line-strong (#808A9C), 3.5:1 on the white card -->
-							<ul class="divide-y divide-line-strong px-4 sm:px-6">
+							<ul class="divide-y divide-line-strong border-t border-line-strong">
 								{workOrder.map((r) => (
-									<li class="flex items-center gap-2.5 py-4 sm:gap-3">
+									<li class="flex items-center gap-2.5 px-4 py-3 sm:gap-3 sm:px-6">
 										<span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg sm:h-8 sm:w-8 bg-sunk text-cobalt" aria-hidden="true">
 											<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={r.icon}></svg>
 										</span>
 										<div class="min-w-0 flex-1">
-											<p class="mb-0 text-[15px] font-medium leading-snug text-ink">{r.text}</p>
-											<p class="mb-0 mt-0.5 text-[13px] leading-snug text-ink-muted">{r.sub}</p>
+											<p class="mb-0 text-[15px] font-semibold leading-snug text-ink min-[1200px]:whitespace-nowrap">{r.text}</p>
+											<p class="mb-0 mt-0.5 text-[13px] leading-snug text-ink-muted min-[1200px]:whitespace-nowrap">{r.sub}</p>
 										</div>
+										<div class="flex shrink-0 justify-end sm:w-[96px]">
 										{r.live ? (
 											<span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-green-50 px-2 py-1 sm:gap-1.5 sm:px-2.5 font-mono text-[11px] font-medium text-green-700"><span class="hidden h-1.5 w-1.5 rounded-full bg-green-600 sm:block" aria-hidden="true"></span>Live</span>
 										) : (
 											<span class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-accent-50 px-2 py-1 sm:gap-1.5 sm:px-2.5 font-mono text-[11px] font-medium text-accent-700"><span class="block h-1.5 w-1.5 rounded-full bg-cobalt motion-safe:animate-pulse" aria-hidden="true"></span>Setting up</span>
 										)}
+										</div>
 									</li>
 								))}
 							</ul>
-						<div class="flex items-center gap-3 rounded-b-[22px] border-t border-line-strong bg-paper/60 px-6 py-4">
+						<div class="flex items-center gap-3 rounded-b-2xl border-t border-line-strong bg-paper/60 px-6 py-4">
 							{JEFF_PHOTO && <img src={JEFF_PHOTO} alt="Jeff Do" width="44" height="44" class="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white" />}
 							<div class="min-w-0">
 								<p class="mb-0 text-[14px] font-medium leading-tight">Handled by Jeff Do</p>
@@ -187,7 +188,6 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						</div>
 					</div>
 				</div>
-				<p class="mt-8 max-w-[560px] text-[14px] min-[1200px]:mx-auto min-[1200px]:max-w-[27rem] leading-relaxed text-ink-muted">Tech guy, helping small businesses solve all their tech problems. Former Apple and PlayStation engineer, based in the Bay Area.</p>
 			</div>
 		</div>
 	</section>
