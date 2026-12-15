@@ -6,7 +6,8 @@ export const SITE_DESCRIPTION = HERO_SUBHEAD;
 export const SITE_URL = 'https://www.bitsof.work';
 export const CONTACT_EMAIL = 'jeffo@jeffo.io';
 // Every CTA goes to the on-site free consultation page (no mailto). `offer` pre-fills a hidden field.
-export const CONSULT_LABEL = 'Get a free consultation';
+export const CONSULT_LABEL = 'Call me.';
+export const CONSULT_NOTE = 'Free, about 15 minutes, no pressure.';
 export const CONSULT_PATH = '/consultation';
 export const consultHref = (offer?: string) => (offer ? `${CONSULT_PATH}?offer=${offer}` : CONSULT_PATH);
 // Allowed `offer` values -> label shown in Jeff's email. Anything else is stored as "general".

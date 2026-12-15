@@ -1,6 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { SITE_URL } from '../consts';
+import { SITE_URL, CONSULT_NOTE } from '../consts';
 
 const title = 'Free consultation | Bitsof';
 const description = 'The first call is free. Leave your number and I\'ll call you to hear what\'s going on with your business tech.';
@@ -65,7 +65,8 @@ const errCls = 'mb-0 mt-2 text-[14px] text-red-700';
 
 						<p id="form-error" role="alert" class="mb-0 rounded-xl bg-red-50 px-4 py-3 text-[15px] text-red-700" hidden></p>
 
-						<button id="submit" type="submit" class={`inline-flex h-14 w-full items-center justify-center rounded-full bg-ink px-7 text-[16px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px disabled:opacity-60 motion-safe:transition ${ring}`}>Get a call back</button>
+						<button id="submit" type="submit" class={`inline-flex h-14 w-full items-center justify-center rounded-full bg-ink px-7 text-[16px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px disabled:opacity-60 motion-safe:transition ${ring}`}>Call me.</button>
+						<p class="mb-0 text-center text-small text-ink-muted">{CONSULT_NOTE}</p>
 					</form>
 
 					<div id="confirm" tabindex="-1" hidden class="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-cobalt">
