@@ -59,26 +59,20 @@ const problems = [
 	{ label: 'Onboarding', q: 'Every new hire takes days to get set up with email, logins and tools.', fix: 'I make onboarding a checklist I run for you, so new people are working on day one.' },
 	{ label: 'Backups and security', q: 'If my laptop died or someone got hacked, I\'m not sure what we\'d lose.', fix: 'I set up backups and lock down your accounts, so one bad day doesn\'t take your business down.' },
 ];
-const guarantee = {
-	sub: 'I only want your money if I\'m making you more of it.',
-	review: 'If I can\'t find at least $4,500 a year in savings or new revenue, you get a full refund.',
-	projects: 'Before I build anything, we agree on what it should earn you. If it falls short in the first year, it\'s on me.',
-	monthly: 'Each month you get a short note on what I saved you. Any month that comes up short is free, and you can cancel anytime.',
-	measure: 'We count your hours saved at what your time is worth, plus money saved and new revenue, and we agree on the numbers before we start.',
-};
 const guaranteeRows = [
-	{ label: 'Tech Review', text: guarantee.review },
-	{ label: 'Projects', text: guarantee.projects },
-	{ label: 'Monthly plans', text: guarantee.monthly },
+	{ label: 'Tech Review', text: 'If my plan can\'t find at least $4,500 a year in savings or new revenue, you get a full refund.' },
+	{ label: '3-Month Build', text: 'We agree on what it should earn you before I start. If it doesn\'t return 3x its price in the first year, you don\'t pay for it.' },
+	{ label: 'Larger Projects', text: 'Same deal. We set the target up front, and if it falls short of 3x in the first year, you don\'t pay for it.' },
+	{ label: 'Keep It Running', text: 'Each month you get a short note on what I saved you. Any month under 3x the fee is free.' },
+	{ label: 'All Your Tech Handled', text: 'Same monthly note. Any month under 3x the fee is free.' },
 ];
 const VISIBLE_PROBLEMS = 6;
 const moreCount = problems.length - VISIBLE_PROBLEMS;
 
 const steps = [
-	{ title: 'Tech Review', text: 'I look at how your business runs today: what you use, what costs you time, what\'s broken. You and I agree on what it should save you.' },
-	{ title: 'The plan', text: 'You leave with a written plan, in plain words, with what to fix first and what it\'s worth to you.' },
-	{ title: 'Projects', text: 'I build the fixes from your plan for a flat price. I set things up, connect them, and train you and your team. You don\'t need to learn tech.' },
-	{ title: 'Ongoing', text: 'Once it\'s built, I keep it running. Something breaks, you call me.' },
+	{ title: 'We meet', text: 'Tell me what\'s bugging you, and you get my personal number for any tech problem.', link: true },
+	{ title: 'I solve your problems', text: 'I plan it, build it and keep you posted in plain English.', link: false },
+	{ title: 'We iterate', text: 'Want a change or an upgrade? Just text me.', link: false },
 ];
 
 const faqs = [
@@ -86,9 +80,8 @@ const faqs = [
 	{ q: 'Do I need to know anything about tech?', a: 'No. I explain everything in plain words, and you never have to pick a tool on your own.' },
 	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the numbers for what it should save you, and the plan is measured against them.' },
 	{ q: 'What if I start after the Review?', a: 'If you hire me within 30 days, what you paid is credited toward the work.' },
-	{ q: 'Why only 2 new clients a month?', a: 'Because I do the work myself.' },
 	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what\'s still falling through the cracks.' },
-	{ q: 'What\'s the coaching for?', a: 'If you\'d rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It\'s for owners who want to learn. If you\'d rather I handle it, start with the Tech Review, then a Project.' },
+	{ q: 'What\'s the coaching for?', a: 'If you\'d rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It\'s for owners who want to learn. If you\'d rather I handle it, start with the Tech Review.' },
 ];
 
 // Work-order card rows (SPEC 3.2): illustrative, labeled "Example setup".
@@ -104,6 +97,10 @@ const workOrder = [
 const icon = (name: string) => BUILT_ITEMS.find((b) => b.name === name)?.logo ?? '';
 const linkedinIcon = 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
 const shield = 'M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z';
+// 3x guarantee badge: mono pill, green tint (AA), links to #guarantee. Dark variant for the night card.
+const badgeBase = 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 font-mono text-[11px] font-medium leading-none';
+const badgeLight = `${badgeBase} bg-green-50 text-green-800 ring-1 ring-green-200 hover:bg-green-100 ${ring}`;
+const badgeDark = `${badgeBase} bg-green-900 text-green-100 ring-1 ring-green-700 hover:bg-green-800 ${ringNight}`;
 
 // Small stats share one fluid size so "Millions" fits its column from 640 to 1440 without wrapping.
 const statNum = 'whitespace-nowrap font-display text-[clamp(1.875rem,0.9rem+1.5vw,2.5rem)] font-bold leading-none tracking-[-0.04em] tabular-nums';
@@ -192,27 +189,6 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
-
-	<!-- Guarantee -->
-	<section id="guarantee" aria-labelledby="guarantee-h" class="mx-auto max-w-page px-5 pb-20 md:px-10 md:pb-24">
-		<div class="rounded-card border border-line bg-surface p-6 shadow-e1 md:p-10">
-			<div class="flex items-center gap-2.5">
-				<svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>
-				<p class={`mb-0 ${eyebrowCobalt}`}>Guarantee</p>
-			</div>
-			<h2 id="guarantee-h" class="mt-4 font-display text-h2">If it doesn't pay you back 3x, you don't pay.</h2>
-			<p class="mb-0 mt-4 text-body text-ink-body">{guarantee.sub}</p>
-			<dl class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-				{guaranteeRows.map((r) => (
-					<div>
-						<dt class="font-mono text-eyebrow uppercase text-ink-muted">{r.label}</dt>
-						<dd class="mt-2.5 text-[15px] leading-snug text-ink-body">{r.text}</dd>
-					</div>
-				))}
-			</dl>
-			<p class="mb-0 mt-8 max-w-[58rem] border-l-2 border-cobalt pl-5 text-body [text-wrap:balance] text-ink-body"><span class="font-medium text-ink">How I measure:</span> {guarantee.measure}</p>
 		</div>
 	</section>
 
@@ -452,57 +428,101 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 
 	<!-- 6. Offers -->
 	<section id="offers" aria-labelledby="offers-h" class="mx-auto max-w-page px-5 py-24 md:px-10 md:py-32">
-		<div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-			<div class="lg:col-span-7">
-				<p class={eyebrowCobalt}>Offers</p>
-				<h2 id="offers-h" class="mt-4 font-display text-h2">How I can help</h2>
-				<p class="mt-4 text-lead text-ink-body">Not sure where to start? Start with a Tech Review. You'll know exactly what to fix and what it's worth before you spend more.</p>
-			</div>
-			<p class="mb-0 flex items-center gap-2.5 text-small font-medium text-ink lg:col-span-5 lg:justify-end"><svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg><a href="#guarantee" class={`rounded hover:text-cobalt ${ring}`}>If it doesn't pay you back 3x, you don't pay.</a></p>
+		<div class="max-w-prose">
+			<p class={eyebrowCobalt}>Offers</p>
+			<h2 id="offers-h" class="mt-4 font-display text-h2">Pick how much you want off your plate.</h2>
+			<p class="mt-4 text-lead text-ink-body">Start with a review, get one big thing built, or hand me all of it.</p>
 		</div>
 
+		<!-- Top row: three big cards, equal height, CTAs pinned to the bottom. DOM order = mobile order 1 to 6. -->
 		<div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
-			<article class="relative flex flex-col rounded-card bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
-				<h3 class="mb-0 font-display text-h3 text-night-text">Tech Review</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,500</span> <span class="text-small text-night-body">one-time</span></p>
-				<p class="mb-0 mt-5 text-small text-night-body">I spend a day in your business, then hand you a plan where every item shows the hours or dollars it saves, plus one fix built that day. Free if the plan can't find at least 3x what you paid.</p>
-				<div class="mt-5 flex gap-2.5 rounded-xl bg-night-raised p-3.5 text-[14px] leading-snug text-night-text ring-1 ring-night-line"><svg class="mt-px h-4 w-4 shrink-0 text-periwinkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path></svg><p class="mb-0">Founding clients: my first 3 Reviews are $750 in exchange for a short before-and-after case study.</p></div>
-					<p class="mb-0 mt-4 text-small text-night-body">If you hire me within 30 days, what you paid is credited toward the work.</p>
-				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Book a Tech Review</a></div>
+			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
+				<div class="flex items-start justify-between gap-3">
+					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">Start here</p>
+					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
+				</div>
+				<h3 class="mb-0 mt-4 font-display text-h3">Tech Review</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,500</span> <span class="text-small text-ink-muted">one-time</span></p>
+				<p class="mb-0 mt-5 text-small text-ink-body">I spend a day in your business and hand you a plan showing what each fix saves, plus one fix built that day. Hire me within 30 days and the $1,500 goes toward the work.</p>
+				<div class="mt-auto pt-8"><a id="cta-review" href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Book a Tech Review</a></div>
 			</article>
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
-				<h3 class="mb-0 font-display text-h3">Projects</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em]">Flat price</span> <span class="text-small text-ink-muted">quoted from your plan</span></p>
-				<p class="mb-0 mt-5 text-small text-ink-body">Flat price, quoted from your plan. Free if it doesn't save you at least 3x its price in the first year.</p>
-				<div class="mt-auto pt-8"><a id="cta-projects" href={mailto('Projects')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Talk to me about a project</a></div>
+				<div class="flex items-start justify-between gap-3">
+					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">3-month build</p>
+					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
+				</div>
+				<h3 class="mb-0 mt-4 font-display text-h3">3-Month Build</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$6,000/mo</span> <span class="text-small text-ink-muted">for 3 months</span></p>
+				<p class="mb-0 mt-5 text-small text-ink-body">For one big build, like a new website, a lead system or an AI assistant. We agree on what it should earn you before I start.</p>
+				<div class="mt-auto pt-8"><a id="cta-build" href={mailto('3-Month Build')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Plan a 3-Month Build</a></div>
 			</article>
 
-			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
-				<h3 class="mb-0 font-display text-h3">Keep It Running</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,000/mo</span> <span class="text-small text-ink-muted">teams under 10 people</span></p>
-				<p class="mb-0 mt-2 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$2,000/mo</span> <span class="text-small text-ink-muted">10 or more</span></p>
-				<p class="mb-0 mt-5 text-small text-ink-body">Your tools stay connected, your automations keep working, and you have someone to call. Includes small changes each month; bigger work becomes a flat-price project. A month is free if it doesn't save you 3x the fee. Cancel anytime.</p>
-				<div class="mt-auto pt-8"><a id="cta-running" href={mailto('Keep It Running')} class={`inline-flex h-12 w-full items-center justify-center rounded-full border border-line-strong bg-surface px-4 text-center text-[15px] font-medium text-ink hover:border-ink active:bg-sunk motion-safe:transition ${ringSurface}`}>Ask about Keep It Running</a></div>
+			<article class="relative flex flex-col rounded-card border border-night bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
+				<div class="flex items-start justify-between gap-3">
+					<p class="mb-0 font-mono text-eyebrow uppercase text-night-body">Full service</p>
+					<a href="#guarantee" class={badgeDark}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
+				</div>
+				<h3 class="mb-0 mt-4 font-display text-h3 text-night-text">All Your Tech Handled</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$10,000/mo</span></p>
+				<p class="mb-0 mt-5 text-small text-night-body">For businesses that want all their tech handled by someone who really knows it. Website, leads, ads, AI and every tool in between, so tech never lands on your desk again. Cancel anytime.</p>
+				<div class="mt-auto pt-8"><a id="cta-handled" href={mailto('All Your Tech Handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-4 text-center text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Talk about All Your Tech Handled</a></div>
 			</article>
 		</div>
 
-		<div class="mt-4 grid grid-cols-1 divide-y divide-line overflow-hidden rounded-card border border-line bg-surface lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-			<article class="flex flex-col p-7">
-				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">All Your Tech Handled</h3>
-				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$10,000/mo</span></p>
-				<p class="mb-0 mt-3 text-small text-ink-body">For bigger teams that want me as their part-time head of tech.</p>
-				<p class="mb-0 mt-3 text-small text-ink-body">Same 3x guarantee each month. A month is free if it doesn't save you 3x the fee. Cancel anytime.</p>
-				<a id="cta-handled" href={mailto('All Your Tech Handled')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Ask about All Your Tech Handled</a>
+		<!-- Bottom row: three smaller, lighter cards. -->
+		<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+			<article class="flex flex-col rounded-card border border-line bg-surface p-6 shadow-e1">
+				<div class="flex items-start justify-between gap-3">
+					<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Keep It Running</h3>
+					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
+				</div>
+				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000/mo</span></p>
+				<p class="mb-0 mt-3 text-small text-ink-body">After a build, I keep your tools connected and your automations working, with someone to call when something breaks. Small changes included. Cancel anytime.</p>
+				<a id="cta-running" href={mailto('Keep It Running')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Ask about Keep It Running <span aria-hidden="true">&rarr;</span></a>
 			</article>
-			<article class="flex flex-col p-7">
-				<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Build it yourself, with me</h3>
+
+			<article class="flex flex-col rounded-card border border-line bg-surface p-6 shadow-e1">
+				<div class="flex items-start justify-between gap-3">
+					<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Larger Projects</h3>
+					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
+				</div>
+				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em]">Flat price</span> <span class="text-small text-ink-muted">quoted from your plan</span></p>
+				<p class="mb-0 mt-3 text-small text-ink-body">Bigger than three months? I'll scope it and quote one flat price.</p>
+				<a id="cta-projects" href={mailto('Larger Projects')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Talk to me about a project <span aria-hidden="true">&rarr;</span></a>
+			</article>
+
+			<!-- Coaching: suggested option for simpler projects. Blue accent pill + 1px blue border, no 3x badge. -->
+			<article class="flex flex-col rounded-card border border-cobalt bg-surface p-6 shadow-e1">
+				<p class="mb-0 self-start rounded-full bg-cobalt-tint px-2.5 py-1 font-mono text-[11px] font-medium text-cobalt-hover">Suggested for simpler projects</p>
+				<h3 class="mb-0 mt-3 font-display text-[18px] font-[650] tracking-[-0.03em]">Build it yourself, with me</h3>
 				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">1:1 coaching</span></p>
-				<p class="mb-0 mt-3 text-small text-ink-body">Get your first AI-built app shipped in 4 weeks. I coach you one on one, so you build it and you own it.</p>
-				<a id="cta-coaching" href={offerHref(STRIPE_LINK_COACHING, 'Build-it-yourself coaching')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover after:content-['→'] after:inline-block ${ringSurface}`}>Get coaching</a>
+				<p class="mb-0 mt-3 text-small text-ink-body">Have a simpler project and don't need a retainer? I'll coach you one on one, and in 4 weeks you'll ship your first AI-built app. I'll fill in any missing pieces and guide your next steps. You build it, you own it.</p>
+				<div class="mt-auto pt-5"><a id="cta-coaching" href={offerHref(STRIPE_LINK_COACHING, 'Build-it-yourself coaching')} class={`inline-flex h-10 items-center justify-center rounded-full bg-cobalt px-5 text-[14px] font-medium text-white hover:bg-cobalt-hover active:translate-y-px motion-safe:transition ${ringSurface}`}>Get coaching</a></div>
 			</article>
 		</div>
-		<p class="mb-0 mt-5 text-small text-ink-muted">The guarantee covers my fees, not software or outside specialists. You sign off on the starting numbers, and you use what we build.</p>
+	</section>
+
+	<!-- Guarantee: its own section directly after Offers. Offer badges link here. -->
+	<section id="guarantee" aria-labelledby="guarantee-h" class="mx-auto max-w-page scroll-mt-20 px-5 pb-24 md:px-10 md:pb-32">
+		<div class="rounded-card border border-line bg-surface p-6 shadow-e1 md:p-10">
+			<div class="flex items-center gap-2.5">
+				<svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>
+				<p class={`mb-0 ${eyebrowCobalt}`}>Guarantee</p>
+			</div>
+			<h2 id="guarantee-h" class="mt-4 font-display text-h2">If it doesn't pay you back 3x, you don't pay.</h2>
+			<p class="mb-0 mt-4 text-body text-ink-body">I only want your money if I'm making you more of it.</p>
+			<dl class="mt-8 divide-y divide-line border-y border-line">
+				{guaranteeRows.map((r) => (
+					<div class="grid grid-cols-1 gap-1.5 py-4 md:grid-cols-[14rem_1fr] md:gap-8 md:py-5">
+						<dt class="font-mono text-eyebrow uppercase text-ink">{r.label}</dt>
+						<dd class="m-0 text-[15px] leading-snug text-ink-body">{r.text}</dd>
+					</div>
+				))}
+			</dl>
+			<p class="mb-0 mt-8 max-w-[58rem] text-small text-ink-muted"><span class="font-medium">How I measure:</span> We count your hours saved at what your time is worth, plus money saved and new revenue, and we agree on the numbers before we start. Coaching isn't covered.</p>
+			<p class="mb-0 mt-3 max-w-[58rem] text-small text-ink-muted">The guarantee covers my fees, not software or outside specialists. You sign off on the starting numbers, and you use what we build.</p>
+		</div>
 	</section>
 
 	<!-- 7. How it works -->
@@ -510,21 +530,20 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 		<div class="mx-auto max-w-page px-5 py-24 md:px-10 md:py-32">
 			<div class="max-w-prose">
 				<p class={eyebrowCobalt}>How it works</p>
-				<h2 id="how-h" class="mt-4 font-display text-h2">Four steps, and you always know where you are.</h2>
+				<h2 id="how-h" class="mt-4 font-display text-h2">Simple from start to finish.</h2>
 			</div>
 			<div class="relative mt-14">
 				<div class="absolute left-0 right-0 top-[15px] hidden border-t border-dashed border-line-strong/50 md:block" aria-hidden="true"></div>
-				<ol class="relative grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-6">
+				<ol class="relative grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
 					{steps.map((s, i) => (
 						<li class="relative">
 							<span class={`relative inline-flex h-8 items-center rounded-full px-3 font-mono text-[12px] font-medium ${i === 0 ? 'bg-ink text-white' : 'border border-line bg-surface text-ink'}`}>{String(i + 1).padStart(2, '0')}</span>
-							<h3 class="mb-0 mt-5 font-display text-h3">{s.title}</h3>
-							<p class="mb-0 mt-2.5 text-small text-ink-body">{s.text}</p>
+							<h3 class="mb-0 mt-5 font-display text-h3">{s.link ? <a href={offerHref(STRIPE_LINK_REVIEW, 'Tech Review')} class={`rounded underline decoration-line-strong underline-offset-4 hover:text-cobalt hover:decoration-cobalt ${ringSurface}`}>{s.title}</a> : s.title}</h3>
+							<p class="mb-0 mt-2.5 text-[15px] leading-relaxed text-ink-body">{s.text}</p>
 						</li>
 					))}
 				</ol>
 			</div>
-			<p class="mb-0 mt-14 max-w-2xl border-l-2 border-cobalt pl-5 text-body text-ink-body"><span class="font-medium text-ink">How I do it:</span> I use custom software and AI where they save you time, and I pick the simplest thing that works. You get results, not a lecture on tools.</p>
 		</div>
 	</section>
 
@@ -556,7 +575,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 			<div class="relative mx-auto max-w-2xl">
 				{JEFF_PHOTO && <img src={JEFF_PHOTO} alt="Jeff Do" width="64" height="64" loading="lazy" class="mx-auto h-16 w-16 rounded-full object-cover ring-4 ring-night-raised" />}
 				<h2 id="contact-h" class="mt-7 font-display text-h1 text-night-text">Tell me what's eating your week</h2>
-				<p class="mx-auto mt-5 max-w-xl text-lead text-night-body">Book a Tech Review and I'll show you where your time and money are going, and what to fix first. If I can't help, I'll tell you. I take only 2 new clients a month.</p>
+				<p class="mx-auto mt-5 max-w-xl text-lead text-night-body">Book a Tech Review and I'll show you where your time and money are going, and what to fix first. If I can't help, I'll tell you.</p>
 				<div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
 					<a id="cta-contact" href={mailto('Talking about my business')} class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-medium text-night shadow-e3 hover:bg-periwinkle active:translate-y-px motion-safe:transition sm:w-auto ${ringNight}`}>Book a Tech Review</a>
 					<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class={`inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-night-lineStrong px-7 text-[16px] font-medium text-night-text hover:border-night-text active:bg-night-raised motion-safe:transition sm:w-auto ${ringNight}`}>
