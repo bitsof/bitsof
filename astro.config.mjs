@@ -17,6 +17,11 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) => !page.includes('/drafts/'),
+      // Vercel serves trailingSlash:false, so list the no-slash URLs (homepage keeps its slash).
+      serialize: (item) => {
+        item.url = item.url.replace(/(?<=.)\/$/, '').replace(/^(https?:\/\/[^/]+)$/, '$1/');
+        return item;
+      },
     }),
     tailwind(),
   ],
