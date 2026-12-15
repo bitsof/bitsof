@@ -338,10 +338,10 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 					</div>
 				</a>
 				<!-- YapDo -->
-				<a href="https://yapdo.xyz" target="_blank" rel="noopener" class={`group flex flex-col overflow-hidden rounded-card border border-line bg-night text-night-text motion-safe:transition hover:shadow-e2 lg:col-span-5 ${ringNight}`}>
+				<a href="https://yapdo.xyz" target="_blank" rel="noopener" class={`group flex flex-col overflow-hidden rounded-card border border-line bg-paper motion-safe:transition hover:shadow-e2 lg:col-span-5 ${ringSurface}`}>
 					<div class="p-7 md:p-8">
-						<div class="flex items-center gap-3"><img src={icon('YapDo')} width="36" height="36" class="h-9 w-9 rounded-[10px]" alt="" /><h3 class="mb-0 font-display text-h3 text-night-text">YapDo</h3><span class="ml-auto font-mono text-[12px] text-night-muted motion-safe:transition group-hover:text-periwinkle">yapdo.xyz &nearr;</span></div>
-						<p class="mt-4 text-body text-night-body">{BUILT_ITEMS[2].desc}</p>
+						<div class="flex items-center gap-3"><img src={icon('YapDo')} width="36" height="36" class="h-9 w-9 rounded-[10px]" alt="" /><h3 class="mb-0 font-display text-h3">YapDo</h3><span class="ml-auto font-mono text-[12px] text-ink-muted motion-safe:transition group-hover:text-cobalt">yapdo.xyz &nearr;</span></div>
+						<p class="mt-4 text-body text-ink-body">{BUILT_ITEMS[2].desc}</p>
 					</div>
 					<div class="mt-auto flex justify-center px-8">
 						<div class="w-[62%] max-w-[15rem] overflow-hidden rounded-t-[26px] border-[6px] border-b-0 border-[#262D3D]">
@@ -391,11 +391,11 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 								<li>Improved test coverage and reliability</li>
 							</ul>
 						</div>
-						<!-- The animation is dark-only artwork, so it sits in a dark media frame on the light card. Poster below md and under reduced motion. -->
+						<!-- The animation is dark-only artwork, so it sits in a dark media frame on the light card. Poster only under reduced motion. -->
 						<div class="mt-auto px-7 pb-7 md:px-8 md:pb-8">
 							<div class="relative aspect-video overflow-hidden rounded-xl border border-night-line bg-night-raised">
-								<img src="/built/apple-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 block h-full w-full object-cover md:hidden motion-reduce:md:block" />
-								<div class="absolute inset-0 hidden md:block motion-reduce:md:hidden"><AppleTestSuite /></div>
+								<img src="/built/apple-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block" />
+								<div class="absolute inset-0 block motion-reduce:hidden"><AppleTestSuite /></div>
 							</div>
 						</div>
 					</div>
@@ -415,10 +415,10 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 						</div>
 						<div class="mt-auto px-7 pb-7 md:px-8 md:pb-8">
 							<div class="relative aspect-video overflow-hidden rounded-xl border border-night-line bg-night-raised">
-								<img src="/built/playstation-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" class="absolute inset-0 block h-full w-full object-cover md:hidden motion-reduce:md:block" />
-								<video id="ps-video" class="absolute inset-0 hidden h-full w-full object-cover md:block motion-reduce:md:hidden" muted loop playsinline preload="none" poster="/built/playstation-poster-static.webp" aria-hidden="true" tabindex="-1">
-									<source src="/built/playstation-segmentation.webm" type="video/webm" />
+								<img src="/built/playstation-poster-static.webp" width="1280" height="720" alt="" aria-hidden="true" class="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block" />
+								<video id="ps-video" class="absolute inset-0 block h-full w-full object-cover motion-reduce:hidden" muted loop playsinline preload="none" poster="/built/playstation-poster-static.webp" aria-hidden="true" tabindex="-1">
 									<source src="/built/playstation-segmentation.mp4" type="video/mp4" />
+									<source src="/built/playstation-segmentation.webm" type="video/webm" />
 								</video>
 							</div>
 						</div>
@@ -608,15 +608,17 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 </MainLayout>
 
 <script>
-	// PlayStation animation: plays only at md and up and only when the visitor has not asked for reduced motion (the poster shows otherwise).
+	// PlayStation animation: plays on every screen size; only an OS reduced-motion setting swaps in the poster.
 	const ps = document.getElementById('ps-video') as HTMLVideoElement | null;
 	if (ps) {
 		const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-		const md = window.matchMedia('(min-width: 768px)');
-		const sync = () => { if (rm.matches || !md.matches) ps.pause(); else ps.play().catch(() => {}); };
-		sync();
+		let visible = false;
+		const sync = () => { if (rm.matches || !visible) ps.pause(); else ps.play().catch(() => {}); };
 		rm.addEventListener('change', sync);
-		md.addEventListener('change', sync);
+		// iOS WebKit refuses play() on an off-screen preload="none" video, so start it when it scrolls into view and retry when data arrives.
+		new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; sync(); }).observe(ps);
+		ps.addEventListener('loadeddata', sync);
+		ps.addEventListener('canplay', sync);
 	}
 
 	const btn = document.getElementById('see-more');
