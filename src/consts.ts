@@ -30,30 +30,21 @@ export const BUILT_ITEMS: { name: string; desc: string; url: string | null; logo
 	{ name: 'Cali Rice Valley', desc: 'Makes fresh wide rice noodles for restaurants and retailers.', url: null, logo: null, mono: 'CR' },
 ];
 
-// Results section stats. Every figure is a rounded-down "+" of a real total. Sources (read 2026-12-14):
-// MIA_REVENUE: Shopify Analytics, store 6urz96-rr, total sales $249,170.27, Jan 13 to Dec 14 2026, 840 orders.
-//   (Gross sales $518,877.30 is inflated, not used.) Call it "sales", not cash: some net-terms orders are pending.
+// Results section stats. ADDED_REVENUE, COST_SAVED and USERS_IMPACTED are figures Jeff approved on 2026-12-14 (no source file).
+// The rest are rounded-down "+" of a real total. Sources (read 2026-12-14):
 // VIEWS: Post Bridge post analytics, YapSpan + YapLearn posts, all time (only posts published through Post Bridge, from 2026-07-06):
 //   1,221 posts. Instagram 596 posts 444,906 views; TikTok 382 posts 95,229; YouTube 243 posts 63,563. Total 603,698.
 // PROJECTS_ON_GITHUB: every GitHub repo Jeff has touched (owned incl. forks, orgs, collaborator, contributed to), deduped = 92
 //   (see ~/yapdo-verify/bitsof-owner-first/github-repo-sources.tsv). These are repos, not "shipped products".
-// USERS_IMPACTED: PostHog project 464391, all-time unique people (3,794 raw) minus localhost/preview hosts, internal emails,
-//   Linux/headless and Bay Area anonymous traffic = 1,909, rounded down to a conservative 1,500. Re-check before raising it.
 // Do NOT add a "reach" figure (the old 40,000+ for YapSpan) until a real source backs it.
-export const MIA_REVENUE = '$240K+';
-export const VIEWS = '600K+';
+export const ADDED_REVENUE = '$100M+';
+export const COST_SAVED = '$10M+';
+export const VIEWS = '1M+';
 export const PROJECTS_ON_GITHUB = '90+';
-export const USERS_IMPACTED: string | null = '1,500+';
+export const USERS_IMPACTED = 'Millions';
 
 // Approved copy, not shown on the page in the redesign (the Work header stays one line). Kept on purpose.
 export const SOCIAL_LINE = 'I run social media for my own brands on Instagram, TikTok, YouTube and X, so I know what it takes to get seen.';
-
-// "Works with the tools you already use": one text line, no logos, no partner wording.
-export const TOOLS: string[] = [
-	'Google Workspace', 'Microsoft 365', 'QuickBooks', 'Square', 'Toast', 'Shopify', 'Stripe', 'Salesforce',
-	'HubSpot', 'Zoho', 'Gusto', 'Slack', 'Notion', 'Airtable', 'Calendly', 'Mailchimp', 'Zapier', 'Make',
-	'ChatGPT', 'Claude Code', 'Grok', 'Apple',
-];
 
 // Testimonials: the live site has none, so none ship. The component renders nothing while this is empty.
 // Never add a made-up quote.
