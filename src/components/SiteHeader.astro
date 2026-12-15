@@ -1,11 +1,11 @@
 ---
-import { EMAIL_LINK } from '../consts';
+import { CONSULT_LABEL, consultHref } from '../consts';
 
 const links = [
-	{ href: '#problems', label: 'What I fix' },
-	{ href: '#proof', label: 'Work' },
-	{ href: '#offers', label: 'Offers' },
-	{ href: '#how', label: 'How it works' },
+	{ href: '/#problems', label: 'What I fix' },
+	{ href: '/#proof', label: 'Work' },
+	{ href: '/#offers', label: 'Offers' },
+	{ href: '/#how', label: 'How it works' },
 	{ href: '/blog', label: 'Blog' },
 ];
 const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
@@ -23,7 +23,7 @@ const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 			))}
 		</nav>
 		<div class="flex items-center gap-2">
-			<a href={EMAIL_LINK} class={`inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-small font-medium text-white hover:bg-cobalt motion-safe:transition-colors motion-safe:duration-150 ${focus}`}>Email me</a>
+			<a href={consultHref('nav')} class={`inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-small font-medium text-white hover:bg-cobalt motion-safe:transition-colors motion-safe:duration-150 ${focus}`}>{CONSULT_LABEL}</a>
 			<button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class={`grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-surface text-ink md:hidden ${focus}`}>
 				<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
 			</button>
@@ -35,7 +35,7 @@ const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 				<a href={l.href} class={`block rounded-lg py-4 font-display text-h3 text-ink ${focus}`}>{l.label}</a>
 			))}
 			<div class="py-5">
-				<a href={EMAIL_LINK} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink text-[15px] font-medium text-white ${focus}`}>Email me</a>
+				<a href={consultHref('nav')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink text-[15px] font-medium text-white ${focus}`}>{CONSULT_LABEL}</a>
 			</div>
 		</nav>
 	</div>

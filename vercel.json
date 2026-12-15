@@ -2,7 +2,6 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
-  "outputDirectory": "dist",
   "redirects": [
     { "source": "/services", "destination": "/#offers", "permanent": false },
     { "source": "/products", "destination": "/#proof", "permanent": false }

@@ -5,8 +5,25 @@ export const SITE_TITLE = 'Bitsof | You run the business. I\'ll run the tech.';
 export const SITE_DESCRIPTION = HERO_SUBHEAD;
 export const SITE_URL = 'https://www.bitsof.work';
 export const CONTACT_EMAIL = 'jeffo@jeffo.io';
-// "Email me" button target. Opens the contact email.
-export const EMAIL_LINK = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Email me')}`;
+// Every CTA goes to the on-site free consultation page (no mailto). `offer` pre-fills a hidden field.
+export const CONSULT_LABEL = 'Get a free consultation';
+export const CONSULT_PATH = '/consultation';
+export const consultHref = (offer?: string) => (offer ? `${CONSULT_PATH}?offer=${offer}` : CONSULT_PATH);
+// Allowed `offer` values -> label shown in Jeff's email. Anything else is stored as "general".
+export const OFFERS: Record<string, string> = {
+	'tech-review': 'Tech Review',
+	'3-month-build': '3-Month Build',
+	'all-tech-handled': 'All Your Tech Handled',
+	'keep-it-running': 'Keep It Running',
+	'larger-projects': 'Larger Projects',
+	coaching: 'Coaching',
+	'we-meet': 'We meet',
+	hero: 'Hero',
+	nav: 'Header',
+	faq: 'FAQ',
+	footer: 'Footer',
+	contact: 'Final CTA',
+};
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/jeffery-do';
 
 // Photo of Jeff (his X profile photo, 400x400 is the largest X serves), at public/images/jeff.jpg.
