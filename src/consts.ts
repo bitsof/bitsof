@@ -21,6 +21,7 @@ export const OFFERS: Record<string, string> = {
 	'we-meet': 'We meet',
 	hero: 'Hero',
 	nav: 'Header',
+	compare: 'Compare',
 	faq: 'FAQ',
 	footer: 'Footer',
 	contact: 'Final CTA',
