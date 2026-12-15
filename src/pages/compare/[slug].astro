@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { SITE_URL } from '../../consts';
+
+export async function getStaticPaths() {
+	const articles = await getCollection('compare');
+	// Frontmatter `slug` (/compare/<name>) overrides the entry id, so the route comes from it.
+	return articles.map((entry) => ({ params: { slug: entry.data.slug.split('/').filter(Boolean).pop() }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: d.h1,
+	description: d.meta_description,
+	author: { '@type': 'Person', name: d.author },
+	publisher: { '@type': 'Organization', name: 'Bitsof', url: `${SITE_URL}/` },
+	datePublished: iso(d.date_published),
+	dateModified: iso(d.date_modified),
+	mainEntityOfPage: d.canonical,
+};
+const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+---
+
+<MainLayout title={d.title} description={d.meta_description} variant="site">
+	<link rel="canonical" href={d.canonical} slot="head" />
+	<script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(schema)} />
+	<article class="mx-auto max-w-page px-5 pb-20 pt-10 md:px-10 md:pb-28 md:pt-16">
+		<nav aria-label="Breadcrumb" class="text-small text-ink-body">
+			<ol class="flex flex-wrap items-center gap-x-2">
+				<li><a href="/compare" class={`rounded underline decoration-ink-muted/40 underline-offset-4 hover:text-ink ${ring}`}>Compare</a></li>
+				<li aria-hidden="true">/</li>
+				<li aria-current="page">{d.h1}</li>
+			</ol>
+		</nav>
+		<div class="compare-prose mt-8">
+			<h1 class="font-display text-h1 font-bold tracking-[-0.04em] text-ink">{d.h1}</h1>
+			<Content />
+		</div>
+	</article>
+	<SiteFooter />
+</MainLayout>
+
+<style is:global>
+	.compare-prose > :not(h1):not(.table-scroll) { max-width: 44rem; }
+	.compare-prose h1 { max-width: 20ch; text-wrap: balance; margin-bottom: 1rem; }
+	.compare-prose h2 { font-family: 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 650; margin: 3rem 0 1rem; }
+	.compare-prose h3 { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.02em; font-weight: 650; margin: 2rem 0 .5rem; }
+	.compare-prose p { margin: 0 0 1.1rem; color: rgb(var(--ink-body)); }
+	.compare-prose ul, .compare-prose ol { margin: 0 0 1.25rem; padding-left: 1.4rem; color: rgb(var(--ink-body)); }
+	.compare-prose ul { list-style: disc; }
+	.compare-prose ol { list-style: decimal; }
+	.compare-prose li { margin: .4rem 0; padding-left: .25rem; }
+	.compare-prose strong { color: rgb(var(--ink)); font-weight: 600; }
+	.compare-prose a { color: rgb(var(--cobalt)); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--cobalt) / .35); }
+	.compare-prose a:hover { text-decoration-color: currentColor; }
+	.compare-prose hr { border: 0; border-top: 1px solid rgb(var(--line)); margin: 2.5rem 0 1.5rem; max-width: 44rem; }
+	.compare-prose .table-scroll { overflow-x: auto; max-width: 100%; margin: 1.5rem 0 1rem; border: 1px solid rgb(var(--line)); border-radius: 1rem; background: rgb(var(--surface)); -webkit-overflow-scrolling: touch; }
+	.compare-prose .table-scroll:focus-visible { outline: 2px solid rgb(var(--cobalt)); outline-offset: 2px; }
+	.compare-prose table { border-collapse: collapse; width: 100%; min-width: 62rem; font-size: .9375rem; line-height: 1.5; }
+	.compare-prose th, .compare-prose td { padding: .85rem 1rem; border-bottom: 1px solid rgb(var(--line)); text-align: left; vertical-align: top; color: rgb(var(--ink-body)); }
+	.compare-prose thead th { background: rgb(var(--sunk)); color: rgb(var(--ink)); font-weight: 650; white-space: nowrap; }
+	.compare-prose tbody th { color: rgb(var(--ink)); font-weight: 600; min-width: 8rem; background: rgb(var(--surface)); }
+	.compare-prose tbody tr:last-child th, .compare-prose tbody tr:last-child td { border-bottom: 0; }
+</style>
