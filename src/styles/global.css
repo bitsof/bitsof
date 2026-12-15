@@ -145,24 +145,14 @@ body.site {
 	gap: 0.625rem;
 	height: 1.75rem;
 	color: #475569;
+	line-height: 1;
 	font-size: 1rem;
 	font-weight: 600;
 	letter-spacing: -0.01em;
 	white-space: nowrap;
 }
-.logo-mono {
-	display: grid;
-	place-items: center;
-	flex-shrink: 0;
-	width: 1.5rem;
-	height: 1.5rem;
-	border-radius: 0.375rem;
-	background: #475569;
-	color: rgb(var(--paper));
-	font-size: 0.8125rem;
-	font-weight: 700;
-	line-height: 1;
-}
+/* Marks are sized per item (width/height attributes, equal visual area); the name is the same size for every item. */
+.logo-mark { display: block; flex-shrink: 0; }
 @keyframes logo-scroll {
 	from { transform: translateX(0); }
 	to { transform: translateX(-100%); }
