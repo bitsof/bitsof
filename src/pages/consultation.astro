@@ -87,7 +87,7 @@ const errCls = 'mb-0 mt-2 text-[14px] text-red-700';
 	const submitBtn = document.getElementById('submit') as HTMLButtonElement;
 	const emailWrap = document.getElementById('email-wrap') as HTMLDetailsElement;
 
-	// ?offer=tech-review fills the hidden field. The server ignores values it doesn't know.
+	// ?offer=tech-audit fills the hidden field. The server ignores values it doesn't know.
 	input('offer').value = (new URLSearchParams(location.search).get('offer') || '').slice(0, 40);
 
 	const setErr = (id: string, msg: string) => {

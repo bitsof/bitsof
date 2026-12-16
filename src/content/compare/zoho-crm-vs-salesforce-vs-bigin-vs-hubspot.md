@@ -151,7 +151,7 @@ No. Someone still has to import contacts, set pipeline stages, connect email and
 
 ## Not sure which fits?
 
-Not sure which fits, or need it set up and connected to your other tools? [Book a Tech Review at bitsof.work](/consultation?offer=compare). It's $1,500, one-time: I spend a day in your business and hand you a plan showing what each fix saves, plus one fix built that day.
+Not sure which fits, or need it set up and connected to your other tools? [Ask about a Tech Audit at bitsof.work](/consultation?offer=compare). It's $500, one-time: I go through your business tech and hand you a plan showing what each fix saves, plus one quick fix included. If it doesn't find at least 3x its price in savings or extra revenue over the first year, you get a full refund.
 
 ---
 
