@@ -12,12 +12,9 @@ export const CONSULT_PATH = '/consultation';
 export const consultHref = (offer?: string) => (offer ? `${CONSULT_PATH}?offer=${offer}` : CONSULT_PATH);
 // Allowed `offer` values -> label shown in Jeff's email. Anything else is stored as "general".
 export const OFFERS: Record<string, string> = {
-	'tech-review': 'Tech Review',
-	'3-month-build': '3-Month Build',
-	'all-tech-handled': 'All Your Tech Handled',
-	'keep-it-running': 'Keep It Running',
-	'larger-projects': 'Larger Projects',
-	coaching: 'Coaching',
+	'tech-audit': 'Tech Audit',
+	'integration-build': 'Integration + Build',
+	'everything-handled': 'Everything Handled',
 	'we-meet': 'We meet',
 	hero: 'Hero',
 	nav: 'Header',
@@ -33,9 +30,8 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/jeffery-do';
 export const JEFF_PHOTO: string | null = '/images/jeff.jpg';
 
 // Stripe Payment Links. TODO(Jeff): create these in the Stripe dashboard and paste the URLs here.
-// While empty, the buttons fall back to the contact email (see offerHref in index.astro).
-export const STRIPE_LINK_REVIEW = ''; // Tech Review, $1,500 one-time
-export const STRIPE_LINK_COACHING = ''; // Build-it-yourself coaching, $2,000
+// Not wired to any button yet; every offer CTA goes to /consultation.
+export const STRIPE_LINK_AUDIT = ''; // Tech Audit, $500 one-time
 
 // "What I've built" items. Add an item by appending an entry.
 // logo: file under public/built/ (each site's own favicon/app icon). null = text monogram (see `mono`).

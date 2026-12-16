@@ -42,7 +42,7 @@ const problems = [
 	{ label: 'Leads', q: 'Leads come in while I\'m busy with customers, and by the time I call back, they\'ve gone with someone else.', fix: 'I set up automatic replies and follow-ups, so every new lead gets a quick answer, even after hours.' },
 	{ label: 'Getting paid', q: 'Getting paid is a chore. I\'m chasing invoices and checking who paid by hand.', fix: 'I set up invoicing and reminders that run on their own, so the money comes in without you chasing it.' },
 	{ label: 'Inventory', q: 'I don\'t know what\'s really on the shelf until we run out, and counting inventory eats my weekends.', fix: 'I connect your sales and inventory so you can see what\'s running low, with alerts before you run out.' },
-	{ label: 'AI fixes', q: 'I tried AI to save time, but it keeps getting things wrong or breaking, and I spend part of every day fixing it.', fix: 'I set up AI for specific jobs with checks built in, test it, and keep it running, so you\'re not the one babysitting it.' },
+	{ label: 'AI fixes', q: 'I tried AI to save time, but it keeps getting things wrong or breaking, and I spend part of every day fixing it.', fix: 'I set up AI for specific jobs with checks built in, test it, and keep it working, so you\'re not the one babysitting it.' },
 	{ label: 'Booking', q: 'Customers can\'t book with me easily, so I lose them to whoever\'s easier.', fix: 'I set up online booking that fits how you work, with reminders, so fewer people no-show.' },
 	{ label: 'Disconnected apps', q: 'My sales, my books and my schedule are all in different apps, and I\'m the one moving numbers between them.', fix: 'I automate it so you don\'t have to. Everything goes where it needs to, on its own.' },
 	{ label: 'Tech support', q: 'When something breaks, like the Wi-Fi, the register or a printer, I\'m stuck fixing it with no idea where to start.', fix: 'I\'m the person you call. I fix it or deal with the vendor, and set things up so it happens less.' },
@@ -53,11 +53,9 @@ const problems = [
 	{ label: 'Backups and security', q: 'If my laptop died or someone got hacked, I\'m not sure what we\'d lose.', fix: 'I set up backups and lock down your accounts, so one bad day doesn\'t take your business down.' },
 ];
 const guaranteeRows = [
-	{ label: 'Tech Review', text: 'If my plan can\'t find at least $4,500 a year in savings or new revenue, you get a full refund.' },
-	{ label: '3-Month Build', text: 'We agree on what it should earn you before I start. If it doesn\'t return 3x its price in the first year, you don\'t pay for it.' },
-	{ label: 'Larger Projects', text: 'Same deal. We set the target up front, and if it falls short of 3x in the first year, you don\'t pay for it.' },
-	{ label: 'Keep It Running', text: 'Each month you get a short note on what I saved you. Any month under 3x the fee is free.' },
-	{ label: 'All Your Tech Handled', text: 'Same monthly note. Any month under 3x the fee is free.' },
+	{ label: 'Tech Audit', text: 'If the audit doesn\'t find at least $1,500 (3x) in savings or extra revenue over the first year, you get a full refund.' },
+	{ label: 'Integration + Build', text: 'We agree on what goes live in the first month. If it isn\'t live in 30 days, I keep working free until it is.' },
+	{ label: 'Everything Handled', text: 'Same first-month promise. If what we agreed isn\'t live in 30 days, I keep working free until it is.' },
 ];
 const VISIBLE_PROBLEMS = 6;
 const moreCount = problems.length - VISIBLE_PROBLEMS;
@@ -72,10 +70,10 @@ const faqs = [
 	{ q: 'Who is this for?', a: 'Owners of small businesses such as restaurants, manufacturers, construction companies and real estate teams, who want their tech handled by one person they know.' },
 	{ q: 'Do I need to know anything about tech?', a: 'No. I explain everything in plain words, and you never have to pick a tool on your own.' },
 	{ q: 'Does it cost anything to talk first?', a: 'No, the first call is free. I hear what\'s going on, and I\'ll tell you honestly if I can help.' },
-	{ q: 'What happens in the Tech Review?', a: 'I learn how your business runs, find where your time goes, and write you a plan. You and I also agree on the numbers for what it should save you, and the plan is measured against them.' },
-	{ q: 'What if I start after the Review?', a: 'If you hire me within 30 days, what you paid is credited toward the work.' },
-	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The Review will show what\'s still falling through the cracks.' },
-	{ q: 'What\'s the coaching for?', a: 'If you\'d rather build something yourself, I coach you 1:1 so your first app is shipped in 4 weeks. It\'s for owners who want to learn. If you\'d rather I handle it, start with the Tech Review.' },
+	{ q: 'What happens in the Tech Audit?', a: 'I learn how your business runs, find where your time and money go, and write you a plan showing what each fix saves. One quick fix is included. If the audit doesn\'t find at least 3x its price in savings or extra revenue over the first year, you get a full refund.' },
+	{ q: 'What if I hire you after the audit?', a: 'The $500 you paid for the audit is credited toward your first month.' },
+	{ q: 'I already have someone who handles some of my tech.', a: 'Tell me what they cover. The audit will show what\'s still falling through the cracks.' },
+	{ q: 'Am I locked into a contract?', a: 'No. Integration + Build and Everything Handled are month to month. In the first month, if what we agreed isn\'t live in 30 days, I keep working free until it is.' },
 ];
 
 // Work-order card rows (SPEC 3.2): illustrative, labeled "Example setup".
@@ -432,74 +430,42 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 		<div class="max-w-prose">
 			<p class={eyebrowCobalt}>Offers</p>
 			<h2 id="offers-h" class="mt-4 font-display text-h2">Pick how much you want off your plate.</h2>
-			<p class="mt-4 text-lead text-ink-body">Start with a review, get one big thing built, or hand me all of it.</p>
+			<p class="mt-4 text-lead text-ink-body">Start with an audit, get your tools connected and built, or hand me all of it.</p>
 		</div>
 
-		<!-- Top row: three big cards, equal height, CTAs pinned to the bottom. DOM order = mobile order 1 to 6. -->
+		<!-- Three cards, equal height, CTAs pinned to the bottom. DOM order = mobile order. -->
 		<div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
 				<div class="flex items-start justify-between gap-3">
 					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">Start here</p>
 					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
 				</div>
-				<h3 class="mb-0 mt-4 font-display text-h3">Tech Review</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$1,500</span> <span class="text-small text-ink-muted">one-time</span></p>
-				<p class="mb-0 mt-5 text-small text-ink-body">I spend a day in your business and hand you a plan showing what each fix saves, plus one fix built that day. Hire me within 30 days and the $1,500 goes toward the work.</p>
-				<div class="mt-auto pt-8"><a id="cta-review" href={consultHref('tech-review')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Start with a free call</a></div>
+				<h3 class="mb-0 mt-4 font-display text-h3">Tech Audit</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$500</span> <span class="text-small text-ink-muted">one-time</span></p>
+				<p class="mb-0 mt-5 text-small text-ink-body">I go through your business tech and hand you a plan showing what each fix saves. One quick fix is included. Hire me and the $500 is credited toward your first month.</p>
+				<div class="mt-auto pt-8"><a id="cta-audit" href={consultHref('tech-audit')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Get the Tech Audit</a></div>
 			</article>
 
 			<article class="flex flex-col rounded-card border border-line bg-surface p-7 shadow-e1 md:p-8">
 				<div class="flex items-start justify-between gap-3">
-					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">3-month build</p>
-					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
+					<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">Monthly</p>
+					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>30-day promise</a>
 				</div>
-				<h3 class="mb-0 mt-4 font-display text-h3">3-Month Build</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$6,000/mo</span> <span class="text-small text-ink-muted">for 3 months</span></p>
-				<p class="mb-0 mt-5 text-small text-ink-body">For one big build, like a new website, a lead system or an AI assistant. We agree on what it should earn you before I start.</p>
-				<div class="mt-auto pt-8"><a id="cta-build" href={consultHref('3-month-build')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Start with a free call</a></div>
+				<h3 class="mb-0 mt-4 font-display text-h3">Integration + Build</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$2,000/mo</span> <span class="text-small text-ink-muted">month to month</span></p>
+				<p class="mb-0 mt-5 text-small text-ink-body">I connect your tools and build what you need, like a new website, a lead system or an AI assistant. If what we agreed isn't live in 30 days, I keep working free until it is.</p>
+				<div class="mt-auto pt-8"><a id="cta-build" href={consultHref('integration-build')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-ink px-4 text-center text-[15px] font-medium text-white hover:bg-cobalt active:translate-y-px motion-safe:transition ${ringSurface}`}>Start Integration + Build</a></div>
 			</article>
 
 			<article class="relative flex flex-col rounded-card border border-night bg-night p-7 text-night-text shadow-e3 ring-1 ring-night md:p-8">
 				<div class="flex items-start justify-between gap-3">
 					<p class="mb-0 font-mono text-eyebrow uppercase text-night-body">Full service</p>
-					<a href="#guarantee" class={badgeDark}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
+					<a href="#guarantee" class={badgeDark}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>30-day promise</a>
 				</div>
-				<h3 class="mb-0 mt-4 font-display text-h3 text-night-text">All Your Tech Handled</h3>
-				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$10,000/mo</span></p>
-				<p class="mb-0 mt-5 text-small text-night-body">For businesses that want all their tech handled by someone who really knows it. Website, leads, ads, AI and every tool in between, so tech never lands on your desk again. Cancel anytime.</p>
-				<div class="mt-auto pt-8"><a id="cta-handled" href={consultHref('all-tech-handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-4 text-center text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Start with a free call</a></div>
-			</article>
-		</div>
-
-		<!-- Bottom row: three smaller, lighter cards. -->
-		<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-			<article class="flex flex-col rounded-card border border-line bg-surface p-6 shadow-e1">
-				<div class="flex items-start justify-between gap-3">
-					<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Keep It Running</h3>
-					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
-				</div>
-				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000/mo</span></p>
-				<p class="mb-0 mt-3 text-small text-ink-body">After a build, I keep your tools connected and your automations working, with someone to call when something breaks. Small changes included. Cancel anytime.</p>
-				<a id="cta-running" href={consultHref('keep-it-running')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Start with a free call <span aria-hidden="true">&rarr;</span></a>
-			</article>
-
-			<article class="flex flex-col rounded-card border border-line bg-surface p-6 shadow-e1">
-				<div class="flex items-start justify-between gap-3">
-					<h3 class="mb-0 font-display text-[18px] font-[650] tracking-[-0.03em]">Larger Projects</h3>
-					<a href="#guarantee" class={badgeLight}><svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>3x guarantee</a>
-				</div>
-				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em]">Flat price</span> <span class="text-small text-ink-muted">quoted from your plan</span></p>
-				<p class="mb-0 mt-3 text-small text-ink-body">Bigger than three months? I'll scope it and quote one flat price.</p>
-				<a id="cta-projects" href={consultHref('larger-projects')} class={`mt-auto inline-flex items-center gap-1.5 self-start rounded pt-5 text-[15px] font-medium text-cobalt hover:text-cobalt-hover ${ringSurface}`}>Start with a free call <span aria-hidden="true">&rarr;</span></a>
-			</article>
-
-			<!-- Coaching: suggested option for simpler projects. Blue accent pill + 1px blue border, no 3x badge. -->
-			<article class="flex flex-col rounded-card border border-cobalt bg-surface p-6 shadow-e1">
-				<p class="mb-0 self-start rounded-full bg-cobalt-tint px-2.5 py-1 font-mono text-[11px] font-medium text-cobalt-hover">Suggested for simpler projects</p>
-				<h3 class="mb-0 mt-3 font-display text-[18px] font-[650] tracking-[-0.03em]">Build it yourself, with me</h3>
-				<p class="mb-0 mt-2"><span class="font-display text-[26px] font-bold tracking-[-0.04em] tabular-nums">$2,000</span> <span class="text-small text-ink-muted">1:1 coaching</span></p>
-				<p class="mb-0 mt-3 text-small text-ink-body">Have a simpler project and don't need a retainer? I'll coach you one on one, and in 4 weeks you'll ship your first AI-built app. I'll fill in any missing pieces and guide your next steps. You build it, you own it.</p>
-				<div class="mt-auto pt-5"><a id="cta-coaching" href={consultHref('coaching')} class={`inline-flex h-10 items-center justify-center rounded-full bg-cobalt px-5 text-[14px] font-medium text-white hover:bg-cobalt-hover active:translate-y-px motion-safe:transition ${ringSurface}`}>Start with a free call</a></div>
+				<h3 class="mb-0 mt-4 font-display text-h3 text-night-text">Everything Handled</h3>
+				<p class="mb-0 mt-5 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums">$4,000/mo</span> <span class="text-small text-night-body">month to month</span></p>
+				<p class="mb-0 mt-5 text-small text-night-body">Website, leads, ads, AI and every tool in between, handled by someone who really knows it, so tech never lands on your desk again. Same first-month promise: if what we agreed isn't live in 30 days, I keep working free until it is.</p>
+				<div class="mt-auto pt-8"><a id="cta-handled" href={consultHref('everything-handled')} class={`inline-flex h-12 w-full items-center justify-center rounded-full bg-white px-4 text-center text-[15px] font-medium text-night hover:bg-periwinkle active:translate-y-px motion-safe:transition ${ringNight}`}>Get Everything Handled</a></div>
 			</article>
 		</div>
 	</section>
@@ -511,7 +477,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 				<svg class="h-5 w-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={shield}></path><path d="M9 12l2 2 4-4"></path></svg>
 				<p class={`mb-0 ${eyebrowCobalt}`}>Guarantee</p>
 			</div>
-			<h2 id="guarantee-h" class="mt-4 font-display text-h2">If it doesn't pay you back 3x, you don't pay.</h2>
+			<h2 id="guarantee-h" class="mt-4 font-display text-h2">If I don't deliver, you don't pay for it.</h2>
 			<p class="mb-0 mt-4 text-body text-ink-body">I only want your money if I'm making you more of it.</p>
 			<dl class="mt-8 divide-y divide-line border-y border-line">
 				{guaranteeRows.map((r) => (
@@ -521,7 +487,7 @@ const btnSecondary = `inline-flex h-12 items-center justify-center rounded-full 
 					</div>
 				))}
 			</dl>
-			<p class="mb-0 mt-8 max-w-[58rem] text-small text-ink-muted"><span class="font-medium">How I measure:</span> We count your hours saved at what your time is worth, plus money saved and new revenue, and we agree on the numbers before we start. Coaching isn't covered.</p>
+			<p class="mb-0 mt-8 max-w-[58rem] text-small text-ink-muted"><span class="font-medium">How I measure:</span> We count your hours saved at what your time is worth, plus money saved and new revenue, and we agree on the numbers before the audit starts.</p>
 			<p class="mb-0 mt-3 max-w-[58rem] text-small text-ink-muted">The guarantee covers my fees, not software or outside specialists. You sign off on the starting numbers, and you use what we build.</p>
 		</div>
 	</section>
