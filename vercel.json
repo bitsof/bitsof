@@ -3,7 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/back-office-automation", "destination": "/business-automation", "permanent": true },
+    { "source": "/business-automation", "destination": "/solutions", "permanent": true },
+    { "source": "/back-office-automation", "destination": "/solutions", "permanent": true },
     { "source": "/services", "destination": "/#offers", "permanent": false },
     { "source": "/products", "destination": "/#proof", "permanent": false }
   ]

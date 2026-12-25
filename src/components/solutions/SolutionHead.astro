@@ -1,0 +1,26 @@
+---
+// <head> tags shared by /solutions and /solutions/<slug>. Render inside MainLayout with slot="head".
+import { SITE_URL } from '../../consts';
+
+interface Props {
+	title: string;
+	description: string;
+	path: string;
+	schema: object;
+}
+const { title, description, path, schema } = Astro.props;
+const canonical = `${SITE_URL}${path}`;
+---
+
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bitsof" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={`${SITE_URL}/images/og-business-automation.png`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Back-office and front-office automation, set up for you. Bitsof." />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

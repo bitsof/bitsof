@@ -18,7 +18,7 @@ const errCls = 'mb-0 mt-2 text-[14px] text-red-700';
 <div class="rounded-card border border-line bg-surface p-6 shadow-e2 md:p-7">
 	<!-- method=post keeps the email and phone out of the URL if the script hasn't loaded. -->
 	<form method="post" action="/api/lead" novalidate class="relative" data-lead-form aria-labelledby={id('form-h')}>
-		<h4 id={id('form-h')} class="font-display text-h3 text-ink">{title}</h4>
+		<h2 id={id('form-h')} class="font-display text-h3 text-ink">{title}</h2>
 		<p class="mb-0 mt-2 text-small text-ink-body">{text}</p>
 		<input type="hidden" name="source_section" value={section} />
 		<!-- Honeypot: hidden from people and screen readers. -->
@@ -83,7 +83,7 @@ const errCls = 'mb-0 mt-2 text-[14px] text-red-700';
 
 			const params = new URLSearchParams(location.search);
 			const source = {
-				source_page: location.pathname,
+				source_page: location.pathname.replace(/(.)\/$/, '$1'),
 				source_section: input('source_section').value,
 				referrer: document.referrer,
 				...Object.fromEntries(UTM_KEYS.map((k) => [k, params.get(k) || ''])),
@@ -109,7 +109,7 @@ const errCls = 'mb-0 mt-2 text-[14px] text-red-700';
 				// Same event as /consultation. No phone or email in it.
 				(window as unknown as { posthog?: { capture: (event: string, props: object) => void } }).posthog?.capture('callback_requested', {
 					offer: 'general',
-					source: 'business_automation_page',
+					source: 'solutions_page',
 					source_page: source.source_page,
 					source_section: source.source_section,
 					has_phone: !!phone,

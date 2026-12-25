@@ -1,0 +1,88 @@
+---
+// Prices (same three offers as the home page), FAQ with its FAQPage JSON-LD, and the closing panel.
+import { SITE_URL, CONSULT_LABEL, CONSULT_NOTE, consultHref } from '../../consts';
+
+interface Props {
+	path: string;
+	priceHeading: string;
+	faqHeading: string;
+	faqs: { q: string; a: string }[];
+	cta: { heading: string; text: string; href: string; label: string };
+}
+const { path, priceHeading, faqHeading, faqs, cta } = Astro.props;
+
+const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+const ringSurface = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+const ringNight = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-periwinkle focus-visible:ring-offset-2 focus-visible:ring-offset-night';
+const eyebrow = 'font-mono text-eyebrow uppercase text-ink-muted';
+
+const offers = [
+	{ name: 'Tech Audit', price: '$500', per: 'one-time', offer: 'tech-audit', text: 'Not sure which one to fix first? I go through how you work and hand you a plan showing what each fix saves. One quick fix is included, and the $500 is credited toward your first month if you hire me.' },
+	{ name: 'Integration + Build', price: '$2,000/mo', per: 'month to month', offer: 'integration-build', text: 'You know what you want running. I connect your tools and build it. If what we agreed isn\'t live in 30 days, I keep working free until it is.' },
+	{ name: 'Everything Handled', price: '$4,000/mo', per: 'month to month', offer: 'everything-handled', text: 'Back office, front office, website, ads and every tool in between. All of it is mine to worry about. Same 30-day promise.' },
+];
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	'@id': `${SITE_URL}${path}#faq`,
+	mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<section id="prices" aria-labelledby="prices-h" class="border-t border-line bg-surface">
+	<div class="mx-auto max-w-page px-5 py-20 md:px-10 md:py-28">
+		<div class="max-w-prose">
+			<p class={eyebrow}>Prices</p>
+			<h2 id="prices-h" class="mt-4 text-balance font-display text-h2">{priceHeading}</h2>
+			<p class="mb-0 mt-4 text-lead text-ink-body">Three prices. No contract. Pick how much you want off your plate.</p>
+		</div>
+		<ul class="mt-10 divide-y divide-line border-y border-line">
+			{offers.map((o) => (
+				<li class="grid grid-cols-1 gap-3 py-7 md:grid-cols-[15rem_1fr_auto] md:items-center md:gap-10">
+					<div>
+						<h3 class="mb-0 font-display text-h3">{o.name}</h3>
+						<p class="mb-0 mt-2 flex flex-col gap-1.5"><span class="font-display text-[26px] font-bold leading-none tracking-[-0.03em] tabular-nums">{o.price}</span> <span class="text-small text-ink-muted">{o.per}</span></p>
+					</div>
+					<p class="mb-0 max-w-prose text-[15px] leading-relaxed text-ink-body">{o.text}</p>
+					<a href={consultHref(o.offer)} class={`mt-2 inline-flex h-12 items-center justify-center rounded-full border border-line-strong bg-surface px-6 text-[15px] font-medium text-ink hover:border-ink motion-safe:transition md:mt-0 ${ringSurface}`}>Ask about this<span class="sr-only">: {o.name}</span></a>
+				</li>
+			))}
+		</ul>
+		<p class="mb-0 mt-6 text-small text-ink-muted">Software and outside services are billed by whoever makes them. See the <a href="/#guarantee" class={`rounded underline underline-offset-4 hover:text-ink ${ringSurface}`}>full guarantee</a>.</p>
+	</div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h" class="border-t border-line">
+	<div class="mx-auto grid max-w-page grid-cols-1 gap-10 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12">
+		<div class="lg:col-span-4">
+			<p class={eyebrow}>FAQ</p>
+			<h2 id="faq-h" class="mt-4 text-balance font-display text-h2">{faqHeading}</h2>
+		</div>
+		<div class="divide-y divide-line border-y border-line lg:col-span-8">
+			{faqs.map((f, i) => (
+				<details class="group py-1" open={i === 0}>
+					<summary class={`flex cursor-pointer items-center justify-between gap-6 rounded-lg py-5 text-[17px] font-medium text-ink ${ring}`}><h3 class="mb-0 text-[17px] font-medium">{f.q}</h3><span class="chev grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong text-ink-body motion-safe:transition motion-safe:duration-200" aria-hidden="true">+</span></summary>
+					<p class="-mt-1 mb-0 max-w-[38rem] pb-6 text-body text-ink-body">{f.a}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+<slot />
+
+<section aria-labelledby="cta-h" class="px-3 pb-3 md:px-5 md:pb-5">
+	<div class="relative mx-auto max-w-[84rem] overflow-hidden rounded-panel bg-night px-6 py-20 text-center text-night-text md:py-28">
+		<div class="cta-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+		<div class="relative mx-auto max-w-2xl">
+			<h2 id="cta-h" class="text-balance font-display text-h1 text-night-text">{cta.heading}</h2>
+			<p class="mx-auto mb-0 mt-5 max-w-xl text-lead text-night-body">{cta.text}</p>
+			<div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+				<a href={cta.href} class={`inline-flex h-14 w-full items-center justify-center rounded-full bg-white px-7 text-[16px] font-medium text-night shadow-e3 hover:bg-sunk active:translate-y-px motion-safe:transition sm:w-auto ${ringNight}`}>{cta.label}</a>
+				<a href={consultHref('contact')} class={`inline-flex h-14 w-full items-center justify-center rounded-full border border-night-lineStrong px-7 text-[16px] font-medium text-night-text hover:border-night-text motion-safe:transition sm:w-auto ${ringNight}`}>{CONSULT_LABEL}</a>
+			</div>
+			<p class="mb-0 mt-4 text-small text-night-muted">{CONSULT_NOTE}</p>
+		</div>
+	</div>
+</section>

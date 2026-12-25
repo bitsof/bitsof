@@ -1,0 +1,73 @@
+---
+// A search circle visits four places on a map. Fits are marked and listed. The closed one is crossed out.
+const places = [
+	{ x: 66, y: 72, name: 'Restaurant', sub: '4 miles away', fit: true },
+	{ x: 158, y: 112, name: 'Cafe', sub: 'Closed. Skipped.', fit: false },
+	{ x: 72, y: 178, name: 'Caterer', sub: '2 locations', fit: true },
+	{ x: 158, y: 232, name: 'Bakery', sub: 'Just opened', fit: true },
+];
+---
+
+<rect x="16" y="16" width="196" height="268" rx="12" class="soft"></rect>
+<g class="streets">
+	<path d="M16 118L112 92V16M112 92L212 66M112 92V284M16 218L112 204L212 178"></path>
+</g>
+{places.map((p, i) => (
+	<g>
+		<rect x={p.x - 12} y={p.y - 12} width="24" height="24" rx="6" class="card"></rect>
+		<g class={`mark mark${i + 1}`}>
+			{p.fit ? (
+				<>
+					<rect x={p.x - 14} y={p.y - 14} width="28" height="28" rx="8" class="ink"></rect>
+					<path d={`M${p.x - 6} ${p.y}l4.500 4.500 8-9`} class="stroke-w"></path>
+				</>
+			) : (
+				<path d={`M${p.x - 6} ${p.y - 6}l12 12M${p.x + 6} ${p.y - 6}l-12 12`} class="stroke"></path>
+			)}
+		</g>
+	</g>
+))}
+<g class="lens">
+	<circle cx="158" cy="232" r="30" fill="#0c111d" fill-opacity=".08"></circle>
+	<circle cx="158" cy="232" r="30" class="stroke lens-ring"></circle>
+	<path d="M180 254l14 14" class="stroke lens-ring"></path>
+</g>
+
+<text x="232" y="38" class="b">New this week</text>
+<rect x="232" y="50" width="152" height="1.500" class="line"></rect>
+{places.map((p, i) => (
+	<g class={`item item${i + 1}`}>
+		<text x="232" y={80 + i * 56} class={p.fit ? 'b' : 'b gone'}>{p.name}</text>
+		{!p.fit && <rect x="230" y={74.5 + i * 56} width="36" height="1.500" class="ink"></rect>}
+		<text x="232" y={99 + i * 56} class="m">{p.sub}</text>
+		{p.fit && <text x="384" y={80 + i * 56} class="m" text-anchor="end">Call</text>}
+	</g>
+))}
+
+<style>
+	.streets { fill: none; stroke: #fff; stroke-width: 9; stroke-linejoin: round; }
+	.stroke.lens-ring { stroke-width: 3.5; }
+	text.gone { fill: var(--g-muted); }
+	.lens { animation: find-lens 10s ease-in-out infinite; }
+	.mark { transform-box: fill-box; transform-origin: center; }
+	.mark, .item { animation: 10s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.mark1 { animation-name: find-mark1; }
+	.mark2 { animation-name: find-mark2; }
+	.mark3 { animation-name: find-mark3; }
+	.mark4 { animation-name: find-mark4; }
+	.item1 { animation-name: find-item1; }
+	.item2 { animation-name: find-item2; }
+	.item3 { animation-name: find-item3; }
+	.item4 { animation-name: find-item4; }
+
+	/* The lens is drawn on the last place, so its offsets are relative to that one. */
+	@keyframes find-lens { 0% { transform: translate(-46px, -100px); } 7%, 18% { transform: translate(-92px, -160px); } 27%, 38% { transform: translate(0, -120px); } 47%, 58% { transform: translate(-86px, -54px); } 67%, 90% { transform: translate(0, 0); } 100% { transform: translate(-46px, -100px); } }
+	@keyframes find-mark1 { 0%, 11% { opacity: 0; transform: scale(.4); } 15%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes find-mark2 { 0%, 31% { opacity: 0; transform: scale(.4); } 35%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes find-mark3 { 0%, 51% { opacity: 0; transform: scale(.4); } 55%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes find-mark4 { 0%, 71% { opacity: 0; transform: scale(.4); } 75%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes find-item1 { 0%, 13% { opacity: 0; transform: translateX(-20px); } 19%, 95% { opacity: 1; transform: translateX(0); } 99%, 100% { opacity: 0; transform: translateX(0); } }
+	@keyframes find-item2 { 0%, 33% { opacity: 0; transform: translateX(-20px); } 39%, 95% { opacity: 1; transform: translateX(0); } 99%, 100% { opacity: 0; transform: translateX(0); } }
+	@keyframes find-item3 { 0%, 53% { opacity: 0; transform: translateX(-20px); } 59%, 95% { opacity: 1; transform: translateX(0); } 99%, 100% { opacity: 0; transform: translateX(0); } }
+	@keyframes find-item4 { 0%, 73% { opacity: 0; transform: translateX(-20px); } 79%, 95% { opacity: 1; transform: translateX(0); } 99%, 100% { opacity: 0; transform: translateX(0); } }
+</style>
