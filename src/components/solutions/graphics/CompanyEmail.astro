@@ -1,0 +1,126 @@
+---
+// Mail lands in three shared addresses and gets sorted: a bill is filed, an urgent message is texted to the owner, and a question gets a draft reply.
+const tabs = [
+	{ name: 'billing@', x: 144 },
+	{ name: 'support@', x: 268 },
+	{ name: 'info@', x: 20 },
+];
+const mail = [
+	{ subject: 'Invoice from the produce guy', sub: '$386, due Friday' },
+	{ subject: 'You sent the wrong order', sub: 'Our event starts at 5' },
+	{ subject: 'Are you open on Sunday?', sub: 'I might stop by' },
+];
+const trays = [
+	{ name: 'Bills', x: 20, main: '$386', sub: 'Due Friday', done: 'Filed' },
+	{ name: 'Urgent', x: 144, main: 'Wrong order', sub: 'Event at 5', done: 'Texted you' },
+	{ name: 'Replies', x: 268, main: 'Yes, 9 to 3', sub: '', done: 'Draft ready' },
+];
+---
+
+{tabs.map((t, i) => (
+	<g>
+		<rect x={t.x} y="16" width="112" height="32" rx="16" class="card"></rect>
+		<text x={t.x + 56} y="37" class="m" text-anchor="middle">{t.name}</text>
+		<g class={`off tab tab${i + 1}`}>
+			<rect x={t.x} y="16" width="112" height="32" rx="16" class="ink"></rect>
+			<text x={t.x + 56} y="37" class="b w" text-anchor="middle">{t.name}</text>
+		</g>
+	</g>
+))}
+
+<rect x="20" y="60" width="360" height="60" rx="12" class="soft"></rect>
+<g class="sorted">
+	<path d="M141 90l5 5 9-10" class="stroke"></path>
+	<text x="166" y="95" class="b">Inbox sorted</text>
+</g>
+{mail.map((m, i) => (
+	<g class={`off msg msg${i + 1}`}>
+		<rect x="20" y="60" width="360" height="60" rx="12" class="card"></rect>
+		<text x="80" y="86" class="b">{m.subject}</text>
+		<text x="80" y="105" class="m">{m.sub}</text>
+	</g>
+))}
+
+{trays.map((t, i) => (
+	<g>
+		<rect x={t.x} y="136" width="112" height="148" rx="12" class="card"></rect>
+		<text x={t.x + 14} y="161" class="m">{t.name}</text>
+		<g class={`put put${i + 1}`}>
+			{i === 1 && (
+				<>
+					<rect x={t.x} y="136" width="112" height="148" rx="12" class="ink"></rect>
+					<text x={t.x + 14} y="161" class="wm">{t.name}</text>
+					<circle cx={t.x + 94} cy="156" r="5" fill="#fff" class="ping"></circle>
+				</>
+			)}
+			<text x={t.x + 14} y="194" class={i === 1 ? 'b w' : 'b'}>{t.main}</text>
+			{t.sub && <text x={t.x + 14} y="213" class={i === 1 ? 'wm' : 'm'}>{t.sub}</text>}
+			{i === 2 && (
+				<>
+					<rect x={t.x + 14} y="205" width="80" height="6" rx="3" class="line type type1"></rect>
+					<rect x={t.x + 14} y="218" width="54" height="6" rx="3" class="line type type2"></rect>
+				</>
+			)}
+		</g>
+		<g class={`done done${i + 1}`}>
+			<rect x={t.x + 8} y="244" width="96" height="30" rx="15" class={i === 1 ? 'white' : 'soft'}></rect>
+			<text x={t.x + 56} y="264" class="b" text-anchor="middle">{t.done}</text>
+		</g>
+	</g>
+))}
+
+{mail.map((_, i) => (
+	<g class={`off env env${i + 1}`}>
+		<rect x="38" y="81" width="26" height="18" rx="3" class="ink"></rect>
+		<path d="M38 82l13 10 13-10" class="stroke-w flap"></path>
+	</g>
+))}
+
+<style>
+	.white { fill: #fff; }
+	path.flap { stroke-width: 1.8; }
+	.tab, .msg, .env, .put { animation: 12s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.env { animation-timing-function: ease-in-out; transform-box: fill-box; transform-origin: center; }
+	.done { transform-box: fill-box; transform-origin: center; animation: 12s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.type { transform-box: fill-box; transform-origin: left center; animation: 12s linear infinite; }
+	.ping { transform-box: fill-box; transform-origin: center; animation: box-ping .9s ease-in-out infinite alternate; }
+	.sorted { animation: box-sorted 12s ease-out infinite; }
+	.tab1 { animation-name: box-tab1; }
+	.tab2 { animation-name: box-tab2; }
+	.tab3 { animation-name: box-tab3; }
+	.msg1 { animation-name: box-msg1; }
+	.msg2 { animation-name: box-msg2; }
+	.msg3 { animation-name: box-msg3; }
+	.env1 { animation-name: box-env1; }
+	.env2 { animation-name: box-env2; }
+	.env3 { animation-name: box-env3; }
+	.put1 { animation-name: box-put1; }
+	.put2 { animation-name: box-put2; }
+	.put3 { animation-name: box-put3; }
+	.done1 { animation-name: box-done1; }
+	.done2 { animation-name: box-done2; }
+	.done3 { animation-name: box-done3; }
+	.type1 { animation-name: box-type1; }
+	.type2 { animation-name: box-type2; }
+
+	@keyframes box-tab1 { 0% { opacity: 0; } 2%, 15% { opacity: 1; } 18%, 100% { opacity: 0; } }
+	@keyframes box-tab2 { 0%, 28% { opacity: 0; } 30%, 43% { opacity: 1; } 46%, 100% { opacity: 0; } }
+	@keyframes box-tab3 { 0%, 56% { opacity: 0; } 58%, 71% { opacity: 1; } 74%, 100% { opacity: 0; } }
+	@keyframes box-msg1 { 0%, 1% { opacity: 0; transform: translateY(-14px); } 5%, 15% { opacity: 1; transform: translateY(0); } 18%, 100% { opacity: 0; transform: translateY(0); } }
+	@keyframes box-msg2 { 0%, 29% { opacity: 0; transform: translateY(-14px); } 33%, 43% { opacity: 1; transform: translateY(0); } 46%, 100% { opacity: 0; transform: translateY(0); } }
+	@keyframes box-msg3 { 0%, 57% { opacity: 0; transform: translateY(-14px); } 61%, 71% { opacity: 1; transform: translateY(0); } 74%, 100% { opacity: 0; transform: translateY(0); } }
+	/* The envelope leaves the message and drops into its tray. */
+	@keyframes box-env1 { 0%, 1% { opacity: 0; transform: translate(0, -14px); } 5%, 14% { opacity: 1; transform: translate(0, 0); } 22% { opacity: 1; transform: translate(25px, 104px); } 24%, 100% { opacity: 0; transform: translate(25px, 104px); } }
+	@keyframes box-env2 { 0%, 29% { opacity: 0; transform: translate(0, -14px); } 33%, 42% { opacity: 1; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(149px, 104px); } 52%, 100% { opacity: 0; transform: translate(149px, 104px); } }
+	@keyframes box-env3 { 0%, 57% { opacity: 0; transform: translate(0, -14px); } 61%, 70% { opacity: 1; transform: translate(0, 0); } 78% { opacity: 1; transform: translate(273px, 104px); } 80%, 100% { opacity: 0; transform: translate(273px, 104px); } }
+	@keyframes box-put1 { 0%, 22% { opacity: 0; } 25%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+	@keyframes box-put2 { 0%, 50% { opacity: 0; } 53%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+	@keyframes box-put3 { 0%, 78% { opacity: 0; } 81%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+	@keyframes box-done1 { 0%, 25% { opacity: 0; transform: scale(.6); } 29%, 96% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes box-done2 { 0%, 53% { opacity: 0; transform: scale(.6); } 57%, 96% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes box-done3 { 0%, 85% { opacity: 0; transform: scale(.6); } 88%, 96% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes box-type1 { 0%, 79% { transform: scaleX(0); } 83%, 100% { transform: scaleX(1); } }
+	@keyframes box-type2 { 0%, 83% { transform: scaleX(0); } 86%, 100% { transform: scaleX(1); } }
+	@keyframes box-sorted { 0%, 84% { opacity: 0; } 88%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+	@keyframes box-ping { from { transform: scale(.6); } to { transform: scale(1.15); } }
+</style>

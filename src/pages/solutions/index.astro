@@ -9,13 +9,13 @@ import { SOLUTION_GROUPS, solutionHref } from '../../lib/solutions';
 import { SITE_URL, SOLUTIONS_PATH } from '../../consts';
 
 const title = 'Solutions: Back-Office & Front-Office Automation | Bitsof';
-const description = 'Seven jobs a small business can stop doing by hand: inventory, reports, invoices, Zelle payments, texting leads, finding leads and cold email. Set up for you.';
+const description = 'Eight jobs a small business can stop doing by hand: inventory, reports, invoices, Zelle payments, company email, texting leads, finding leads and cold email.';
 const canonical = `${SITE_URL}${SOLUTIONS_PATH}`;
 
 const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
 const faqs = [
-	{ q: 'What is back-office automation?', a: 'It means software does the routine work behind your business: counting stock, building reports, sending invoices and matching payments. You set the rules once, and you only step in when something needs a person.' },
+	{ q: 'What is back-office automation?', a: 'It means software does the routine work behind your business: counting stock, building reports, sending invoices, matching payments and sorting the company inbox. You set the rules once, and you only step in when something needs a person.' },
 	{ q: 'What\'s the difference between back-office and front-office automation?', a: 'Back-office automation handles the work customers don\'t see, like inventory and invoices. Front-office automation handles the work that brings customers in, like texting new leads, finding prospects and sending cold email.' },
 	{ q: 'Do I have to switch the software I already use?', a: 'Usually not. I start with what you have and connect it. If a tool can\'t do the job, I\'ll tell you why and what it would cost to replace before anything changes.' },
 	{ q: 'Which one should I start with?', a: 'The one that makes you groan. If you can\'t pick, the Tech Audit goes through how you work and shows what each fix would save, so you can start with the one that pays back first.' },
@@ -56,7 +56,7 @@ const schema = {
 		<div class="bits-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
 		<div class="relative mx-auto max-w-page px-5 pb-16 pt-10 md:px-10 md:pb-20 md:pt-16">
 			<Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Solutions', path: SOLUTIONS_PATH }]} />
-			<h1 class="mt-8 max-w-[18ch] text-balance font-display text-h1 font-bold tracking-[-0.04em] text-ink sm:text-[3.5rem] lg:text-[4rem]">Seven jobs you can stop doing by hand</h1>
+			<h1 class="mt-8 max-w-[18ch] text-balance font-display text-h1 font-bold tracking-[-0.04em] text-ink sm:text-[3.5rem] lg:text-[4rem]">Eight jobs you can stop doing by hand</h1>
 			<div class="mt-7 max-w-prose space-y-4 text-lead text-ink-body">
 				<p class="mb-0">You didn't start a business to count boxes, chase invoices and call back people who already hired someone else.</p>
 				<p class="mb-0">But somebody has to do it. Lately that's you, at night. Find the one that bugs you most and start there.</p>
@@ -86,9 +86,9 @@ const schema = {
 							{g.intro.map((p) => <p class="mb-0">{p}</p>)}
 						</div>
 					</div>
-					<ul class={`mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 ${g.solutions.length === 3 ? 'lg:grid-cols-3' : ''}`}>
-						{g.solutions.map((s) => (
-							<li id={s.slug} class="flex scroll-mt-20">
+					<ul class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+						{g.solutions.map((s, i) => (
+							<li id={s.slug} class:list={['flex scroll-mt-20', i < g.solutions.length % 3 ? 'lg:col-span-3' : 'lg:col-span-2']}>
 								<a href={solutionHref(s.slug)} class={`group flex w-full flex-col overflow-hidden rounded-card border border-line bg-surface shadow-e1 hover:border-ink motion-safe:transition ${ring}`}>
 									<SolutionGraphic slug={s.slug} class="border-b border-line p-3" />
 									<span class="flex flex-1 items-start justify-between gap-3 p-5">

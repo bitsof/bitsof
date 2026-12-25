@@ -429,6 +429,120 @@ const backOffice: Solution[] = [
 			'Animation: a $450 payment from M. Tran is checked against a list of open invoices and marks invoice 1042 paid, then a $200 payment from R. Diaz marks invoice 1043 paid.',
 		note: "Bitsof isn't affiliated with Zelle. Zelle is a trademark of Early Warning Services, LLC. What can be set up depends on the alerts your bank offers.",
 	},
+	{
+		slug: 'email-management',
+		name: 'Company Email Management',
+		jump: 'Keep the shared inbox from burying you',
+		title: 'Company Email Management for Small Business | Bitsof',
+		description:
+			'Shared inbox management for info@, billing@ and support@. Bills get filed, urgent messages reach your phone, and routine replies wait as drafts for your OK.',
+		heading: "Company email management, so the important one doesn't get buried",
+		lead: [
+			'There is an email in your company inbox right now that you needed to see yesterday.',
+			"It's sitting under a coupon for printer ink.",
+		],
+		story: [
+			{
+				heading: 'Everybody can see it, so nobody answers it',
+				copy: [
+					'You set up info@ so customers had one place to write. Then billing@, so the bills had a home. Then support@, because it sounded like a good idea.',
+					"Now three people have the password. Maria opened the message on Monday and figured you had it. You saw that it was already opened and figured Maria had it.",
+					'The customer figured you were out of business.',
+				],
+			},
+			{
+				heading: "It's never the junk that hurts you",
+				copy: [
+					'Most of what lands in there is harmless. Newsletters. Shipping updates. Somebody who wants to redo your website.',
+					"But mixed in with all that is a supplier's invoice with a late fee on it. A receipt your bookkeeper will ask about in April. A customer whose order is wrong and whose party starts at five.",
+					'They all look the same in the list. Same font, same size. So somebody has to open every one to find the three that count, and at the end of a long day that somebody is you.',
+				],
+			},
+			{
+				heading: 'What if the mail showed up already sorted?',
+				copy: [
+					'That is what I set up. Every message that comes in to info@, billing@ or support@ gets read and put where it belongs.',
+					'Vendor invoices and receipts go in one place, with the vendor, the amount and the due date written down next to them. Newsletters go in a pile you can ignore. Nothing gets deleted, so if you ever want that ink coupon, it will be there.',
+					"And the wrong order with the five o'clock party? That one comes to your phone. You decide what counts as urgent: an angry customer, a bill due tomorrow, anything from your landlord.",
+				],
+			},
+			{
+				heading: 'Then there are the ones you answer in your sleep',
+				copy: [
+					'Are you open Sunday? Do you deliver? Can you resend my receipt?',
+					"You've typed those answers a hundred times. So the system types them for you. It writes a draft from answers you already approved, in your words, and leaves it in the thread.",
+					'You read it, fix a word if you want to, and hit send. Nothing goes to a customer until a person says so.',
+					"When it doesn't know the answer, it says that. It gives the message to the right person and leaves the reply blank, because a made-up answer is worse than a slow one.",
+				],
+			},
+			{
+				heading: 'Every message has a name on it',
+				copy: [
+					'This is the small change that fixes the Maria problem. Each message that needs a person gets one person. Everyone else can see who has it.',
+					"If it's still sitting there after the time you pick, it speaks up again. You can finally close your email at night without wondering what's in it.",
+				],
+			},
+		],
+		getTitle: 'What your email system does',
+		get: [
+			'Sorts mail from info@, billing@, support@ or whatever addresses you use',
+			'Files vendor invoices and receipts, with the amount and the due date',
+			'Texts you about the messages you call urgent',
+			'Drafts replies to routine questions for you to check and send',
+			'Gives each message an owner, and reminds them if it sits too long',
+		],
+		example: {
+			title: 'One morning in the inbox',
+			rows: [
+				{ when: '8:02 AM', text: 'billing@: Produce invoice, $386, due Friday. Filed with your bills.' },
+				{ when: '8:15 AM', text: 'support@: Wrong order, event at 5 today. Texted to you.' },
+				{ when: '8:31 AM', text: 'info@: "Are you open on Sunday?" Draft reply ready to send.' },
+			],
+		},
+		steps: [
+			{
+				title: 'We look through the pile',
+				text: 'You show me the inbox and who uses it now. We go through recent mail together and see what keeps coming in.',
+			},
+			{
+				title: 'We write the rules',
+				text: 'What counts as a bill, what counts as urgent, who gets what, and how you answer the questions you always get.',
+			},
+			{
+				title: 'We watch it sort',
+				text: 'At first it only labels mail, so you can check its work. The texts and the drafts get turned on when you trust it.',
+			},
+		],
+		form: {
+			title: 'Get to the bottom of your inbox',
+			text: "Leave an email or a number. I'll ask which addresses you share and what keeps getting missed.",
+			button: 'Sort out my inbox',
+		},
+		faqs: [
+			{
+				q: 'Do we have to change our email addresses?',
+				a: 'No. Customers and vendors keep writing to the same addresses. If you use Gmail or Outlook for business, I start with what you have. If you use something else, I check what it can connect to before we agree on anything.',
+			},
+			{
+				q: 'Will it send replies without me?',
+				a: 'No. It writes drafts, and a person on your team sends them. If you later want one simple answer to go out on its own, like your hours, that is your call and you can turn it off again.',
+			},
+			{
+				q: 'What if it puts something in the wrong place?',
+				a: "It will happen sometimes, which is why it never deletes anything and why we start with labels only. You move the message, I fix the rule. Anything it isn't sure about stays in front of a person.",
+			},
+			{
+				q: 'Who can read our email?',
+				a: 'The people you choose. The system needs permission to read the shared inboxes, and we go over exactly what it can open before you approve it. Personal inboxes stay out unless you ask, and you can cut off the access any time.',
+			},
+			{
+				q: 'Is this the same as cold email?',
+				a: "No. This takes care of the mail people send to you. Cold email systems write to businesses you haven't met yet, from a separate address. You can have one without the other.",
+			},
+		],
+		graphicAlt:
+			'Animation: messages arrive at billing@, support@ and info@. An invoice is filed with the bills, an urgent message is texted to the owner, and a routine question gets a draft reply.',
+	},
 ];
 
 const frontOffice: Solution[] = [
@@ -747,7 +861,7 @@ export const SOLUTION_GROUPS = [
 		name: 'Back-Office Automation',
 		heading: 'The work your customers never see',
 		intro: [
-			"Restaurants call it back-of-house. It's the counting, the reports, the bills, and checking who paid.",
+			"Restaurants call it back-of-house. It's the counting, the reports, the bills, checking who paid, and the inbox nobody wants to open.",
 			'Nobody thanks you for doing it. Skip it for a week and everybody notices.',
 		],
 		solutions: backOffice,
