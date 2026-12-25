@@ -6,6 +6,7 @@ export const LEAD_SECTIONS: Record<string, string> = {
 	'report-creation': 'Report creation',
 	'invoice-system': 'Invoice system',
 	'zelle-payment-management': 'Zelle payment management',
+	'email-management': 'Company email management',
 	'automatic-texting': 'Automatic texting',
 	'automatic-lead-finding': 'Automatic lead finding',
 	'cold-email-systems': 'Cold email systems',
