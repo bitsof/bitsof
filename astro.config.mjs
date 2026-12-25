@@ -10,7 +10,7 @@ import rehypeCompareArticle from './src/lib/rehype-compare-article.mjs';
 export default defineConfig({
   markdown: { rehypePlugins: [rehypeCompareArticle] },
   site: 'https://www.bitsof.work',
-  // Static by default (pages are prerendered). Only src/pages/api/callback.ts opts out with `prerender = false`.
+  // Static by default (pages are prerendered). Only the src/pages/api routes opt out with `prerender = false`.
   output: 'static',
   adapter: vercel(),
   integrations: [

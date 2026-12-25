@@ -1,0 +1,442 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { SITE_URL, AUTOMATION_PATH, CONSULT_LABEL, CONSULT_NOTE, consultHref } from '../consts';
+
+const title = 'Back-Office & Front-Office Automation for Small Business | Bitsof';
+const description = 'Back-office automation for inventory, reports, invoices and Zelle payments. Front-office automation for texting leads, finding leads and cold email. Set up for you.';
+const canonical = `${SITE_URL}${AUTOMATION_PATH}`;
+const ogImage = `${SITE_URL}/images/og-business-automation.png`;
+
+const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+const ringSurface = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+const ringNight = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-periwinkle focus-visible:ring-offset-2 focus-visible:ring-offset-night';
+const eyebrowCobalt = 'font-mono text-eyebrow uppercase text-cobalt';
+
+type System = {
+	slug: string; // = source_section, see LEAD_SECTIONS in src/lib/lead.ts
+	name: string;
+	jump: string;
+	heading: string;
+	copy: string[];
+	getTitle: string;
+	get: string[];
+	// Illustrative rows, always labeled "Example".
+	example: { title: string; rows: { when: string; text: string }[] };
+	form: { title: string; text: string; button: string };
+	note?: string;
+};
+
+const backOffice: System[] = [
+	{
+		slug: 'inventory-management',
+		name: 'Inventory Management Systems',
+		jump: 'Know what\'s on the shelf',
+		heading: 'Inventory management systems that warn you before you run out',
+		copy: [
+			'You usually find out you\'re out of something the worst way possible. A customer asks for it.',
+			'So you count. On a Sunday. And by Tuesday the count is wrong, because you kept selling.',
+			'Counting harder won\'t fix that. The real problem is that your sales and your shelf don\'t talk to each other.',
+			'I connect them. Something sells, the number goes down. A delivery comes in, the number goes up. When an item gets low, you get a text while there\'s still time to order more.',
+			'Already have a register or a stock app you like? Good. If it can do the job, we keep it. If it can\'t, I\'ll tell you before you spend a dollar.',
+		],
+		getTitle: 'What your inventory system does',
+		get: ['Updates stock counts when you sell and when you receive', 'Texts or emails you when an item runs low', 'Builds a reorder list, grouped by supplier', 'Shows every location in one place, if you have more than one'],
+		example: {
+			title: 'Low-stock text',
+			rows: [
+				{ when: 'Tue 2:10 PM', text: '16 oz deli containers are down to 3 cases. You go through about 2 a week.' },
+				{ when: 'Tue 2:10 PM', text: 'Reorder list is ready. Reply YES to send it to your supplier.' },
+			],
+		},
+		form: { title: 'Stop finding out from customers', text: 'Leave an email or a number. I\'ll ask what you stock and how you track it now.', button: 'Fix my inventory' },
+	},
+	{
+		slug: 'report-creation',
+		name: 'Report Creation',
+		jump: 'Get your numbers without building them',
+		heading: 'Automated report creation, finished before you sit down',
+		copy: [
+			'Quick question. Did you make money last week?',
+			'If the answer is "let me check," you know what comes next. Open the register. Open the bank. Open the spreadsheet somebody named FINAL-2. Copy, paste, squint.',
+			'An hour later you have a number. You\'re pretty sure it\'s right.',
+			'That hour is the easy part to fix. The numbers already exist. They\'re just sitting in four different places.',
+			'I pull them together and set up the report once. After that it shows up on its own, on the day you pick, in plain words you can read on your phone.',
+			'And when something looks off, the report says so at the top. You shouldn\'t have to go hunting for bad news.',
+		],
+		getTitle: 'What your reports do',
+		get: ['Pull from your register, bank, books and spreadsheets', 'Land in your email or texts every day, week or month', 'Compare this week with last week, so the number means something', 'Flag anything that looks wrong first'],
+		example: {
+			title: 'Monday report',
+			rows: [
+				{ when: 'Mon 7:00 AM', text: 'Sales were up from last week. Food cost was up more. Look at the produce bill first.' },
+				{ when: 'Mon 7:00 AM', text: 'Two invoices are past due. Names and amounts are below.' },
+			],
+		},
+		form: { title: 'Get the report without the hour', text: 'Leave an email or a number. I\'ll ask which numbers you wish you had every Monday.', button: 'Build my report' },
+	},
+	{
+		slug: 'invoice-system',
+		name: 'Invoice System',
+		jump: 'Send bills and chase them automatically',
+		heading: 'An invoice system that sends the bill and does the chasing',
+		copy: [
+			'The job is done. The customer is happy. The invoice is still in your head.',
+			'You\'ll send it tonight. Tonight becomes Friday. And here\'s what that costs you: the later the bill goes out, the later the money comes in.',
+			'Then there\'s the part everybody hates. Asking for it. Twice.',
+			'So don\'t be the one who asks. When you mark a job done, the invoice goes out. If it isn\'t paid, a polite reminder goes out. Then a firmer one. The day they pay, the reminders stop.',
+			'You approve the wording once. After that, you only step in when a customer has a real question.',
+		],
+		getTitle: 'What your invoice system does',
+		get: ['Creates and sends the invoice when the job is done', 'Sends reminders on the days you choose', 'Stops the reminders as soon as it\'s paid', 'Shows you who owes what, and for how long'],
+		example: {
+			title: 'One invoice, start to finish',
+			rows: [
+				{ when: 'Day 0', text: 'Job marked done. Invoice sent.' },
+				{ when: 'Day 7', text: 'Not paid yet. Friendly reminder sent.' },
+				{ when: 'Day 9', text: 'Paid. Reminders off. Books updated.' },
+			],
+		},
+		form: { title: 'Get paid without asking twice', text: 'Leave an email or a number. I\'ll ask how you send bills today and where they get stuck.', button: 'Set up my invoices' },
+	},
+	{
+		slug: 'zelle-payment-management',
+		name: 'Zelle Payment Management',
+		jump: 'Match every Zelle payment to a bill',
+		heading: 'Zelle payment management, so you always know who paid',
+		copy: [
+			'Zelle is great right up until the money lands.',
+			'$450 from a name you don\'t recognize. No invoice number. No note. So you scroll through your texts, trying to work out whose job that was.',
+			'Do that a few times a day and it\'s a second job. Get one wrong and you\'re chasing a customer who already paid you.',
+			'Here\'s the way out. When a Zelle payment comes in, most banks can send you an alert. I set up a system that reads the alert, checks the name and the amount against your open invoices, and marks the right one paid.',
+			'When it isn\'t sure, it doesn\'t guess. It asks you.',
+			'And your money never leaves your bank. The system reads the alerts. It can\'t move a cent.',
+		],
+		getTitle: 'What your Zelle tracking does',
+		get: ['Logs each Zelle payment from your bank\'s alerts', 'Matches it to an open invoice by name and amount', 'Asks you when a payment doesn\'t match anything', 'Keeps one clean list for you or your bookkeeper'],
+		example: {
+			title: 'Payments today',
+			rows: [
+				{ when: '9:14 AM', text: '$450 from M. Tran. Matched to invoice 1042. Marked paid.' },
+				{ when: '11:32 AM', text: '$200 from R. Diaz. Two open invoices fit. Which one is it?' },
+			],
+		},
+		form: { title: 'Stop playing detective', text: 'Leave an email or a number. I\'ll ask which bank you use and how you track payments now.', button: 'Sort out my Zelle payments' },
+		note: 'Bitsof isn\'t affiliated with Zelle. Zelle is a trademark of Early Warning Services, LLC. What can be set up depends on the alerts your bank offers.',
+	},
+];
+
+const frontOffice: System[] = [
+	{
+		slug: 'automatic-texting',
+		name: 'Automatic Texting to Leads',
+		jump: 'Text new leads back right away',
+		heading: 'Automatic texting to leads, seconds after they reach out',
+		copy: [
+			'Somebody needs what you sell. They fill out your form. They call and get your voicemail.',
+			'Then they do what you\'d do. They try the next name on the list.',
+			'You call back at 6. They\'re polite about it. They already found someone.',
+			'You didn\'t lose on price. You lost because you were busy doing your job.',
+			'So let a text go first. Seconds after a form or a missed call, your new lead hears from your business number. It says you got the message, asks one useful question, and offers a time to talk. When they answer, it goes to your phone and you take it from there.',
+			'It only texts people who contacted you and said texting is fine. Anyone can reply STOP, and it stops.',
+		],
+		getTitle: 'What your lead texting does',
+		get: ['Texts back new form leads and missed calls, even after hours', 'Asks the first question for you, in your words', 'Follows up if they go quiet', 'Hands the conversation to you the moment they reply'],
+		example: {
+			title: 'Missed call, 6:42 PM',
+			rows: [
+				{ when: '6:42 PM', text: 'Hi, this is Dana\'s Plumbing. Sorry we missed you. What\'s going on, and is it urgent?' },
+				{ when: '6:44 PM', text: 'Lead: Water heater is leaking. Can someone come tomorrow?' },
+				{ when: '6:44 PM', text: 'Sent to Dana\'s phone.' },
+			],
+		},
+		form: { title: 'Be the first one to answer', text: 'Leave an email or a number. I\'ll ask where your leads come from and who answers them now.', button: 'Text my leads back' },
+	},
+	{
+		slug: 'automatic-lead-finding',
+		name: 'Automatic Lead Finding',
+		jump: 'Keep a fresh list of people to call',
+		heading: 'Automatic lead finding, so there\'s always someone to call',
+		copy: [
+			'When work is slow, you look for customers. When work is busy, you don\'t.',
+			'That\'s why it gets slow again.',
+			'The fix is boring, and it works: look for customers every week, no matter what. The trouble is that nobody has the time. Searching, copying names, checking if the place is even still open.',
+			'A computer has the time. You tell me who a good customer is. The kind of business, the area, the size. I set up a search that goes through public listings and directories, drops the ones that don\'t fit, and puts the rest in a list with a way to reach them.',
+			'You open it, and the first name is ready to call. That\'s the whole job now. Calling.',
+		],
+		getTitle: 'What your lead finder does',
+		get: ['Searches public sources for businesses that fit your description', 'Removes duplicates, closed businesses and bad fits', 'Adds a phone, email or website when one is public', 'Drops new names in your CRM or a simple sheet on a schedule'],
+		example: {
+			title: 'New this week',
+			rows: [
+				{ when: 'Fit', text: 'Restaurant, opened last month, 4 miles away. Phone and website found.' },
+				{ when: 'Fit', text: 'Catering company, 2 locations. Owner\'s email is on their site.' },
+				{ when: 'Skipped', text: 'Closed permanently.' },
+			],
+		},
+		form: { title: 'Fill the list before it gets slow', text: 'Leave an email or a number. I\'ll ask who your best customer is and we\'ll look for more of them.', button: 'Find me leads' },
+	},
+	{
+		slug: 'cold-email-systems',
+		name: 'Cold Email Systems',
+		jump: 'Start new conversations every week',
+		heading: 'Cold email systems that sound like you wrote them',
+		copy: [
+			'You\'ve seen bad cold email. "Hope this finds you well." You deleted it before the second line.',
+			'So did everyone else.',
+			'A good one is short. It says why you\'re writing to them and not to everybody. It asks one easy question. Then it follows up, because most people are just busy.',
+			'Writing one of those is easy. Writing them every week, sending them at a sane pace, following up on time and keeping track of who said what is where it falls apart.',
+			'That\'s the part I automate. We write the emails together. The system sends a few at a time from an address set up for it, so your main inbox stays out of it. It follows up, and it stops when someone replies or opts out.',
+			'I won\'t promise you a number of replies. Nobody honest can. I\'ll show you what went out and what came back, and we fix what isn\'t working.',
+		],
+		getTitle: 'What your cold email system does',
+		get: ['Sends short, plain emails to a list that fits', 'Follows up on its own, then stops at a reply', 'Includes your business address and a way to opt out in every email', 'Puts every reply in front of you'],
+		example: {
+			title: 'First email',
+			rows: [
+				{ when: 'Subject', text: 'your Friday deliveries' },
+				{ when: 'Body', text: 'Saw you opened a second spot in Fremont. Who handles your container orders now? I can get you a price by tomorrow if it\'s useful.' },
+			],
+		},
+		form: { title: 'Start with one good email', text: 'Leave an email or a number. I\'ll ask who you want to reach and what you\'d say to them in person.', button: 'Set up my cold email' },
+	},
+];
+
+const groups = [
+	{
+		id: 'back-office',
+		eyebrow: 'Back office',
+		name: 'Back-office automation',
+		heading: 'Back-office automation: the work your customers never see',
+		intro: [
+			'Restaurants call it back-of-house. It\'s the counting, the reports, the bills, and checking who paid.',
+			'Nobody thanks you for doing it. Skip it for a week and everybody notices. Here are the four jobs I\'d take off your hands first.',
+		],
+		systems: backOffice,
+	},
+	{
+		id: 'front-office',
+		eyebrow: 'Front office',
+		name: 'Front-office automation',
+		heading: 'Front-office automation: the work that brings customers in',
+		intro: [
+			'Now the other half. A tidy back office is nice, but it doesn\'t make the phone ring.',
+			'Front-of-house business automation covers the part your customers do see: who you reach, how fast you answer, and whether you follow up. Some people call it sales and lead automation. These are the three pieces.',
+		],
+		systems: frontOffice,
+	},
+];
+
+const offers = [
+	{ name: 'Tech Audit', price: '$500', per: 'one-time', offer: 'tech-audit', text: 'Not sure which one to fix first? I go through how you work and hand you a plan showing what each fix saves. One quick fix is included, and the $500 is credited toward your first month if you hire me.' },
+	{ name: 'Integration + Build', price: '$2,000/mo', per: 'month to month', offer: 'integration-build', text: 'You know what you want running. I connect your tools and build it. If what we agreed isn\'t live in 30 days, I keep working free until it is.' },
+	{ name: 'Everything Handled', price: '$4,000/mo', per: 'month to month', offer: 'everything-handled', text: 'Back office, front office, website, ads and every tool in between. All of it is mine to worry about. Same 30-day promise.' },
+];
+
+const faqs = [
+	{ q: 'What is back-office automation?', a: 'It means software does the routine work behind your business: counting stock, building reports, sending invoices and matching payments. You set the rules once, and you only step in when something needs a person.' },
+	{ q: 'What\'s the difference between back-office and front-office automation?', a: 'Back-office automation handles the work customers don\'t see, like inventory and invoices. Front-office automation handles the work that brings customers in, like texting new leads, finding prospects and sending cold email. Together, people call it business operations automation.' },
+	{ q: 'Do I have to switch the software I already use?', a: 'Usually not. I start with what you have and connect it. If a tool can\'t do the job, I\'ll tell you why and what it would cost to replace before anything changes.' },
+	{ q: 'Can Zelle payments really be tracked automatically?', a: 'In most cases, yes. If your bank sends an alert when a Zelle payment comes in, a system can read that alert and match it to an open invoice. It only reads the alerts. It can\'t move money. If a payment doesn\'t match, it asks you.' },
+	{ q: 'Is it OK to text my leads automatically?', a: 'Yes, when they\'ve agreed to it. The form or call has to make clear they\'ll get texts, and every person can reply STOP to opt out. I set up the consent wording and the business number registration that carriers ask for.' },
+	{ q: 'How much does it cost?', a: 'The Tech Audit is $500 one-time. Integration + Build is $2,000 a month and Everything Handled is $4,000 a month, both month to month. The first call is free.' },
+	{ q: 'How long does it take?', a: 'We agree on what goes live in the first month. If it isn\'t live in 30 days, I keep working free until it is.' },
+	{ q: 'What happens after I leave my email or number?', a: 'It comes straight to me, tagged with the system you asked about. I\'ll reach out, ask a few questions, and tell you honestly if I can help.' },
+];
+
+const schema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		'@id': `${canonical}#service`,
+		name: 'Back-Office and Front-Office Automation',
+		serviceType: 'Business operations automation',
+		description,
+		url: canonical,
+		provider: { '@type': 'Organization', name: 'Bitsof', url: `${SITE_URL}/` },
+		areaServed: { '@type': 'Country', name: 'United States' },
+		audience: { '@type': 'BusinessAudience', audienceType: 'Small businesses' },
+		hasOfferCatalog: {
+			'@type': 'OfferCatalog',
+			name: 'Business automation systems',
+			itemListElement: groups.map((g) => ({
+				'@type': 'OfferCatalog',
+				name: g.name,
+				itemListElement: g.systems.map((s) => ({
+					'@type': 'Offer',
+					itemOffered: { '@type': 'Service', name: s.name, description: s.heading, url: `${canonical}#${s.slug}` },
+				})),
+			})),
+		},
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		'@id': `${canonical}#faq`,
+		mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+	},
+];
+---
+
+<MainLayout title={title} description={description} variant="site">
+	<link rel="canonical" href={canonical} slot="head" />
+	<meta property="og:type" content="website" slot="head" />
+	<meta property="og:site_name" content="Bitsof" slot="head" />
+	<meta property="og:title" content={title} slot="head" />
+	<meta property="og:description" content={description} slot="head" />
+	<meta property="og:url" content={canonical} slot="head" />
+	<meta property="og:image" content={ogImage} slot="head" />
+	<meta property="og:image:width" content="1200" slot="head" />
+	<meta property="og:image:height" content="630" slot="head" />
+	<meta property="og:image:alt" content="Back-office and front-office automation, set up for you. Bitsof." slot="head" />
+	<meta name="twitter:card" content="summary_large_image" slot="head" />
+	{schema.map((s) => <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(s)} />)}
+
+	<!-- Hero -->
+	<section class="relative overflow-hidden">
+		<div class="bits-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+		<div class="relative mx-auto max-w-page px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-24">
+			<p class={`enter leading-[1.5] ${eyebrowCobalt}`} style="--i:0">Business operations automation for small businesses</p>
+			<h1 class="enter mt-4 max-w-[20ch] text-balance font-display text-h1 font-bold tracking-[-0.04em] text-ink sm:text-[3.5rem] lg:text-[4rem]" style="--i:1">Back-office and <span class="whitespace-nowrap">front-office</span> automation, <span class="mark">set up for you.</span></h1>
+			<div class="enter mt-7 max-w-prose space-y-4 text-lead text-ink-body" style="--i:2">
+				<p class="mb-0">You didn't start a business to count boxes, chase invoices and call back people who already hired someone else.</p>
+				<p class="mb-0">But somebody has to do it. Lately that's you, at night.</p>
+				<p class="mb-0">There are seven jobs on this page. I can set up each one to run mostly on its own. Find the one that bugs you most and start there.</p>
+			</div>
+
+			<nav aria-label="Pick a job" class="enter mt-12 grid grid-cols-1 gap-4 lg:grid-cols-2" style="--i:3">
+				{groups.map((g) => (
+					<div class="rounded-card border border-line bg-surface p-6 shadow-e1 md:p-7">
+						<p class="mb-0 font-mono text-eyebrow uppercase text-ink-muted">{g.name}</p>
+						<ul class="mt-3 divide-y divide-line">
+							{g.systems.map((s) => (
+								<li>
+									<a href={`#${s.slug}`} class={`group flex items-center justify-between gap-4 rounded-lg py-3.5 ${ringSurface}`}>
+										<span><span class="block text-[16px] font-medium text-ink group-hover:text-cobalt">{s.name}</span><span class="block text-[14px] leading-snug text-ink-muted">{s.jump}</span></span>
+										<span aria-hidden="true" class="text-ink-muted group-hover:text-cobalt">&darr;</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</nav>
+		</div>
+	</section>
+
+	{groups.map((g, gi) => (
+		<section id={g.id} aria-labelledby={`${g.id}-h`} class={gi === 0 ? 'border-t border-line bg-surface' : 'border-t border-line'}>
+			<div class="mx-auto max-w-page px-5 pt-20 md:px-10 md:pt-28">
+				<div class="max-w-[46rem]">
+					<p class={eyebrowCobalt}>{g.eyebrow}</p>
+					<h2 id={`${g.id}-h`} class="mt-4 text-balance font-display text-h2">{g.heading}</h2>
+					{g.intro.map((p) => <p class="mb-0 mt-4 text-lead text-ink-body">{p}</p>)}
+				</div>
+			</div>
+			<div class="mx-auto mt-14 max-w-page divide-y divide-line px-5 md:px-10">
+				{g.systems.map((s, i) => (
+					<section id={s.slug} aria-labelledby={`${s.slug}-h`} class="grid scroll-mt-16 grid-cols-1 gap-10 py-16 md:py-20 lg:grid-cols-12 lg:gap-14">
+						<div class="lg:col-span-7">
+							<p class="mb-0 font-mono text-eyebrow uppercase leading-[1.5] text-ink-muted">{i + 1} of {g.systems.length} <span aria-hidden="true">/</span> {s.name}</p>
+							<h3 id={`${s.slug}-h`} class="mt-4 text-balance font-display text-[1.75rem] font-[650] leading-[1.15] tracking-[-0.03em] text-ink md:text-[2.125rem]">{s.heading}</h3>
+							<div class="mt-6 max-w-prose space-y-4">
+								{s.copy.map((p, pi) => <p class={`mb-0 ${pi === 0 ? 'text-lead text-ink' : 'text-body text-ink-body'}`}>{p}</p>)}
+							</div>
+
+							<div class="mt-8 max-w-prose rounded-card border border-line bg-paper p-5 md:p-6">
+								<div class="flex items-center justify-between gap-3">
+									<p class="mb-0 text-[15px] font-semibold text-ink">{s.example.title}</p>
+									<span class="shrink-0 rounded-full bg-sunk px-2.5 py-1 font-mono text-[11px] text-ink-body">Example</span>
+								</div>
+								<dl class="mt-4 divide-y divide-line border-t border-line">
+									{s.example.rows.map((r) => (
+										<div class="grid grid-cols-1 gap-1 py-3 last:pb-0 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+											<dt class="font-mono text-[12px] leading-6 text-ink-muted">{r.when}</dt>
+											<dd class="m-0 text-[15px] leading-6 text-ink">{r.text}</dd>
+										</div>
+									))}
+								</dl>
+							</div>
+
+							<h4 class="mt-8 text-[17px] font-semibold text-ink">{s.getTitle}</h4>
+							<ul class="mt-3 max-w-prose space-y-2.5 text-body text-ink-body">
+								{s.get.map((item) => (
+									<li class="flex gap-3">
+										<svg class="mt-1.5 h-4 w-4 shrink-0 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+										<span>{item}</span>
+									</li>
+								))}
+							</ul>
+							{s.note && <p class="mb-0 mt-6 max-w-prose text-[13px] leading-snug text-ink-muted">{s.note}</p>}
+						</div>
+						<div class="lg:col-span-5">
+							<div class="lg:sticky lg:top-24">
+								<LeadForm section={s.slug} title={s.form.title} text={s.form.text} button={s.form.button} />
+							</div>
+						</div>
+					</section>
+				))}
+			</div>
+		</section>
+	))}
+
+	<!-- Prices (same three offers as the home page) -->
+	<section id="prices" aria-labelledby="prices-h" class="border-t border-line bg-surface">
+		<div class="mx-auto max-w-page px-5 py-20 md:px-10 md:py-28">
+			<div class="max-w-prose">
+				<p class={eyebrowCobalt}>Prices</p>
+				<h2 id="prices-h" class="mt-4 font-display text-h2">What business automation costs</h2>
+				<p class="mb-0 mt-4 text-lead text-ink-body">Three prices. No contract. Pick how much you want off your plate.</p>
+			</div>
+			<ul class="mt-10 divide-y divide-line border-y border-line">
+				{offers.map((o) => (
+					<li class="grid grid-cols-1 gap-3 py-7 md:grid-cols-[15rem_1fr_auto] md:items-center md:gap-10">
+						<div>
+							<h3 class="mb-0 font-display text-h3">{o.name}</h3>
+							<p class="mb-0 mt-2 flex flex-col gap-1.5"><span class="font-display text-[26px] font-bold leading-none tracking-[-0.03em] tabular-nums">{o.price}</span> <span class="text-small text-ink-muted">{o.per}</span></p>
+						</div>
+						<p class="mb-0 max-w-prose text-[15px] leading-relaxed text-ink-body">{o.text}</p>
+						<a href={consultHref(o.offer)} class={`mt-2 inline-flex h-12 items-center justify-center rounded-full border border-line-strong bg-surface px-6 text-[15px] font-medium text-ink hover:border-ink motion-safe:transition md:mt-0 ${ringSurface}`}>Ask about this<span class="sr-only">: {o.name}</span></a>
+					</li>
+				))}
+			</ul>
+			<p class="mb-0 mt-6 text-small text-ink-muted">Software and outside services are billed by whoever makes them. See the <a href="/#guarantee" class={`rounded underline underline-offset-4 hover:text-ink ${ringSurface}`}>full guarantee</a>.</p>
+		</div>
+	</section>
+
+	<!-- FAQ -->
+	<section id="faq" aria-labelledby="faq-h" class="mx-auto max-w-page px-5 py-20 md:px-10 md:py-28">
+		<div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+			<div class="lg:col-span-4">
+				<p class={eyebrowCobalt}>FAQ</p>
+				<h2 id="faq-h" class="mt-4 text-balance font-display text-h2">Business automation questions</h2>
+			</div>
+			<div class="divide-y divide-line border-y border-line lg:col-span-8">
+				{faqs.map((f, i) => (
+					<details class="group py-1" open={i === 0}>
+						<summary class={`flex cursor-pointer items-center justify-between gap-6 rounded-lg py-5 text-[17px] font-medium text-ink ${ring}`}><h3 class="mb-0 text-[17px] font-medium">{f.q}</h3><span class="chev grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong text-ink-body motion-safe:transition motion-safe:duration-200" aria-hidden="true">+</span></summary>
+						<p class="-mt-1 mb-0 max-w-[38rem] pb-6 text-body text-ink-body">{f.a}</p>
+					</details>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Final CTA (night panel) -->
+	<section aria-labelledby="cta-h" class="px-3 pb-3 md:px-5 md:pb-5">
+		<div class="relative mx-auto max-w-[84rem] overflow-hidden rounded-panel bg-night px-6 py-20 text-center text-night-text md:py-28">
+			<div class="cta-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+			<div class="relative mx-auto max-w-2xl">
+				<h2 id="cta-h" class="text-balance font-display text-h1 text-night-text">Which job do you never want to do again?</h2>
+				<p class="mx-auto mb-0 mt-5 max-w-xl text-lead text-night-body">Pick one from the list and leave your email or number. If you can't pick, call and we'll work it out together.</p>
+				<div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+					<a href="#main" class={`inline-flex h-14 w-full items-center justify-center rounded-full bg-white px-7 text-[16px] font-medium text-night shadow-e3 hover:bg-periwinkle active:translate-y-px motion-safe:transition sm:w-auto ${ringNight}`}>Back to the list</a>
+					<a href={consultHref('contact')} class={`inline-flex h-14 w-full items-center justify-center rounded-full border border-night-lineStrong px-7 text-[16px] font-medium text-night-text hover:border-night-text motion-safe:transition sm:w-auto ${ringNight}`}>{CONSULT_LABEL}</a>
+				</div>
+				<p class="mb-0 mt-4 text-small text-night-muted">{CONSULT_NOTE}</p>
+			</div>
+		</div>
+	</section>
+	<SiteFooter />
+</MainLayout>

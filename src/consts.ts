@@ -10,6 +10,7 @@ export const CONSULT_LABEL = 'Call me.';
 export const CONSULT_NOTE = 'Free, about 15 minutes, no pressure.';
 export const CONSULT_PATH = '/consultation';
 export const consultHref = (offer?: string) => (offer ? `${CONSULT_PATH}?offer=${offer}` : CONSULT_PATH);
+export const AUTOMATION_PATH = '/business-automation';
 // Allowed `offer` values -> label shown in Jeff's email. Anything else is stored as "general".
 export const OFFERS: Record<string, string> = {
 	'tech-audit': 'Tech Audit',
