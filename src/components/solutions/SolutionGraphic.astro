@@ -1,0 +1,55 @@
+---
+// Animated graphic for one solution page. Same approach as AppleTestSuite.astro: inline SVG + looping CSS keyframes,
+// so it plays at every screen size (phones too) with no video, no script and no poster image.
+// Rules for the graphics in this folder:
+// - Animate transform and opacity only (WebKit animates those reliably on SVG).
+// - The un-animated styles draw one complete frame. Reduced motion shows that frame, because global.css turns
+//   animations and transforms off. So never use a transform attribute to position something.
+import Inventory from './graphics/Inventory.astro';
+import Report from './graphics/Report.astro';
+import Invoice from './graphics/Invoice.astro';
+import Zelle from './graphics/Zelle.astro';
+import Texting from './graphics/Texting.astro';
+import LeadFinding from './graphics/LeadFinding.astro';
+import ColdEmail from './graphics/ColdEmail.astro';
+
+interface Props {
+	slug: string;
+	alt?: string; // omit when the text next to it already says the same thing
+	class?: string;
+}
+const { slug, alt, class: cls } = Astro.props;
+
+const graphics: Record<string, typeof Inventory> = {
+	'inventory-management': Inventory,
+	'report-creation': Report,
+	'invoice-system': Invoice,
+	'zelle-payment-management': Zelle,
+	'automatic-texting': Texting,
+	'automatic-lead-finding': LeadFinding,
+	'cold-email-systems': ColdEmail,
+};
+const Graphic = graphics[slug];
+---
+
+<div class:list={['sg', cls]} data-graphic={slug} role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : 'true'}>
+	<svg viewBox="0 0 400 300" class="block h-auto w-full" aria-hidden="true" focusable="false"><Graphic /></svg>
+</div>
+
+<style is:global>
+	.sg { --g-ink: #0c111d; --g-muted: #5a6376; --g-line: #cbd1db; --g-soft: #eceef2; background: #fff; }
+	.sg text { font-family: 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; fill: var(--g-ink); }
+	.sg .b { font-weight: 650; }
+	.sg .m { fill: var(--g-muted); font-size: 13px; }
+	.sg .w { fill: #fff; }
+	.sg .wm { fill: #cbd1db; font-size: 13px; }
+	.sg .ink { fill: var(--g-ink); }
+	.sg .soft { fill: var(--g-soft); }
+	.sg .line { fill: var(--g-line); }
+	.sg .card { fill: #fff; stroke: var(--g-line); stroke-width: 1.5; }
+	.sg .stroke { fill: none; stroke: var(--g-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.sg .stroke-w { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.sg .hair { fill: none; stroke: var(--g-line); stroke-width: 1.5; }
+	/* Starts hidden and is also hidden in the still frame. */
+	.sg .off { opacity: 0; }
+</style>

@@ -3,7 +3,7 @@ import { parseSectionLead, sectionEmailContent } from '../../lib/lead';
 import { deliverLead } from '../../lib/deliver';
 import { json, readJson } from '../../lib/http';
 
-// Email/phone leads from the section forms on /business-automation.
+// Email/phone leads from the section forms on the /solutions pages.
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {

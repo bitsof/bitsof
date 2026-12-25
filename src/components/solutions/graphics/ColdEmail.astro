@@ -1,0 +1,77 @@
+---
+// Emails leave one at a time. The cafe replies, the caterer needs a follow-up first, the bakery opts out. Sending stops for each.
+const rows = [
+	{ name: 'Cafe', y: 140, final: 'Replied' },
+	{ name: 'Caterer', y: 196, final: 'Replied' },
+	{ name: 'Bakery', y: 252, final: 'Opted out' },
+];
+const envelope = (x: number, y: number) => `M${x} ${y - 8}l13 10 13-10`;
+---
+
+<rect x="20" y="16" width="360" height="82" rx="12" class="card"></rect>
+<text x="38" y="42" class="m">Subject</text>
+<text x="96" y="42" class="b">your Friday deliveries</text>
+<rect x="38" y="56" width="324" height="1.500" class="line"></rect>
+<rect x="38" y="68" width="210" height="6" rx="3" class="line type type1"></rect>
+<rect x="38" y="81" width="150" height="6" rx="3" class="line type type2"></rect>
+<g class="send">
+	<rect x="298" y="65" width="64" height="25" rx="12.500" class="ink"></rect>
+	<text x="330" y="82" class="b w" text-anchor="middle">Send</text>
+</g>
+
+{rows.map((r) => (
+	<g>
+		<text x="22" y={r.y + 5} class="b">{r.name}</text>
+		<line x1="92" y1={r.y} x2="282" y2={r.y} class="hair" stroke-dasharray="3 6" stroke-linecap="round"></line>
+	</g>
+))}
+
+<g class="off mail mail1"><rect x="92" y="131" width="26" height="18" rx="3" class="env"></rect><path d={envelope(92, 140)} class="stroke flap"></path></g>
+<g class="off mail mail2"><rect x="92" y="187" width="26" height="18" rx="3" class="env"></rect><path d={envelope(92, 196)} class="stroke flap"></path></g>
+<g class="off mail mail2b"><rect x="92" y="187" width="26" height="18" rx="3" class="env"></rect><path d={envelope(92, 196)} class="stroke flap"></path></g>
+<g class="off mail mail3"><rect x="92" y="243" width="26" height="18" rx="3" class="env"></rect><path d={envelope(92, 252)} class="stroke flap"></path></g>
+<g class="back back1"><rect x="92" y="131" width="26" height="18" rx="3" class="ink"></rect><path d={envelope(92, 140)} class="stroke-w flap"></path></g>
+<g class="back back2"><rect x="92" y="187" width="26" height="18" rx="3" class="ink"></rect><path d={envelope(92, 196)} class="stroke-w flap"></path></g>
+
+<text x="300" y="201" class="m off wait">Follow up</text>
+{rows.map((r, i) => (
+	<g class={`end end${i + 1}`}>
+		<rect x="294" y={r.y - 14} width="86" height="28" rx="14" class={i === 2 ? 'soft' : 'ink'}></rect>
+		<text x="337" y={r.y + 5} class={i === 2 ? 'b' : 'b w'} text-anchor="middle">{r.final}</text>
+	</g>
+))}
+
+<style>
+	.env { fill: #fff; stroke: var(--g-ink); stroke-width: 2; }
+	path.flap { stroke-width: 1.8; }
+	.type { transform-box: fill-box; transform-origin: left center; animation: 11s linear infinite; }
+	.type1 { animation-name: mail-type1; }
+	.type2 { animation-name: mail-type2; }
+	.send { transform-box: fill-box; transform-origin: center; animation: mail-send 11s ease-in-out infinite; }
+	.mail, .back { animation: 11s ease-in-out infinite; }
+	.mail1 { animation-name: mail-go1; }
+	.mail2 { animation-name: mail-go2; }
+	.mail2b { animation-name: mail-go2b; }
+	.mail3 { animation-name: mail-go3; }
+	.back1 { animation-name: mail-back1; }
+	.back2 { animation-name: mail-back2; }
+	.wait { animation: mail-wait 11s ease-out infinite; }
+	.end { transform-box: fill-box; transform-origin: center; animation: 11s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.end1 { animation-name: mail-end1; }
+	.end2 { animation-name: mail-end2; }
+	.end3 { animation-name: mail-end3; }
+
+	@keyframes mail-type1 { 0% { transform: scaleX(0); } 6%, 97% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+	@keyframes mail-type2 { 0%, 6% { transform: scaleX(0); } 11%, 97% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+	@keyframes mail-send { 0%, 11%, 15%, 100% { transform: scale(1); } 13% { transform: scale(.88); } }
+	@keyframes mail-go1 { 0%, 14% { opacity: 0; transform: translateX(0); } 16% { opacity: 1; transform: translateX(0); } 27% { opacity: 1; transform: translateX(164px); } 30%, 100% { opacity: 0; transform: translateX(164px); } }
+	@keyframes mail-go2 { 0%, 24% { opacity: 0; transform: translateX(0); } 26% { opacity: 1; transform: translateX(0); } 37% { opacity: 1; transform: translateX(164px); } 40%, 100% { opacity: 0; transform: translateX(164px); } }
+	@keyframes mail-go3 { 0%, 34% { opacity: 0; transform: translateX(0); } 36% { opacity: 1; transform: translateX(0); } 47% { opacity: 1; transform: translateX(164px); } 50%, 100% { opacity: 0; transform: translateX(164px); } }
+	@keyframes mail-go2b { 0%, 54% { opacity: 0; transform: translateX(0); } 56% { opacity: 1; transform: translateX(0); } 67% { opacity: 1; transform: translateX(164px); } 70%, 100% { opacity: 0; transform: translateX(164px); } }
+	@keyframes mail-back1 { 0%, 32% { opacity: 0; transform: translateX(164px); } 34% { opacity: 1; transform: translateX(164px); } 45%, 95% { opacity: 1; transform: translateX(0); } 99%, 100% { opacity: 0; transform: translateX(0); } }
+	@keyframes mail-back2 { 0%, 72% { opacity: 0; transform: translateX(164px); } 74% { opacity: 1; transform: translateX(164px); } 85%, 95% { opacity: 1; transform: translateX(0); } 99%, 100% { opacity: 0; transform: translateX(0); } }
+	@keyframes mail-wait { 0%, 50% { opacity: 0; } 53%, 70% { opacity: 1; } 72%, 100% { opacity: 0; } }
+	@keyframes mail-end1 { 0%, 31% { opacity: 0; transform: scale(.7); } 35%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes mail-end2 { 0%, 71% { opacity: 0; transform: scale(.7); } 75%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes mail-end3 { 0%, 51% { opacity: 0; transform: scale(.7); } 55%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+</style>

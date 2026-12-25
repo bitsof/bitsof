@@ -1,0 +1,57 @@
+---
+// Missed call, the automatic text goes out, the lead types and replies, and the conversation goes to the owner's phone.
+---
+
+<rect x="106" y="14" width="202" height="32" rx="16" class="soft"></rect>
+<path d="M126 24c0 7 5 12 12 12l2.500-3.500-4-2.500-2 1.500c-1.500-.8-2.700-2-3.500-3.500l1.500-2-2.500-4z" class="ink handset"></path>
+<text x="150" y="35" class="b">Missed call, 6:42 PM</text>
+
+<g class="out">
+	<rect x="166" y="60" width="214" height="58" rx="16" class="ink"></rect>
+	<text x="184" y="84" class="w">Sorry we missed you.</text>
+	<text x="184" y="104" class="w">What's going on?</text>
+</g>
+<text x="378" y="136" class="m stamp" text-anchor="end">Sent for you, 6:42 PM</text>
+
+<g class="off typing">
+	<rect x="20" y="150" width="72" height="36" rx="16" class="soft"></rect>
+	{[40, 56, 72].map((x, i) => <circle cx={x} cy="168" r="4.5" class={`ink key key${i + 1}`}></circle>)}
+</g>
+<g class="reply">
+	<rect x="20" y="150" width="240" height="58" rx="16" class="soft"></rect>
+	<text x="38" y="174">Water heater is leaking.</text>
+	<text x="38" y="194">Can someone come tomorrow?</text>
+</g>
+
+<g class="handoff">
+	<rect x="20" y="228" width="360" height="56" rx="12" class="card hand-card"></rect>
+	<g class="phone">
+		<rect x="42" y="238" width="22" height="36" rx="5" class="ink"></rect>
+		<rect x="46" y="243" width="14" height="23" rx="1.500" fill="#fff"></rect>
+	</g>
+	<text x="82" y="253" class="b">New lead on your phone</text>
+	<text x="82" y="271" class="m">You take it from here.</text>
+</g>
+
+<style>
+	rect.hand-card { stroke: var(--g-ink); stroke-width: 2; }
+	.handset { transform-box: fill-box; transform-origin: center; animation: txt-ring 9s linear infinite; }
+	.out { transform-box: fill-box; transform-origin: right bottom; animation: txt-out 9s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.stamp { animation: txt-stamp 9s ease-out infinite; }
+	.typing { animation: txt-typing 9s ease-out infinite; }
+	.key { animation: txt-key .5s ease-in-out infinite alternate; }
+	.key2 { animation-delay: -.17s; }
+	.key3 { animation-delay: -.34s; }
+	.reply { transform-box: fill-box; transform-origin: left bottom; animation: txt-reply 9s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.handoff { animation: txt-handoff 9s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.phone { transform-box: fill-box; transform-origin: center; animation: txt-buzz 9s linear infinite; }
+
+	@keyframes txt-ring { 0%, 2%, 6%, 10%, 100% { transform: rotate(0); } 1%, 4%, 8% { transform: rotate(-18deg); } 3%, 5%, 7%, 9% { transform: rotate(18deg); } }
+	@keyframes txt-out { 0%, 13% { opacity: 0; transform: scale(.8); } 18%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes txt-stamp { 0%, 20% { opacity: 0; } 24%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+	@keyframes txt-typing { 0%, 32% { opacity: 0; } 35%, 49% { opacity: 1; } 51%, 100% { opacity: 0; } }
+	@keyframes txt-key { from { transform: translateY(3px); } to { transform: translateY(-4px); } }
+	@keyframes txt-reply { 0%, 50% { opacity: 0; transform: scale(.8); } 55%, 95% { opacity: 1; transform: scale(1); } 99%, 100% { opacity: 0; transform: scale(1); } }
+	@keyframes txt-handoff { 0%, 65% { opacity: 0; transform: translateY(20px); } 70%, 95% { opacity: 1; transform: translateY(0); } 99%, 100% { opacity: 0; transform: translateY(0); } }
+	@keyframes txt-buzz { 0%, 71%, 75%, 79%, 83%, 100% { transform: rotate(0); } 72%, 76%, 80% { transform: rotate(-12deg); } 74%, 78%, 82% { transform: rotate(12deg); } }
+</style>

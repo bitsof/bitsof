@@ -1,0 +1,161 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import Breadcrumbs from '../../components/solutions/Breadcrumbs.astro';
+import PricesAndFaq from '../../components/solutions/PricesAndFaq.astro';
+import SolutionGraphic from '../../components/solutions/SolutionGraphic.astro';
+import SolutionHead from '../../components/solutions/SolutionHead.astro';
+import { SOLUTION_GROUPS, solutionHref } from '../../lib/solutions';
+import { SITE_URL, SOLUTIONS_PATH, CONSULT_LABEL, consultHref } from '../../consts';
+
+export function getStaticPaths() {
+	return SOLUTION_GROUPS.flatMap((group) => group.solutions.map((solution) => ({ params: { slug: solution.slug }, props: { solution, group } })));
+}
+
+const { solution: s, group } = Astro.props;
+const path = solutionHref(s.slug);
+const canonical = `${SITE_URL}${path}`;
+const related = SOLUTION_GROUPS.flatMap((g) => g.solutions).filter((x) => x.slug !== s.slug);
+
+const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+const eyebrow = 'font-mono text-eyebrow uppercase leading-[1.5] text-ink-muted';
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	'@id': `${canonical}#service`,
+	name: s.name,
+	serviceType: s.name,
+	category: group.name,
+	description: s.description,
+	url: canonical,
+	provider: { '@type': 'Organization', name: 'Bitsof', url: `${SITE_URL}/` },
+	areaServed: { '@type': 'Country', name: 'United States' },
+	audience: { '@type': 'BusinessAudience', audienceType: 'Small businesses' },
+};
+---
+
+<MainLayout title={s.title} description={s.description} variant="site">
+	<SolutionHead slot="head" title={s.title} description={s.description} path={path} schema={schema} />
+
+	<!-- Hero -->
+	<section class="relative overflow-hidden">
+		<div class="bits-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+		<div class="relative mx-auto max-w-page px-5 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
+			<Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Solutions', path: SOLUTIONS_PATH }, { name: s.name, path }]} />
+			<div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+				<div class="lg:col-span-6">
+					<p class={`mb-0 ${eyebrow}`}>{group.name}</p>
+					<h1 class="mt-4 text-balance font-display text-h1 font-bold tracking-[-0.04em] text-ink">{s.heading}</h1>
+					<div class="mt-6 max-w-prose space-y-4 text-lead text-ink-body">
+						{s.lead.map((p) => <p class="mb-0">{p}</p>)}
+					</div>
+					<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+						<a href="#get-started" class={`inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-[15px] font-medium text-white shadow-e2 hover:bg-cobalt active:translate-y-px motion-safe:transition ${ring}`}>{s.form.button}</a>
+						<a href={consultHref('contact')} class={`inline-flex h-12 items-center justify-center rounded-full border border-line-strong bg-surface px-6 text-[15px] font-medium text-ink hover:border-ink motion-safe:transition ${ring}`}>{CONSULT_LABEL}</a>
+					</div>
+				</div>
+				<div class="lg:col-span-6">
+					<div class="overflow-hidden rounded-card border border-line bg-surface shadow-e2">
+						<div class="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
+							<p class="mb-0 text-[15px] font-semibold text-ink">How it runs</p>
+							<span class="shrink-0 rounded-full bg-sunk px-2.5 py-1 font-mono text-[11px] text-ink-body">Example</span>
+						</div>
+						<SolutionGraphic slug={s.slug} alt={s.graphicAlt} class="p-3 sm:p-5" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Story + form -->
+	<section aria-label={`About ${s.name}`} class="border-t border-line bg-surface">
+		<div class="mx-auto grid max-w-page grid-cols-1 gap-14 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-12">
+			<div class="lg:col-span-7">
+				<div class="max-w-prose space-y-12">
+					{s.story.map((part) => (
+						<div>
+							<h2 class="text-balance font-display text-[1.75rem] font-[650] leading-[1.15] tracking-[-0.03em] text-ink">{part.heading}</h2>
+							<div class="mt-4 space-y-4 text-body text-ink-body">
+								{part.copy.map((p) => <p class="mb-0">{p}</p>)}
+							</div>
+						</div>
+					))}
+
+					<div>
+						<h2 class="text-balance font-display text-[1.75rem] font-[650] leading-[1.15] tracking-[-0.03em] text-ink">{s.getTitle}</h2>
+						<ul class="mt-5 space-y-3 text-body text-ink">
+							{s.get.map((item) => (
+								<li class="flex gap-3">
+									<svg class="mt-1.5 h-4 w-4 shrink-0 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+									<span>{item}</span>
+								</li>
+							))}
+						</ul>
+						<div class="mt-8 rounded-card border border-line bg-paper p-5 md:p-6">
+							<div class="flex items-center justify-between gap-3">
+								<h3 class="mb-0 text-[15px] font-semibold text-ink">{s.example.title}</h3>
+								<span class="shrink-0 rounded-full bg-sunk px-2.5 py-1 font-mono text-[11px] text-ink-body">Example</span>
+							</div>
+							<dl class="mt-4 divide-y divide-line border-t border-line">
+								{s.example.rows.map((r) => (
+									<div class="grid grid-cols-1 gap-1 py-3 last:pb-0 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+										<dt class="font-mono text-[12px] leading-6 text-ink-muted">{r.when}</dt>
+										<dd class="m-0 text-[15px] leading-6 text-ink">{r.text}</dd>
+									</div>
+								))}
+							</dl>
+						</div>
+					</div>
+
+					<div>
+						<h2 class="text-balance font-display text-[1.75rem] font-[650] leading-[1.15] tracking-[-0.03em] text-ink">How we get it running</h2>
+						<ol class="mt-5 divide-y divide-line border-y border-line">
+							{s.steps.map((step, i) => (
+								<li class="grid grid-cols-[2rem_1fr] gap-3 py-5">
+									<span class="font-mono text-[15px] leading-7 text-ink-muted" aria-hidden="true">{i + 1}</span>
+									<div>
+										<h3 class="mb-0 text-[17px] font-semibold leading-7 text-ink">{step.title}</h3>
+										<p class="mb-0 mt-1 text-body text-ink-body">{step.text}</p>
+									</div>
+								</li>
+							))}
+						</ol>
+						{s.note && <p class="mb-0 mt-6 text-[13px] leading-snug text-ink-muted">{s.note}</p>}
+					</div>
+				</div>
+			</div>
+			<div class="lg:col-span-5">
+				<div id="get-started" class="scroll-mt-24 lg:sticky lg:top-24">
+					<LeadForm section={s.slug} title={s.form.title} text={s.form.text} button={s.form.button} />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<PricesAndFaq
+		path={path}
+		priceHeading="What it costs"
+		faqHeading={`${s.name} questions`}
+		faqs={s.faqs}
+		cta={{ heading: s.form.title, text: s.form.text, href: '#get-started', label: s.form.button }}
+	>
+		<section aria-labelledby="more-h" class="border-t border-line">
+			<div class="mx-auto max-w-page px-5 py-16 md:px-10 md:py-20">
+				<h2 id="more-h" class="font-display text-h2">Other jobs I can take off your hands</h2>
+				<ul class="mt-8 grid grid-cols-1 gap-x-10 border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+					{related.map((r) => (
+						<li class="border-b border-line">
+							<a href={solutionHref(r.slug)} class={`group flex items-center justify-between gap-4 rounded-lg py-4 ${ring}`}>
+								<span><span class="block text-[16px] font-medium text-ink group-hover:underline group-hover:underline-offset-4">{r.name}</span><span class="block text-[14px] leading-snug text-ink-muted">{r.jump}</span></span>
+								<span aria-hidden="true" class="text-ink-muted group-hover:text-ink">&rarr;</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	</PricesAndFaq>
+	<SiteFooter />
+</MainLayout>

@@ -1,0 +1,71 @@
+---
+// Numbers flow from four places into one report. The bars build, the warning lands at the top, and it is sent.
+const sources = [
+	{ name: 'Register', y: 24 },
+	{ name: 'Bank', y: 78 },
+	{ name: 'Books', y: 132 },
+	{ name: 'Sheets', y: 186 },
+];
+const bars = [44, 62, 50, 70, 88];
+---
+
+{sources.map((s, i) => (
+	<g>
+		<line x1="122" y1={s.y + 20} x2="210" y2={128 + i * 12} class="hair"></line>
+		<rect x="20" y={s.y} width="102" height="40" rx="10" class="card"></rect>
+		<text x="36" y={s.y + 25} class="b">{s.name}</text>
+		<circle cx="122" cy={s.y + 20} r="5" class={`ink dot dot${i + 1}`}></circle>
+	</g>
+))}
+
+<rect x="210" y="16" width="172" height="268" rx="12" class="card"></rect>
+<text x="228" y="44" class="b">Monday report</text>
+<text x="228" y="62" class="m">7:00 AM</text>
+
+<rect x="228" y="76" width="136" height="32" rx="8" class="soft"></rect>
+<g class="flag">
+	<rect x="228" y="76" width="136" height="32" rx="8" class="ink"></rect>
+	<text x="240" y="97" class="b w">Food cost is up</text>
+</g>
+
+{bars.map((h, i) => <rect x={228 + i * 28} y={222 - h} width="20" height={h} rx="3" class={`bar bar${i + 1} ${i === 4 ? 'ink' : 'line'}`}></rect>)}
+<rect x="228" y="224" width="136" height="2" class="ink"></rect>
+<text x="228" y="246" class="m">Sales by week</text>
+<rect x="228" y="260" width="136" height="6" rx="3" class="soft"></rect>
+<rect x="228" y="260" width="136" height="6" rx="3" class="ink load"></rect>
+
+<g class="sent">
+	<rect x="20" y="244" width="166" height="40" rx="20" class="ink"></rect>
+	<path d="M38 264l5 5 9-10" class="stroke-w"></path>
+	<text x="62" y="269" class="b w">On your phone</text>
+</g>
+
+<style>
+	.dot { animation: 1.8s linear infinite; }
+	.dot1 { animation-name: rep-dot1; }
+	.dot2 { animation-name: rep-dot2; animation-delay: -.5s; }
+	.dot3 { animation-name: rep-dot3; animation-delay: -1s; }
+	.dot4 { animation-name: rep-dot4; animation-delay: -1.4s; }
+	.bar { transform-box: fill-box; transform-origin: center bottom; animation: 8s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.bar1 { animation-name: rep-bar1; }
+	.bar2 { animation-name: rep-bar2; }
+	.bar3 { animation-name: rep-bar3; }
+	.bar4 { animation-name: rep-bar4; }
+	.bar5 { animation-name: rep-bar5; }
+	.load { transform-box: fill-box; transform-origin: left center; animation: rep-load 8s linear infinite; }
+	.flag { animation: rep-flag 8s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.sent { animation: rep-sent 8s cubic-bezier(.22, 1, .36, 1) infinite; }
+
+	@keyframes rep-dot1 { 0% { transform: translate(0, 0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(88px, 84px); opacity: 0; } }
+	@keyframes rep-dot2 { 0% { transform: translate(0, 0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(88px, 42px); opacity: 0; } }
+	@keyframes rep-dot3 { 0% { transform: translate(0, 0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(88px, 0); opacity: 0; } }
+	@keyframes rep-dot4 { 0% { transform: translate(0, 0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(88px, -42px); opacity: 0; } }
+	@keyframes rep-bar1 { 0%, 10% { transform: scaleY(0); } 20%, 95% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+	@keyframes rep-bar2 { 0%, 17% { transform: scaleY(0); } 27%, 95% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+	@keyframes rep-bar3 { 0%, 24% { transform: scaleY(0); } 34%, 95% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+	@keyframes rep-bar4 { 0%, 31% { transform: scaleY(0); } 41%, 95% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+	@keyframes rep-bar5 { 0%, 38% { transform: scaleY(0); } 48%, 95% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+	@keyframes rep-load { 0%, 4% { transform: scaleX(0); } 56%, 95% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+	@keyframes rep-flag { 0%, 54% { opacity: 0; transform: translateY(10px); } 60%, 95% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(0); } }
+	@keyframes rep-sent { 0%, 66% { opacity: 0; transform: translateX(24px); } 72%, 95% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(0); } }
+</style>

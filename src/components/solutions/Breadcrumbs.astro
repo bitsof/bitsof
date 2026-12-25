@@ -1,0 +1,31 @@
+---
+// Visible trail plus the matching BreadcrumbList JSON-LD. The last item is the current page.
+import { SITE_URL } from '../../consts';
+
+interface Props {
+	items: { name: string; path: string }[];
+}
+const { items } = Astro.props;
+const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: `${SITE_URL}${item.path}` })),
+};
+---
+
+<nav aria-label="Breadcrumb" class="text-small text-ink-body">
+	<ol class="flex flex-wrap items-center gap-x-2">
+		{items.map((item, i) => (
+			<>
+				{i > 0 && <li aria-hidden="true">/</li>}
+				{i < items.length - 1 ? (
+					<li><a href={item.path} class={`rounded underline decoration-ink-muted/40 underline-offset-4 hover:text-ink ${ring}`}>{item.name}</a></li>
+				) : (
+					<li aria-current="page" class="text-ink">{item.name}</li>
+				)}
+			</>
+		))}
+	</ol>
+</nav>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

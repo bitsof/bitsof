@@ -1,0 +1,79 @@
+---
+// Boxes sell off the shelf, the count drops 6 to 2, the low-stock text arrives, a delivery refills the shelf.
+const boxes = [
+	{ x: 34, y: 66 },
+	{ x: 108, y: 66 },
+	{ x: 182, y: 66 },
+	{ x: 34, y: 144 },
+	{ x: 108, y: 144 },
+	{ x: 182, y: 144 },
+];
+---
+
+<text x="24" y="38" class="b">Deli containers</text>
+<rect x="24" y="118" width="232" height="6" rx="2" class="ink"></rect>
+<rect x="24" y="196" width="232" height="6" rx="2" class="ink"></rect>
+{boxes.map((b, i) => (
+	<g class={`box box${i + 1}`}>
+		<rect x={b.x} y={b.y} width="64" height="51" rx="4" class="card"></rect>
+		<rect x={b.x + 26} y={b.y} width="12" height="18" class="line"></rect>
+		<rect x={b.x + 10} y={b.y + 34} width="24" height="5" rx="2.5" class="line"></rect>
+	</g>
+))}
+
+<text x="284" y="38" class="m">Cases left</text>
+{[6, 5, 4, 3, 2].map((n) => <text x="282" y="112" class={`num num${n}`}>{n}</text>)}
+<rect x="284" y="134" width="92" height="10" rx="5" class="soft"></rect>
+<rect x="284" y="134" width="31" height="10" rx="5" class="ink"></rect>
+<rect x="284" y="134" width="92" height="10" rx="5" class="ink level"></rect>
+<rect x="313" y="128" width="2" height="22" class="ink"></rect>
+<text x="284" y="170" class="m">Reorder at 2</text>
+
+<rect x="24" y="222" width="352" height="58" rx="12" class="card"></rect>
+<g class="off sold"><text x="44" y="256" class="b">Sold at the register</text></g>
+<g class="off delivery"><text x="44" y="256" class="b">Delivery in: 4 cases</text></g>
+<g class="alert">
+	<rect x="24" y="222" width="352" height="58" rx="12" class="ink"></rect>
+	<text x="44" y="247" class="b w">Running low: 2 cases left</text>
+	<text x="44" y="267" class="wm">Your reorder list is ready.</text>
+	<circle cx="352" cy="251" r="6" fill="#fff" class="ping"></circle>
+</g>
+
+<style>
+	.num { font-size: 72px; font-weight: 700; letter-spacing: -0.04em; opacity: 0; }
+	.num2 { opacity: 1; }
+	.box3, .box4, .box5, .box6 { opacity: 0; }
+	.level { transform-box: fill-box; transform-origin: left center; animation: inv-level 10s ease-out infinite; }
+	.ping { transform-box: fill-box; transform-origin: center; animation: inv-ping 1s ease-in-out infinite alternate; }
+	.box6 { animation: inv-box6 10s ease-in-out infinite; }
+	.box5 { animation: inv-box5 10s ease-in-out infinite; }
+	.box4 { animation: inv-box4 10s ease-in-out infinite; }
+	.box3 { animation: inv-box3 10s ease-in-out infinite; }
+	.num6 { animation: inv-num6 10s step-end infinite; }
+	.num5 { animation: inv-num5 10s step-end infinite; }
+	.num4 { animation: inv-num4 10s step-end infinite; }
+	.num3 { animation: inv-num3 10s step-end infinite; }
+	.num2 { animation: inv-num2 10s step-end infinite; }
+	.sold { animation: inv-sold 10s ease-out infinite; }
+	.alert { animation: inv-alert 10s cubic-bezier(.22, 1, .36, 1) infinite; }
+	.delivery { animation: inv-delivery 10s ease-out infinite; }
+
+	@keyframes inv-box6 { 0%, 8% { opacity: 1; transform: translate(0, 0); } 13% { opacity: 0; transform: translate(30px, 0); } 74% { opacity: 0; transform: translate(0, -24px); } 79%, 100% { opacity: 1; transform: translate(0, 0); } }
+	@keyframes inv-box5 { 0%, 17% { opacity: 1; transform: translate(0, 0); } 22% { opacity: 0; transform: translate(30px, 0); } 77% { opacity: 0; transform: translate(0, -24px); } 82%, 100% { opacity: 1; transform: translate(0, 0); } }
+	@keyframes inv-box4 { 0%, 26% { opacity: 1; transform: translate(0, 0); } 31% { opacity: 0; transform: translate(30px, 0); } 80% { opacity: 0; transform: translate(0, -24px); } 85%, 100% { opacity: 1; transform: translate(0, 0); } }
+	@keyframes inv-box3 { 0%, 35% { opacity: 1; transform: translate(0, 0); } 40% { opacity: 0; transform: translate(30px, 0); } 83% { opacity: 0; transform: translate(0, -24px); } 88%, 100% { opacity: 1; transform: translate(0, 0); } }
+	@keyframes inv-num6 { 0% { opacity: 1; } 11% { opacity: 0; } 86%, 100% { opacity: 1; } }
+	@keyframes inv-num5 { 0% { opacity: 0; } 11% { opacity: 1; } 20% { opacity: 0; } 83% { opacity: 1; } 86%, 100% { opacity: 0; } }
+	@keyframes inv-num4 { 0% { opacity: 0; } 20% { opacity: 1; } 29% { opacity: 0; } 80% { opacity: 1; } 83%, 100% { opacity: 0; } }
+	@keyframes inv-num3 { 0% { opacity: 0; } 29% { opacity: 1; } 38% { opacity: 0; } 77% { opacity: 1; } 80%, 100% { opacity: 0; } }
+	@keyframes inv-num2 { 0% { opacity: 0; } 38% { opacity: 1; } 77%, 100% { opacity: 0; } }
+	@keyframes inv-level { 0%, 9% { transform: scaleX(1); } 13%, 18% { transform: scaleX(.833); } 22%, 27% { transform: scaleX(.667); } 31%, 36% { transform: scaleX(.5); } 40%, 75% { transform: scaleX(.333); } 88%, 100% { transform: scaleX(1); } }
+	@keyframes inv-sold { 0% { opacity: 0; } 3%, 40% { opacity: 1; } 43%, 100% { opacity: 0; } }
+	@keyframes inv-alert { 0%, 43% { opacity: 0; transform: translateY(24px); } 48%, 70% { opacity: 1; transform: translateY(0); } 74%, 100% { opacity: 0; transform: translateY(0); } }
+	@keyframes inv-delivery { 0%, 73% { opacity: 0; } 77%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+	@keyframes inv-ping { from { transform: scale(.6); } to { transform: scale(1.15); } }
+
+	@media (prefers-reduced-motion: reduce) {
+		.level { opacity: 0; }
+	}
+</style>
