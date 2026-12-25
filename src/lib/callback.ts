@@ -12,7 +12,16 @@ export type Lead = {
 
 export type Parsed = { ok: true; lead: Lead } | { ok: false; honeypot?: boolean; errors: Record<string, string> };
 
-const str = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max + 1) : '');
+export const str = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max + 1) : '');
+
+// Phone/email rules shared by every lead form (server and browser).
+export function contactErrors(phone: string, email: string) {
+	const errors: Record<string, string> = {};
+	if (phone && (phone.length > 40 || !/^[0-9+().\-\s xX#]+$/.test(phone) || phone.replace(/\D/g, '').length < 7)) errors.phone = 'That phone number doesn\'t look right.';
+	if (email && (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) errors.email = 'That email doesn\'t look right.';
+	if (!phone && !email) errors.contact = 'Add a phone number or an email so I can reach you.';
+	return errors;
+}
 
 // Server-side validation. Honeypot is the `website` field: real visitors never see or fill it.
 export function parseLead(body: unknown): Parsed {
@@ -29,9 +38,7 @@ export function parseLead(body: unknown): Parsed {
 
 	if (!name) errors.name = 'Please tell me your name.';
 	else if (name.length > 100) errors.name = 'That name is too long.';
-	if (phone && (phone.length > 40 || !/^[0-9+().\-\s xX#]+$/.test(phone) || phone.replace(/\D/g, '').length < 7)) errors.phone = 'That phone number doesn\'t look right.';
-	if (email && (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) errors.email = 'That email doesn\'t look right.';
-	if (!phone && !email) errors.contact = 'Add a phone number or an email so I can reach you.';
+	Object.assign(errors, contactErrors(phone, email));
 	if (business.length > 150) errors.business = 'That is too long.';
 	if (details.length > 2000) errors.details = 'That is too long. Please keep it under 2,000 characters.';
 
